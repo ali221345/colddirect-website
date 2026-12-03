@@ -25,6 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -128,15 +129,28 @@ jobs:
         id: verify
         run: python tools/verify-production-pages.py
 
-      - name: Submit deployed sitemap URLs to IndexNow
+      - name: Submit changed page URLs to IndexNow
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
         run: |
+          before="$PUSH_BEFORE"
+          after="$CURRENT_SHA"
+          if [ "$EVENT_NAME" != "push" ]; then
+            before="$(git rev-parse --verify HEAD^ 2>/dev/null || true)"
+          fi
+          if [ -z "$before" ] || [[ "$before" =~ ^0+$ ]] || ! git cat-file -e "${before}^{commit}" 2>/dev/null; then
+            echo "IndexNow skipped: no valid previous deployment commit baseline"
+            exit 0
+          fi
           expected="$(cat 09f0efc65468d3e8598408ac29953023.txt)"
           actual="$(curl -fsS --retry 4 --retry-delay 5 --retry-all-errors --max-time 30 https://www.colddirect.co.uk/09f0efc65468d3e8598408ac29953023.txt | tr -d '\r')"
           if [ "$actual" != "$expected" ]; then
             echo "::error::Live IndexNow verification key does not match the repository key"
             exit 1
           fi
-          python tools/ping_indexnow.py
+          python tools/ping_indexnow.py --before "$before" --after "$after"
 
       # Read-only: the optimized titles/meta/schema/audio/blog links must be live after every deploy.
       # Informational here (the 24h job enforces it and alerts); its result is included in the job report.
