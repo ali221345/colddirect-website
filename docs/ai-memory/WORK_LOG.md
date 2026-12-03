@@ -1928,3 +1928,24 @@ eport_only skips the slow sitemap/inspection pass). Writes only to $GITHUB_STEP_
 ## 2026-11-25 13:16 UTC - Autopilot: 48h full site backup - SUCCESS
 - Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/45619354854 | commit e4678b1
 - Metrics: archive=colddirect-backup-20261125-130128.zip; SHA-256=3133229c642285a41ee099318e4935944ef16d455884af3ffabe0ffdacc4e735; files=648 (301 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-45619354854
+
+## 2026-11-26 11:55 UTC - Autopilot: Deploy to WHUK Plesk - SUCCESS
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/45814210292 | commit d0cfc5a
+- Metrics: auto-seo + live smoke test=success; critical live pages=success; SEO integrity (live)=failure
+
+## 2026-11-27 12:47 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/45999204002 | commit 3ca19a9
+- Metrics: archive=colddirect-backup-20261127-123042.zip; SHA-256=9016cc7b0077c41b0d40c0a6c854c2a307aa80a43711b5b9f66cb4de718c9e8c; files=648 (301 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-45999204002
+
+## 2026-11-29 12:13 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/46260104696 | commit e2ba43c
+- Metrics: archive=colddirect-backup-20261129-120137.zip; SHA-256=7c6834547a6c5b0c3c462a00494f882e6619e3de0ed8e0ab53a934d8df428b9b; files=648 (301 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-46260104696
+
+## 2026-11-30 17:57 UTC - Autopilot: GSC Weekly Sync - SUCCESS
+- Workflow: GSC Weekly Sync (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/46477972330 | commit de8ad9c
+- Metrics: dry run=false; report only=false
+- Note: Weekly SEO performance report + watchlist indexing: full tables are in the run's Step Summary / log.
+
+## 2026-12-01 21:27 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/46746445561 | commit 7f03a5b
+- Metrics: archive=colddirect-backup-20261201-211342.zip; SHA-256=3f199d9970e045e227257a32349291114980fde407406b850f98e8ac3e41a3fa; files=648 (301 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-46746445561
