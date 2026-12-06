@@ -462,6 +462,37 @@
           ],
           "opens": "00:00",
           "closes": "23:59"
+        },
+        "employee": {
+          "@type": "Person",
+          "name": "Ali Hossein Khorani",
+          "identifier": {
+            "@type": "PropertyValue",
+            "name": "Environment Agency lower-tier waste carrier, broker and dealer registration",
+            "value": "CBDL485619"
+          },
+          "hasCredential": [
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "City & Guilds Level 2 Award in F Gas and ODS Regulations, Category I",
+              "credentialCategory": "Individual engineer qualification",
+              "recognizedBy": {
+                "@type": "Organization",
+                "name": "City & Guilds"
+              },
+              "dateIssued": "2015-07-15"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "CITB Health, Safety & Environment Specialist HVACR test — Refrigeration and Air Conditioning",
+              "credentialCategory": "Specialist health and safety test pass",
+              "recognizedBy": {
+                "@type": "Organization",
+                "name": "CITB"
+              },
+              "dateIssued": "2023-05-10"
+            }
+          ]
         }
       }
     </script>
@@ -645,6 +676,7 @@
         line-height: 1.65;
       }
     </style>
+    <link rel="stylesheet" href="/css/cd-evidence.css?v=20261206a" />
   </head>
   <body>
     <!--#include virtual="/includes/header-nav.inc" -->
@@ -1912,7 +1944,51 @@
       </div>
     </section>
     <!-- /CD-QUERY-BOOST-2026 -->
-  <!--
+    <section
+      class="cd-verified-credentials cd-evidence"
+      data-verification-state="verified"
+    >
+      <div class="cd-evidence-panel">
+        <h2>Verified engineer qualifications and registrations</h2>
+        <p class="cd-evidence-intro">
+          These details come from the documents supplied for this update. The
+          named holder is shown so an individual qualification or registration
+          is not presented as a company accreditation.
+        </p>
+        <dl class="cd-credential-list">
+          <div>
+            <dt>Individual F-Gas qualification</dt>
+            <dd>
+              Ali Hossein Khorani — City &amp; Guilds Level 2 Award in F Gas and
+              ODS Regulations, Category I. Awarded 15 July 2015.
+            </dd>
+          </div>
+          <div>
+            <dt>Waste carrier registration</dt>
+            <dd>
+              Environment Agency lower-tier waste carrier, broker and dealer
+              registration <strong>CBDL485619</strong>, registered to Ali
+              Hossein Khorani. Issued 18 May 2023; the certificate states that
+              registration does not expire.
+            </dd>
+          </div>
+          <div>
+            <dt>Specialist health and safety test</dt>
+            <dd>
+              Ali Hossein Khorani — CITB Health, Safety &amp; Environment
+              Specialist HVACR test, Refrigeration and Air Conditioning. Passed
+              10 May 2023.
+            </dd>
+          </div>
+          <div>
+            <dt>Business address</dt>
+            <dd>27 Felixstowe Road, Enfield, London N9 0DX</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!--
     CD-VERIFIED-CREDENTIALS-SLOT-V1
     Activation rule: keep this entire block commented until each TODO_VERIFIED_DATA
     value has been checked against the corresponding official certificate or record.
@@ -1941,7 +2017,34 @@
   /CD-VERIFIED-CREDENTIALS-SLOT-V1
   -->
 
-  <!--
+    <section
+      class="cd-work-gallery cd-evidence"
+      data-evidence-source="customer-supplied-work-photos"
+    >
+      <h2>Recent London jobs — commercial kitchen refrigeration</h2>
+      <p class="cd-evidence-intro">
+        A closer look at refrigeration equipment in a working commercial
+        kitchen. The caption describes only what the photograph shows.
+      </p>
+      <div class="cd-work-gallery-grid cd-work-gallery-single">
+        <figure class="cd-work-card">
+          <img
+            src="/images/commercial-kitchen-refrigerated-prep-counter.webp"
+            alt="Stainless steel refrigerated prep counters and an under-counter fridge in a commercial kitchen"
+            width="900"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Commercial kitchen refrigeration — stainless steel prep counters and
+            an under-counter cabinet.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!--
     CD-RECENT-LONDON-JOBS-SLOT-V1
     Activation rule: populate only from Ali's real job sheet and matching engineer
     photos/notes. Keep both entries commented until every field is source-checked.
@@ -1975,6 +2078,5 @@
     </div>
   </section>
   /CD-RECENT-LONDON-JOBS-SLOT-V1
-  -->
-  </body>
+  --></body>
 </html>
