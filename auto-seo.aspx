@@ -145,7 +145,10 @@ protected void Page_Load(object sender, EventArgs e)
     HashSet<string> redirectedSlugs = new HashSet<string>(new string[] { "about", "news", "refrigeration-brands-repairs-london",
         // blog posts 301-redirected by .htaccess (domestic / retired topics): the .html files still exist on disk
         "smeg-fridge-freezer-control-panel", "samsung-fridge-freezer-not-freezing", "best-ice-cream-makers",
-        "cold-room-troubleshooting", "chiller-not-cooling" });
+        "cold-room-troubleshooting", "chiller-not-cooling",
+        // Phase 2 zero-record borough URLs retired by single-hop .htaccess 301s.
+        "cold-room-repair-edgware", "cold-room-repair-tottenham", "cold-room-repair-wembley", "commercial-freezer-repair-tottenham",
+        "commercial-fridge-repair-east-london", "commercial-refrigeration-repair-willesden", "commercial-refrigeration-repair-harlesden" });
 
     int updated = 0;
     List<string> changedFiles = new List<string>();   // diagnostics: which files were rewritten and where they first differ

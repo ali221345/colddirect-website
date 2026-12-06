@@ -196,6 +196,15 @@ RewriteRule ^chiller-repair-london$ /chiller-repair-london/ [R=301,L]
 RewriteRule ^bottle-cooler-repair$ /bottle-cooler-repair-london/ [R=301,L]
 RewriteRule ^display-fridge-repair$ /display-fridge-repair-london/ [R=301,L]
 
+# CD-PHASE2-ZERO-RECORD-CONSOLIDATION: retire zero-record borough URLs in one hop.
+RewriteRule ^cold-room-repair-edgware(?:\.html|/index\.html|/)?$ /cold-room-repair-london/ [R=301,L]
+RewriteRule ^cold-room-repair-tottenham(?:\.html|/index\.html|/)?$ /cold-room-repair-london/ [R=301,L]
+RewriteRule ^cold-room-repair-wembley(?:\.html|/index\.html|/)?$ /cold-room-repair-london/ [R=301,L]
+RewriteRule ^commercial-freezer-repair-tottenham(?:\.html|/index\.html|/)?$ /commercial-freezer-repair-london/ [R=301,L]
+RewriteRule ^commercial-fridge-repair-east-london(?:\.html|/index\.html|/)?$ /commercial-fridge-repair-london/ [R=301,L]
+RewriteRule ^commercial-refrigeration-repair-willesden(?:\.html|/index\.html|/)?$ /commercial-fridge-repair-london/ [R=301,L]
+RewriteRule ^commercial-refrigeration-repair-harlesden(?:\.html|/index\.html|/)?$ /commercial-fridge-repair-london/ [R=301,L]
+
 # Extensionless money/brand hubs: the bare slug is NOT canonical, so send it to the slash
 # folder before the generic pretty-URL rule below serves slug.html with a 200.
 RewriteRule ^fridge-repair-london$ /fridge-repair-london/ [R=301,L]

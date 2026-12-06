@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+import ping_indexnow
 from ping_indexnow import build_payload, parse_sitemap, submit_indexnow
 
 
@@ -61,6 +64,50 @@ class PingIndexNowTests(unittest.TestCase):
         self.assertEqual(seen["url"], "https://api.indexnow.org/indexnow")
         self.assertEqual(seen["payload"], payload)
         self.assertEqual(seen["timeout"], 30)
+
+    def test_changed_paths_map_to_deduplicated_public_page_urls(self):
+        paths = [
+            "index.html",
+            "commercial-fridge-repair-london/index.html",
+            "colddirect-public-html/commercial-fridge-repair-london/index.html",
+            "blog/engineer-note.html",
+            "docs/private-report.html",
+            "tools/fixture.html",
+            "assets/site.js",
+        ]
+        mapper = getattr(ping_indexnow, "page_urls_from_paths", lambda _paths: [])
+        self.assertEqual(mapper(paths), [
+            "https://www.colddirect.co.uk/",
+            "https://www.colddirect.co.uk/commercial-fridge-repair-london/",
+            "https://www.colddirect.co.uk/blog/engineer-note/",
+        ])
+
+    def test_changed_page_urls_uses_previous_and_current_commit_diff(self):
+        seen = []
+
+        def fake_runner(command):
+            seen.append(command)
+            return "fridge-repair-london/index.html\nREADME.md\n"
+
+        function = getattr(ping_indexnow, "changed_page_urls", lambda *_args, **_kwargs: [])
+        urls = function("previous-sha", "current-sha", runner=fake_runner)
+        self.assertEqual(urls, ["https://www.colddirect.co.uk/fridge-repair-london/"])
+        self.assertEqual(seen, [[
+            "git", "diff", "--name-only", "--diff-filter=ACMRD", "--no-renames",
+            "previous-sha", "current-sha", "--", "*.html",
+        ]])
+
+    def test_docs_only_diff_skips_submission(self):
+        argv = ["ping_indexnow.py", "--before", "previous-sha", "--after", "current-sha"]
+        with mock.patch.object(sys, "argv", argv), \
+                mock.patch("ping_indexnow.changed_page_urls", return_value=[], create=True), \
+                mock.patch("ping_indexnow.submit_indexnow") as submit:
+            try:
+                result = ping_indexnow.main()
+            except SystemExit as exc:
+                result = exc.code
+        self.assertEqual(result, 0)
+        submit.assert_not_called()
 
 
 if __name__ == "__main__":
