@@ -123,6 +123,31 @@ protected void Page_Load(object sender, EventArgs e)
         "        ],\r\n" +
         "        \"opens\": \"00:00\",\r\n" +
         "        \"closes\": \"23:59\"\r\n" +
+        "      },\r\n" +
+        "      \"employee\": {\r\n" +
+        "        \"@type\": \"Person\",\r\n" +
+        "        \"name\": \"Ali Hossein Khorani\",\r\n" +
+        "        \"identifier\": {\r\n" +
+        "          \"@type\": \"PropertyValue\",\r\n" +
+        "          \"name\": \"Environment Agency lower-tier waste carrier, broker and dealer registration\",\r\n" +
+        "          \"value\": \"CBDL485619\"\r\n" +
+        "        },\r\n" +
+        "        \"hasCredential\": [\r\n" +
+        "          {\r\n" +
+        "            \"@type\": \"EducationalOccupationalCredential\",\r\n" +
+        "            \"name\": \"City & Guilds Level 2 Award in F Gas and ODS Regulations, Category I\",\r\n" +
+        "            \"credentialCategory\": \"Individual engineer qualification\",\r\n" +
+        "            \"recognizedBy\": {\"@type\": \"Organization\", \"name\": \"City & Guilds\"},\r\n" +
+        "            \"dateIssued\": \"2015-07-15\"\r\n" +
+        "          },\r\n" +
+        "          {\r\n" +
+        "            \"@type\": \"EducationalOccupationalCredential\",\r\n" +
+        "            \"name\": \"CITB Health, Safety & Environment Specialist HVACR test — Refrigeration and Air Conditioning\",\r\n" +
+        "            \"credentialCategory\": \"Specialist health and safety test pass\",\r\n" +
+        "            \"recognizedBy\": {\"@type\": \"Organization\", \"name\": \"CITB\"},\r\n" +
+        "            \"dateIssued\": \"2023-05-10\"\r\n" +
+        "          }\r\n" +
+        "        ]\r\n" +
         "      }\r\n" +
         "    }\r\n";
 
@@ -215,7 +240,11 @@ protected void Page_Load(object sender, EventArgs e)
         "cold-room-troubleshooting", "chiller-not-cooling",
         // Phase 2 zero-record borough URLs retired by single-hop .htaccess 301s.
         "cold-room-repair-edgware", "cold-room-repair-tottenham", "cold-room-repair-wembley", "commercial-freezer-repair-tottenham",
-        "commercial-fridge-repair-east-london", "commercial-refrigeration-repair-willesden", "commercial-refrigeration-repair-harlesden" });
+        "commercial-fridge-repair-east-london", "commercial-refrigeration-repair-willesden", "commercial-refrigeration-repair-harlesden",
+        // Legacy plural cold-room URL redirected by web.config.
+        "cold-room-repairs-london" });
+    // Keep the disk-driven sitemap aligned with the reviewed 129-URL canonical sitemap.
+    HashSet<string> sitemapExcludedSlugs = new HashSet<string>(new string[] { "commercial-catering-repair-london" });
 
     int updated = 0;
     List<string> changedFiles = new List<string>();   // diagnostics: which files were rewritten and where they first differ
@@ -276,7 +305,7 @@ protected void Page_Load(object sender, EventArgs e)
                 // V4.8: meta-refresh redirect stubs are never sitemap URLs
                 bool refreshStub = Regex.IsMatch(html, "<meta[^>]+http-equiv=[\"']refresh[\"']", RegexOptions.IgnoreCase);
                 bool redirectedAway = redirectedSlugs.Contains(name);
-                if (noindexPage || canonElsewhere || refreshStub || redirectedAway) sitemapUrls.Remove(selfUrl);
+                if (noindexPage || canonElsewhere || refreshStub || redirectedAway || sitemapExcludedSlugs.Contains(name)) sitemapUrls.Remove(selfUrl);
             }
 
             // V4.9: /blog/ articles keep their own layout. No title/description rewrite, no V4 footer/schema/bloghub
