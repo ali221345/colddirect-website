@@ -1982,3 +1982,7 @@ eport_only skips the slow sitemap/inspection pass). Writes only to $GITHUB_STEP_
 - Workflow: GSC Weekly Sync (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/47884757746 | commit 478ec48
 - Metrics: dry run=false; report only=false
 - Note: Weekly SEO performance report + watchlist indexing: full tables are in the run's Step Summary / log.
+
+## 2026-12-09 17:08 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/48354426256 | commit 8476699
+- Metrics: archive=colddirect-backup-20261209-165238.zip; SHA-256=a8fdac6bf09f33f5a41fc8a4bc456a699dec10c5f4005f8218d9280a529951d5; files=649 (301 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-48354426256
