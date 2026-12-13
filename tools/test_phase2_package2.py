@@ -86,7 +86,7 @@ class Package2Tests(unittest.TestCase):
     def test_sitemaps_and_live_generator_exclude_all_retired_urls(self):
         for relative in ("sitemap.xml", "colddirect-public-html/sitemap.xml"):
             text = (ROOT / relative).read_text(encoding="utf-8")
-            self.assertEqual(len(re.findall(r"<loc>", text)), 129, relative)
+            self.assertEqual(len(re.findall(r"<loc>", text)), 132, relative)
             for slug in REDIRECTS:
                 self.assertNotIn(f"{SITE}{slug}/", text, relative)
         for relative in ("auto-seo.aspx", "colddirect-public-html/auto-seo.aspx"):
@@ -96,7 +96,7 @@ class Package2Tests(unittest.TestCase):
             block = match.group(0)
             for slug in REDIRECTS:
                 self.assertIn(f'"{slug}"', block, f"{relative}: {slug}")
-        self.assertEqual(check_locked_state.SITEMAP_URL_COUNT, 129)
+        self.assertEqual(check_locked_state.SITEMAP_URL_COUNT, 132)
 
     def test_no_tracked_html_anchor_targets_a_retired_url(self):
         offenders = []
