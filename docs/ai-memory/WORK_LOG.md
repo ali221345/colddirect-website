@@ -2007,3 +2007,7 @@ eport_only skips the slow sitemap/inspection pass). Writes only to $GITHUB_STEP_
 ## 2026-12-15 02:31 UTC - Autopilot: Deploy to WHUK Plesk - FAILED
 - Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/49446249966 | commit ada52af
 - Metrics: auto-seo + live smoke test=failure; critical live pages=skipped; SEO integrity (live)=skipped
+
+## 2026-12-15 02:38 UTC - Autopilot: Deploy to WHUK Plesk - FAILED
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/49447531164 | commit 13b1f18
+- Metrics: auto-seo + live smoke test=failure; critical live pages=skipped; SEO integrity (live)=skipped
