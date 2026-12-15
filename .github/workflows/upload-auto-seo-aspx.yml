@@ -1,0 +1,57 @@
+name: Upload auto-seo.aspx + sitemap.xml (manual)
+
+# One-shot / on-demand plain-FTP upload for files excluded from Deploy to WHUK Plesk.
+# Used for Package 4 Option A (sitemapExcludedSlugs) and whenever auto-seo.aspx or
+# sitemap.xml must reach /httpdocs without waiting for the Plesk Git webhook.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: colddirect-production
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload auto-seo.aspx and sitemap.xml via plain FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "${FTP_SERVER}"
+          test -n "${FTP_USERNAME}"
+          test -n "${FTP_PASSWORD}"
+          python3 - <<'PY'
+          import ftplib, os, sys
+          from pathlib import Path
+          host = os.environ["FTP_SERVER"]
+          user = os.environ["FTP_USERNAME"]
+          password = os.environ["FTP_PASSWORD"]
+          root = Path(".")
+          files = ["auto-seo.aspx", "sitemap.xml"]
+          ftp = ftplib.FTP()
+          ftp.connect(host, 21, timeout=60)
+          ftp.login(user, password)
+          ftp.cwd("/httpdocs")
+          print("connected (plain FTP) /httpdocs", flush=True)
+          for rel in files:
+              local = root / rel
+              assert local.is_file(), rel
+              with local.open("rb") as fh:
+                  ftp.storbinary(f"STOR {rel}", fh)
+              size = ftp.size(rel)
+              print(f"uploaded {rel} remote_size={size} local_size={local.stat().st_size}", flush=True)
+          ftp.quit()
+          print("OK", flush=True)
+          PY

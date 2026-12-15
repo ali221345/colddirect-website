@@ -92,8 +92,8 @@ MONEY = {
         "anchors": ["affordable catering repair London", "same day catering repair London for restaurant kitchens"],
     },
     "commercial-appliances-repair-london": {
-        "kw": "Commercial catering repair London",
-        "title": "Commercial Catering Repair London | 24/7 Same-Day Engineers",
+        "kw": "Commercial appliances repair London",
+        "title": "Commercial Appliances Repair London | 24/7 Kitchen Engineers",
         "desc": "Commercial catering repair London: 24/7 same-day emergency repairs and service for kitchen refrigeration and ice machines. Fixed call-out. 07983 759320.",
         "offers": ['Same day commercial catering repair London', '24 hour emergency commercial catering repair London', 'Affordable commercial catering repair London with fixed diagnostic call-out', 'Commercial catering repair London', 'Commercial catering repairs London', 'Commercial catering service London', 'Commercial catering services London', 'Emergency commercial catering repair London', 'Same day commercial catering repairs London', '24/7 commercial catering repair London', 'Cheap commercial catering repair London', 'Affordable commercial catering repair London', 'Commercial catering repair near me', 'Annual commercial catering maintenance and servicing London', 'Low-cost commercial catering diagnostics London'],
         "audio": "Cold Direct commercial catering repair London. Our hub covers commercial kitchen refrigeration and catering appliances, including chillers, freezers and ice machines. London engineers offer same day, twenty four seven emergency repairs with a fixed diagnostic call-out and transparent pricing. Call Cold Direct on zero seven nine eight three, seven five nine, three two zero.",

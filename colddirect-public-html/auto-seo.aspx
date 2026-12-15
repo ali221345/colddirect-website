@@ -244,7 +244,7 @@ protected void Page_Load(object sender, EventArgs e)
         // Legacy plural cold-room URL redirected by web.config.
         "cold-room-repairs-london" });
     // Keep the disk-driven sitemap aligned with the reviewed 129-URL canonical sitemap.
-    HashSet<string> sitemapExcludedSlugs = new HashSet<string>(new string[] { "commercial-catering-repair-london" });
+    HashSet<string> sitemapExcludedSlugs = new HashSet<string>(new string[] { }); // Package 4 Option A 2026-12-15: commercial-catering-repair-london is the primary catering money page — include in live sitemap
 
     int updated = 0;
     List<string> changedFiles = new List<string>();   // diagnostics: which files were rewritten and where they first differ

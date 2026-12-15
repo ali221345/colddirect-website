@@ -31,7 +31,9 @@ COOLDOWN_UNTIL = "2026-10-31"
 # new B2B guides /blog/pub-cellar-cooler-breakdown-guide/,
 # /blog/commercial-kitchen-refrigeration-breakdown-guide/ and
 # /blog/commercial-ice-machine-kitchen-ac-breakdown-guide/.
-SITEMAP_URL_COUNT = 132
+# Deliberately raised to 133 on 2026-12-15 (Package 4 Option A): include
+# /commercial-catering-repair-london/ as the primary catering money page.
+SITEMAP_URL_COUNT = 133
 
 # (url path, repo file, markers that must still be in that file)
 PAGES = [
@@ -150,7 +152,7 @@ def report(problems: list[str]) -> str:
         "LOCKED #1 money pages + homepage: markers present. SKIP title, H1 and meta description edits until %s." % COOLDOWN_UNTIL,
         "LOCKED #2 trailing-slash 301s (87e96a0, 5aad3d0): 102 bare-slug rules plus the legacy single-hop aliases. SKIP .htaccess and web.config redirect edits.",
         "LOCKED #3 pipelines: auto-seo.aspx V4.9, 24h nightly, 48h backup, live_production_audit.py. SKIP rebuilding them.",
-        "LOCKED #4 sitemap.xml and colddirect-public-html/sitemap.xml mirror: each exactly %d <loc> URLs (131 live-audited 2026-10-31 all 200 OK + self-canonical; 136 since 2026-11-01 Phase-3 district pages: Soho, Shoreditch, Canary Wharf, Park Royal, Mayfair; 137 after /cellar-repair-london/ on 2026-11-11; 136 since 2026-11-19 after retiring /blog/why-commercial-freezer-icing-up/ via 301 consolidation; 129 since 2026-12-03 after seven zero-record borough 301 consolidations; 132 since 2026-12-13 after three Package-4 B2B guides). SKIP sitemap edits unless the count is deliberately changed here." % SITEMAP_URL_COUNT,
+        "LOCKED #4 sitemap.xml and colddirect-public-html/sitemap.xml mirror: each exactly %d <loc> URLs (131 live-audited 2026-10-31 all 200 OK + self-canonical; 136 since 2026-11-01 Phase-3 district pages: Soho, Shoreditch, Canary Wharf, Park Royal, Mayfair; 137 after /cellar-repair-london/ on 2026-11-11; 136 since 2026-11-19 after retiring /blog/why-commercial-freezer-icing-up/ via 301 consolidation; 129 since 2026-12-03 after seven zero-record borough 301 consolidations; 132 since 2026-12-13 after three Package-4 B2B guides; 133 since 2026-12-15 after including /commercial-catering-repair-london/). SKIP sitemap edits unless the count is deliberately changed here." % SITEMAP_URL_COUNT,
     ]
     if problems:
         lines.append("REGRESSION: %d locked artifact(s) missing. Repair these; do not rebuild the milestone from scratch." % len(problems))
