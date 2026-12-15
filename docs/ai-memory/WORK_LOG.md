@@ -2003,3 +2003,7 @@ eport_only skips the slow sitemap/inspection pass). Writes only to $GITHUB_STEP_
 - Workflow: GSC Weekly Sync (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/49424516268 | commit 3ae9850
 - Metrics: dry run=false; report only=false
 - Note: Weekly SEO performance report + watchlist indexing: full tables are in the run's Step Summary / log.
+
+## 2026-12-15 02:31 UTC - Autopilot: Deploy to WHUK Plesk - FAILED
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/49446249966 | commit ada52af
+- Metrics: auto-seo + live smoke test=failure; critical live pages=skipped; SEO integrity (live)=skipped
