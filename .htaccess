@@ -349,6 +349,9 @@ RewriteRule ^blog/commercial-freezer-temperature-guide/?$ /blog/commercial-freez
 RewriteRule ^blog/commercial-fridge-not-cooling/?$ /blog/commercial-fridge-not-cooling.html [L]
 RewriteRule ^blog/f-gas-regulations-commercial/?$ /blog/f-gas-regulations-commercial.html [L]
 RewriteRule ^blog/prevent-commercial-fridge-breakdown/?$ /blog/prevent-commercial-fridge-breakdown.html [L]
+RewriteRule ^blog/pub-cellar-cooler-breakdown-guide/?$ /blog/pub-cellar-cooler-breakdown-guide.html [L]
+RewriteRule ^blog/commercial-kitchen-refrigeration-breakdown-guide/?$ /blog/commercial-kitchen-refrigeration-breakdown-guide.html [L]
+RewriteRule ^blog/commercial-ice-machine-kitchen-ac-breakdown-guide/?$ /blog/commercial-ice-machine-kitchen-ac-breakdown-guide.html [L]
 # Unknown blog slugs answer a real 404 (no soft-404 redirect to the homepage); mirrors web.config (IIS 404).
 RewriteRule ^blog/.+$ - [R=404,L]
 
