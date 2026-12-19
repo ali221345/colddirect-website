@@ -2027,3 +2027,7 @@ eport_only skips the slow sitemap/inspection pass). Writes only to $GITHUB_STEP_
 ## 2026-12-17 12:33 UTC - Autopilot: Deploy to WHUK Plesk - SUCCESS
 - Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/50053119053 | commit 36b19f2
 - Metrics: auto-seo + live smoke test=success; critical live pages=success; SEO integrity (live)=failure
+
+## 2026-12-19 09:37 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/50469887697 | commit c65bc77
+- Metrics: archive=colddirect-backup-20261219-091840.zip; SHA-256=ffed0450028d520466a621570621bf12de4af098fc8be9e12c395d50741006e5; files=656 (307 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-50469887697
