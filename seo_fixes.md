@@ -188,3 +188,47 @@ Notes: Audited full on-page checklist against existing content — title, meta r
 Draft left the H1 fix uncommitted in root .html, folder index.html, and colddirect-public-html copy; `scripts/internal_linking.js` already had a LINKS entry for this page from 2026-09-25, re-ran it to restore/confirm the homepage anchor (it had reverted to missing on `index.html` — re-applied cleanly to both `index.html` and `colddirect-public-html/index.html`). Archived today's GSC pull to `logs/gsc_report_2026-10-07.csv`. Internal link check on the page (5 outbound hrefs) found no broken (4xx/5xx) links — logged to `logs/overnight-seo-404.log`. Rebuilt `sitemap.xml` via `agent/scripts/sitemap.py`.
 Committed `c932c11`. Push was rejected (remote had 7 new merged PRs, #19–#26, from a separate AI workflow pushed the same evening — unrelated branches/pages). Fetched + merged `origin/main` (merge commit `89da06b`); only conflict was `sitemap.xml` (machine-generated, resolved by taking origin's then rebuilding — rebuild produced no diff, confirming equivalence). Verified post-merge that the freezer-room-repair-london H1 fix and the homepage link both survived intact, and that none of the incoming PRs touched this page or any DO-NOT-TOUCH file. Pushed `89da06b` to main.
 GitHub Actions "Deploy to WHUK Plesk" run 37689468978 completed success (19s). Live `https://www.colddirect.co.uk/freezer-room-repair-london/` checked post-deploy: title "Emergency Same Day Freezer Room Repair London | ColdDirect 24/7" (unchanged, correct), meta description matches committed source, `<meta name="robots" content="index, follow">` present, H1 is now "Freezer Room Repair London" (matches commit — the actual change tonight). GSC URL Inspection API (service account) verdict: NEUTRAL, coverageState "URL is unknown to Google" — expected/unchanged state for this low-traffic page (prior 2026-09-25 publish of the same page got the same NEUTRAL/not-yet-indexed verdict immediately post-deploy per the archive; not a regression). No DO-NOT-TOUCH files were touched or reverted.
+
+## PUBLISHED — air-conditioning-repairs-london + chiller-repairs-london — 2026-12-27 07:20 UTC
+
+Keyword Tags: air conditioning repair london, chiller repair london, commercial air conditioning repair london, Foster freezer repair, Williams freezer repair, commercial refrigeration repair London
+SEO Focus: local intent, commercial, emergency, brand-specific
+Target Borough: Greater London (North London base)
+GSC Source: query=air conditioning repair london clicks=0 impressions=294 pos=54.4 CTR=0% date=2026-12-27 (48h week 17–23 Dec, Site backup run 51771986405) winner=https://www.colddirect.co.uk/air-conditioning-repair-london/
+Reason category: **noindex-trap**
+
+Live IIS 07:06 UTC (before this commit):
+
+| URL | Bytes | robots | canonical | Verdict |
+|---|---:|---|---|---|
+| `/air-conditioning-repair-london/` | 78,258 | index, follow | self (singular) | KEEP — money singular, DO NOT TOUCH title/H1 |
+| `/air-conditioning-repairs-london/` | 28,453 | noindex, follow | **self (plural)** | WRONG canonical — should be singular |
+| `/air-conditioning-repairs-london/index.html/` | 78,258 | **index, follow** | singular | CLONE of money page, indexable — trap |
+| `/chiller-repair-london/` | 57,180 | index, follow | self (singular) | KEEP |
+| `/chiller-repairs-london/` | 35,397 | **index, follow** | **self (plural)** | Trap — also listed in sitemap.xml |
+
+No `[service]+[location]` opportunity in week 17–23 Dec (sitewide 8 clicks / 6,801 impressions / 0.12% CTR / pos 52.6). Did **not** create a new page. Did **not** rewrite money-hub titles/H1s. Did **not** edit `index.html`, brands, blog, `deploy.yml`, `web.config`, or `/freezer-repair-london/` hero.
+
+### Before → after (titles unchanged; robots/canonical only)
+
+| Page | Before robots | After robots | Before canonical | After canonical |
+|---|---|---|---|---|
+| `/air-conditioning-repairs-london/` | noindex, follow | noindex, follow | self plural | `/air-conditioning-repair-london/` |
+| `/air-conditioning-repairs-london/index.html` (new folder copy) | live clone was index, follow | noindex, follow | clone of singular body | `/air-conditioning-repair-london/` |
+| `/chiller-repairs-london/` | index, follow | noindex, follow | self plural | `/chiller-repair-london/` |
+
+Files touched:
+- `air-conditioning-repairs-london.html` + `air-conditioning-repairs-london/index.html` (new IIS folder)
+- `chiller-repairs-london.html` + `chiller-repairs-london/index.html`
+- matching `colddirect-public-html/` copies
+- `scripts/internal_linking.js` (comment only — homepage footer already points at singulars; `index.html` is DO-NOT-TOUCH so the script was **not** applied to homepage this run)
+- `seo_fixes.md`
+
+Internal links from the new AC plural stub: 12 outbound HEAD 200 (favicon, css, singular AC, chiller, fridge, freezer, cold room, cellar, catering, commercial catering). Zero 4xx. Dishwasher GET still 301 → `/commercial-catering-repair-london/` (equipment URL 404s — not changed). Money singulars still have **no** `X-Robots-Tag`. GSC URL Inspection Live Test: not run (no GSC credentials on this VM). Follow-up: confirm live `/air-conditioning-repairs-london/index.html/` is noindex after FTP.
+
+### Skipped / not touched (1-cluster-per-run)
+- LEAK `commercial fridge repair london` (1 click on `/`, dedicated page 0/14) — needs homepage exact-match weight; homepage is frozen.
+- Leftover `/fridge-freezer-repair(s)-london/` 301s to `/` — would need `web.config` (LOCKED #2).
+- New service page — no GSC row with clicks>10, CTR>15%, pos 4–30, and no owner.
+- `/cold-room-repair-london/` title freeze held.
+- Brands / PR #4 blogs / Foster G3 hero / slider images / `deploy.yml`.

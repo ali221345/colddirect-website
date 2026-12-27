@@ -18,6 +18,9 @@ const LINKS = [
   { href: "/supermarket-fridge-repair-london/", text: "Supermarket Fridge Repair London" },
   { href: "/air-conditioning-repair-london/", text: "Air Conditioning Repair London" }
 ];
+// 2026-12-27 GSC live: keep exact-match anchors on singular money URLs only.
+// Do not add /air-conditioning-repairs-london/ or /chiller-repairs-london/ (plurals noindex).
+// Homepage index.html is DO-NOT-TOUCH; this script is a no-op when the footer block already matches.
 
 const TARGET_FILES = [
   path.join(ROOT, "index.html"),
