@@ -234,3 +234,21 @@ Plesk Git webhook applied the HTML before GitHub FTP: live `/air-conditioning-re
 - New service page — no GSC row with clicks>10, CTR>15%, pos 4–30, and no owner.
 - `/cold-room-repair-london/` title freeze held.
 - Brands / PR #4 blogs / Foster G3 hero / slider images / `deploy.yml`.
+
+### Publish verification — 2026-12-27 07:16 UTC (post FTP + auto-seo)
+
+GitHub Actions "Deploy to WHUK Plesk" run [52073451879](https://github.com/ali221345/colddirect-website/actions/runs/52073451879) **success** (SHA `969073c1`). Preflight + FTP + live auto-seo + smoke + IndexNow + SEO integrity all green. Live Microsoft-IIS/10.0 re-fetched after auto-seo:
+
+| URL | HTTP | robots | canonical | X-Robots-Tag | Bytes | Verdict |
+|---|---|---|---|---|---:|---|
+| `/air-conditioning-repair-london/` | 200 | index, follow | self singular | none | 76,580 | KEEP money singular |
+| `/air-conditioning-repair-london.html` | 301 → slash | (served by slash) | — | none | — | IIS sibling |
+| `/air-conditioning-repairs-london/` | 200 | **noindex, follow** | **singular** | none | 28,309 | trap closed (clone gone) |
+| `/air-conditioning-repairs-london` (bare) | **301 → slash** | — | — | none | — | new web.config rule |
+| `/air-conditioning-repairs-london.html` | 301 → slash | — | — | none | — | IIS sibling |
+| `/chiller-repair-london/` | 200 | index, follow | self singular | none | 55,769 | KEEP |
+| `/chiller-repairs-london/` | 200 | **noindex, follow** | **singular** | none | 35,182 | trap closed |
+| `/ice-machine-repair-london/` | 200 | index, follow | self singular | none | 61,502 | KEEP |
+| `/commercial-dishwasher-repair-london/` | **301** → `/commercial-catering-repair-london/` | — | — | none | — | dishwasher guard held |
+
+GSC URL Inspection Live Test: **not run** (no GSC service-account credentials on this VM). `sitemap.xml` still lists `/chiller-repairs-london/` (auto-seo owns sitemap — not overwritten). Leftover leak `commercial fridge repair london` on `/` still open (homepage frozen).
