@@ -1990,3 +1990,85 @@ eport_only skips the slow sitemap/inspection pass). Writes only to $GITHUB_STEP_
 ## 2026-12-10 16:49 UTC - Autopilot: Deploy to WHUK Plesk - SUCCESS
 - Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/48596603831 | commit b6c23be
 - Metrics: auto-seo + live smoke test=success; critical live pages=success; SEO integrity (live)=failure
+
+## 2026-12-11 19:53 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/48860857078 | commit dc8d129
+- Metrics: archive=colddirect-backup-20261211-194146.zip; SHA-256=15d0589413b258677c63149bcad3692dabfbf24f138cc7bc396929d9c4dd34e1; files=649 (301 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-48860857078
+
+## 2026-12-13 18:03 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/49143133867 | commit af9ad55
+- Metrics: archive=colddirect-backup-20261213-175212.zip; SHA-256=e326bd35813a737fd8c986f3021edeb72f7a4f824ca0c46da441543ed196e887; files=649 (301 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-49143133867
+
+## 2026-12-15 00:02 UTC - Autopilot: GSC Weekly Sync - SUCCESS
+- Workflow: GSC Weekly Sync (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/49424516268 | commit 3ae9850
+- Metrics: dry run=false; report only=false
+- Note: Weekly SEO performance report + watchlist indexing: full tables are in the run's Step Summary / log.
+
+## 2026-12-15 02:31 UTC - Autopilot: Deploy to WHUK Plesk - FAILED
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/49446249966 | commit ada52af
+- Metrics: auto-seo + live smoke test=failure; critical live pages=skipped; SEO integrity (live)=skipped
+
+## 2026-12-15 02:38 UTC - Autopilot: Deploy to WHUK Plesk - FAILED
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/49447531164 | commit 13b1f18
+- Metrics: auto-seo + live smoke test=failure; critical live pages=skipped; SEO integrity (live)=skipped
+
+## 2026-12-15 02:45 UTC - Autopilot: Deploy to WHUK Plesk - FAILED
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/49448525142 | commit 8f9d493
+- Metrics: auto-seo + live smoke test=failure; critical live pages=skipped; SEO integrity (live)=skipped
+
+## 2026-12-15 23:27 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/49671726487 | commit e0129b9
+- Metrics: archive=colddirect-backup-20261215-231457.zip; SHA-256=4b3418b49f340e0ececc01d4289d0b72819cc88e4887beb70d959fcb2bc6bd18; files=656 (307 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-49671726487
+
+## 2026-12-17 10:15 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/50025875316 | commit d14c0ee
+- Metrics: archive=colddirect-backup-20261217-095652.zip; SHA-256=9f8990c41feb4123dcb57d1c0df1a988c1b6578b0ecb1c7db550abec8acff3f3; files=655 (306 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-50025875316
+
+## 2026-12-17 12:33 UTC - Autopilot: Deploy to WHUK Plesk - SUCCESS
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/50053119053 | commit 36b19f2
+- Metrics: auto-seo + live smoke test=success; critical live pages=success; SEO integrity (live)=failure
+
+## 2026-12-19 09:37 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/50469887697 | commit c65bc77
+- Metrics: archive=colddirect-backup-20261219-091840.zip; SHA-256=ffed0450028d520466a621570621bf12de4af098fc8be9e12c395d50741006e5; files=656 (307 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-50469887697
+
+## 2026-12-19 11:03 UTC - Autopilot: Deploy to WHUK Plesk - SUCCESS
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/50479192161 | commit 0bf341b
+- Metrics: auto-seo + live smoke test=success; critical live pages=success; SEO integrity (live)=failure
+
+## 2026-12-21 10:54 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/50782751163 | commit d618011
+- Metrics: archive=colddirect-backup-20261221-104213.zip; SHA-256=5dfc6657f9c76ff3010bd4d130d94e65c70caa70f04c84dee66bb1ac6a1bf322; files=656 (307 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-50782751163
+
+## 2026-12-21 13:56 UTC - Autopilot: GSC Weekly Sync - SUCCESS
+- Workflow: GSC Weekly Sync (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/50815426971 | commit 87bcdc8
+- Metrics: dry run=false; report only=false
+- Note: Weekly SEO performance report + watchlist indexing: full tables are in the run's Step Summary / log.
+
+## 2026-12-23 10:24 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/51306347183 | commit 269cd9a
+- Metrics: archive=colddirect-backup-20261223-101208.zip; SHA-256=921e89a4b47c992663b2ab903599e9644ce2f54410cd0296c4850bc36f770781; files=656 (307 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-51306347183
+
+## 2026-12-23 11:31 UTC - Autopilot: Deploy to WHUK Plesk - SUCCESS
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/51320658023 | commit 2ff3a43
+- Metrics: auto-seo + live smoke test=success; critical live pages=success; SEO integrity (live)=failure
+
+## 2026-12-24 17:18 UTC - Autopilot: Deploy to WHUK Plesk - SUCCESS
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/51632512162 | commit 16c77da
+- Metrics: auto-seo + live smoke test=success; critical live pages=success; SEO integrity (live)=failure
+
+## 2026-12-25 10:59 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/51771986405 | commit 40ecff4
+- Metrics: archive=colddirect-backup-20261225-104026.zip; SHA-256=8d2c1ed649d32c07aac4da2eb7fbe9bfb5f182f9449cd2cd923c8ceff06a893f; files=656 (307 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-51771986405
+
+## 2026-12-27 07:10 UTC - Autopilot: Deploy to WHUK Plesk - FAILED
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/52073305882 | commit 49da1a8
+- Metrics: auto-seo + live smoke test=skipped; critical live pages=skipped; SEO integrity (live)=skipped
+
+## 2026-12-27 07:15 UTC - Autopilot: Deploy to WHUK Plesk - SUCCESS
+- Workflow: Deploy to WHUK Plesk (push) | run: https://github.com/ali221345/colddirect-website/actions/runs/52073451879 | commit 969073c
+- Metrics: auto-seo + live smoke test=success; critical live pages=success; SEO integrity (live)=failure
+
+## 2026-12-27 10:38 UTC - Autopilot: 48h full site backup - SUCCESS
+- Workflow: Site backup (48h) (schedule) | run: https://github.com/ali221345/colddirect-website/actions/runs/52094337086 | commit 1a8fe9a
+- Metrics: archive=colddirect-backup-20261227-102311.zip; SHA-256=74b9d0fb7db64c6128c21fa0bfa5754b044e3505b331ce6c119646c04be83e7a; files=657 (308 html); integrity verified=True; manifest re-check=success; artifact (90 days)=colddirect-site-backup-52094337086

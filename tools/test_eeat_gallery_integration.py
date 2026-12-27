@@ -21,6 +21,7 @@ CORE = [
     "catering-repair-london",
     "commercial-catering-repair-london",
     "cellar-cooler-repair-london",
+    "commercial-appliances-repair-london",
 ]
 PAGES = ["index.html", "about-us/index.html"] + [f"{slug}/index.html" for slug in CORE]
 KITCHEN_PAGES = {

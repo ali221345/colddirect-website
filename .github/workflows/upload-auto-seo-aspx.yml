@@ -1,0 +1,113 @@
+name: Upload auto-seo.aspx + sitemap + Package4 guides (FTP)
+
+# Plain-FTP upload for files that Deploy to WHUK Plesk excludes (auto-seo.aspx,
+# sitemap.xml) and for a forced re-put of the three Package 4 new blog guides
+# when IIS still 404s the slash route after the first FTP-Deploy-Action pass.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "auto-seo.aspx"
+      - "sitemap.xml"
+      - "blog/pub-cellar-cooler-breakdown-guide/**"
+      - "blog/pub-cellar-cooler-breakdown-guide.html"
+      - "blog/commercial-kitchen-refrigeration-breakdown-guide/**"
+      - "blog/commercial-kitchen-refrigeration-breakdown-guide.html"
+      - "blog/commercial-ice-machine-kitchen-ac-breakdown-guide/**"
+      - "blog/commercial-ice-machine-kitchen-ac-breakdown-guide.html"
+      - ".github/workflows/upload-auto-seo-aspx.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: colddirect-production
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload via plain FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "${FTP_SERVER}"
+          test -n "${FTP_USERNAME}"
+          test -n "${FTP_PASSWORD}"
+          python3 - <<'PY'
+          import ftplib, os
+          from pathlib import Path
+
+          host = os.environ["FTP_SERVER"]
+          user = os.environ["FTP_USERNAME"]
+          password = os.environ["FTP_PASSWORD"]
+          root = Path(".")
+          files = [
+              "auto-seo.aspx",
+              "sitemap.xml",
+              "blog/pub-cellar-cooler-breakdown-guide.html",
+              "blog/pub-cellar-cooler-breakdown-guide/index.html",
+              "blog/commercial-kitchen-refrigeration-breakdown-guide.html",
+              "blog/commercial-kitchen-refrigeration-breakdown-guide/index.html",
+              "blog/commercial-ice-machine-kitchen-ac-breakdown-guide.html",
+              "blog/commercial-ice-machine-kitchen-ac-breakdown-guide/index.html",
+          ]
+
+          ftp = ftplib.FTP()
+          ftp.connect(host, 21, timeout=60)
+          ftp.login(user, password)
+          ftp.cwd("/httpdocs")
+          print("connected (plain FTP) /httpdocs", flush=True)
+
+          def ensure_dir(rel: str) -> None:
+              ftp.cwd("/httpdocs")
+              for part in Path(rel).parts[:-1]:
+                  try:
+                      ftp.cwd(part)
+                  except Exception:
+                      ftp.mkd(part)
+                      ftp.cwd(part)
+              ftp.cwd("/httpdocs")
+
+          for rel in files:
+              local = root / rel
+              assert local.is_file(), rel
+              ensure_dir(rel)
+              # If a same-named FILE blocks the folder (Windows FTP quirk), remove it first.
+              parent = str(Path(rel).parent).replace("\\", "/")
+              leaf_dir = Path(rel).parent.name
+              if parent.startswith("blog/") and rel.endswith("/index.html"):
+                  ftp.cwd("/httpdocs/blog")
+                  try:
+                      # try delete file that collides with directory name
+                      ftp.delete(leaf_dir)
+                      print(f"removed colliding file blog/{leaf_dir}", flush=True)
+                  except Exception:
+                      pass
+                  try:
+                      ftp.mkd(leaf_dir)
+                      print(f"ensured dir blog/{leaf_dir}", flush=True)
+                  except Exception:
+                      pass
+                  ftp.cwd("/httpdocs")
+              with local.open("rb") as fh:
+                  ftp.storbinary(f"STOR {rel}", fh)
+              try:
+                  size = ftp.size(rel)
+              except Exception:
+                  size = "?"
+              print(f"uploaded {rel} remote_size={size} local_size={local.stat().st_size}", flush=True)
+
+          ftp.quit()
+          print("OK", flush=True)
+          PY
