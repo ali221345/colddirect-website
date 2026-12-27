@@ -224,7 +224,9 @@ Files touched:
 - `scripts/internal_linking.js` (comment only — homepage footer already points at singulars; `index.html` is DO-NOT-TOUCH so the script was **not** applied to homepage this run)
 - `seo_fixes.md`
 
-Internal links from the new AC plural stub: 12 outbound HEAD 200 (favicon, css, singular AC, chiller, fridge, freezer, cold room, cellar, catering, commercial catering). Zero 4xx. Dishwasher GET still 301 → `/commercial-catering-repair-london/` (equipment URL 404s — not changed). Money singulars still have **no** `X-Robots-Tag`. GSC URL Inspection Live Test: not run (no GSC credentials on this VM). Follow-up: confirm live `/air-conditioning-repairs-london/index.html/` is noindex after FTP.
+Internal links from the new AC plural stub: 12 outbound HEAD 200 (favicon, css, singular AC, chiller, fridge, freezer, cold room, cellar, catering, commercial catering). Zero 4xx. Dishwasher GET still 301 → `/commercial-catering-repair-london/` (equipment URL 404s — not changed). Money singulars still have **no** `X-Robots-Tag`. GSC URL Inspection Live Test: not run (no GSC credentials on this VM).
+
+Plesk Git webhook applied the HTML before GitHub FTP: live `/air-conditioning-repairs-london/` and `/index.html/` are both noindex,follow + canonical to singular (clone gone, 28,767 bytes). `/chiller-repairs-london/` is noindex,follow + canonical to `/chiller-repair-london/`. Money singulars remain index,follow. GitHub Actions run 52073305882 failed `config_parity` because the new AC plural folder needed the existing one-hop bare→slash IIS rule (same pattern as `chiller-repairs-london`). Added `Bare slug to slash: air-conditioning-repairs-london` in root and mirror `web.config`. WordPress `index.php` defaultDocument unchanged. Offline `config_parity` now PARITY OK.
 
 ### Skipped / not touched (1-cluster-per-run)
 - LEAK `commercial fridge repair london` (1 click on `/`, dedicated page 0/14) — needs homepage exact-match weight; homepage is frozen.
