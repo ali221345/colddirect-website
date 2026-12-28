@@ -21,6 +21,9 @@ const LINKS = [
 // 2026-12-27 GSC live: keep exact-match anchors on singular money URLs only.
 // Do not add /air-conditioning-repairs-london/ or /chiller-repairs-london/ (plurals noindex).
 // Homepage index.html is DO-NOT-TOUCH; this script is a no-op when the footer block already matches.
+// 2026-12-28 ranking cron: live IIS re-check PASS. Homepage already has trailing-slash
+// exact-match (or near-exact) anchors to cold-room / commercial-fridge / AC / chiller / ice
+// singulars. Week 19-25 Dec GSC: no new page. Did not run this mutator against index.html.
 
 const TARGET_FILES = [
   path.join(ROOT, "index.html"),

@@ -252,3 +252,31 @@ GitHub Actions "Deploy to WHUK Plesk" run [52073451879](https://github.com/ali22
 | `/commercial-dishwasher-repair-london/` | **301** → `/commercial-catering-repair-london/` | — | — | none | — | dishwasher guard held |
 
 GSC URL Inspection Live Test: **not run** (no GSC service-account credentials on this VM). `sitemap.xml` still lists `/chiller-repairs-london/` (auto-seo owns sitemap — not overwritten). Leftover leak `commercial fridge repair london` on `/` still open (homepage frozen).
+
+## VERIFY — 2026-12-28 07:07 UTC — no new page (GSC reason: opportunity=none; leak held; noindex-trap held)
+
+Keyword Tags: commercial fridge repair london, cold room repair london, air conditioning repair london, Foster freezer repair, Williams freezer repair, commercial refrigeration repair London
+SEO Focus: local intent, commercial, emergency, brand-specific
+Target Borough: Greater London (North London base)
+GSC Source: query=commercial fridge repair london clicks=1 impressions=36 pos=30.6 CTR=2.78% date=2026-12-28 (48h week 19–25 Dec, Site backup run 52094337086) winner=https://www.colddirect.co.uk/ (LEAK; dedicated `/commercial-fridge-repair-london/` 0/13 pos 37.9)
+Reason category: **leak** (open) + **noindex-trap** (closed 27 Dec, verified held) + **opportunity** (none)
+
+Live IIS 07:05 UTC after PR #182 deploy `52134335150` (27 Dec 16:01–16:11). This ranking cron did **not** edit HTML, `web.config`, `deploy.yml`, brands, blog, Foster G3, or homepage.
+
+| URL | HTTP | robots | canonical | X-Robots-Tag | Bytes | vs 27 Dec 07:16 |
+|---|---|---|---|---|---:|---|
+| `/air-conditioning-repair-london/` | 200 | index, follow | self | none | 78,315 | HELD money singular |
+| `/air-conditioning-repairs-london/` | 200 | noindex, follow | singular | none | 28,781 | trap still closed |
+| `/air-conditioning-repairs-london/index.html/` | 200 | noindex, follow | singular | none | 28,781 | clone still gone |
+| `/chiller-repair-london/` | 200 | index, follow | self | none | 57,209 | HELD |
+| `/chiller-repairs-london/` | 200 | noindex, follow | singular | none | 35,748 | trap still closed (IN sitemap) |
+| `/ice-machine-repair-london/` | 200 | index, follow | self | none | 62,372 | HELD |
+| `/ice-machine-repairs-london/` | 200 | (none) | self | none | 35,511 | unique descaling — HOLD |
+| `/commercial-dishwasher-repair-london/` | **301** → catering | — | — | none | — | guard held |
+| sitemap.xml | 200 | — | 133 locs, 0 `.html` | none | 22,537 | sha256 `8c2ada04…` LM 27 Dec 16:11:46 |
+
+Weekly Sync scheduled 28 Dec 06:00 UTC **did not run** (last success 21 Dec `50815426971`). 28-day GSC API still missing. No query meets clicks>10 + CTR>15% + pos 4–30 with no owner. Did **not** create a WordPress page (live is static IIS). Did **not** FTP (docs `[skip ci]`).
+
+Homepage internal links (live 07:05): cold-room phrase + 10 hrefs PASS; commercial-fridge phrase + 9 path hits / 5 `<a>` PASS; dishwasher text 0. `scripts/internal_linking.js` not applied to `index.html` (DO-NOT-TOUCH).
+
+GSC URL Inspection Live Test: **not run**. Next 48h ~29 Dec 03:17 UTC.
