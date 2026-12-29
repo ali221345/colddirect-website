@@ -1,0 +1,63 @@
+section,query_or_page,clicks,impressions,ctr,position,note
+auth,GSC_28DAY_UNAVAILABLE,0,0,0,0,No gsc-oauth.json / GOOGLE_APPLICATION_CREDENTIALS on this VM. Intended window 2026-12-01 to 2026-12-28.
+window,weekly_this,9,6646,0.0013548,55.0,2026-12-20 to 2026-12-26 NEWEST. Source GSC Weekly Sync run 52322873752 job 161821792360 2026-12-28 15:10-15:14 UTC SUCCESS. Sibling selector bc-e09aab4f 05:00 UTC used the same week.
+window,weekly_prev,5,6981,0.0007162,49.9,2026-12-13 to 2026-12-19 from the same Weekly Sync report.
+window,stale_48h_19_25,8,6538,0.0012236,54.5,Superseded. Site backup 48h run 52094337086 week 19-25 Dec. 29 Dec 03:17 even-day 48h DID NOT FIRE.
+window,stale_28d_repo,0,0,0,0,git gsc_report.csv still 2026-09-25 to 2026-10-22. Do not use 30/197 commercial fridge as this week.
+infra,git_tip,0,0,0,0,main df5efbcf 28 Dec skip-ci WORK_LOG after email triage. Content tip d42bd595 PR 182. Last Plesk content deploy 52134335150 27 Dec 16:01-16:11. Ranking docs 8109ab62 28 Dec 07:08 skip-ci.
+infra,sitemap,133,0,0,0,HTTP Last-Modified Mon 28 Dec 2026 07:08:36 GMT. SHA afbd4c137c79e8f077e1529c7a626cfd64c15edb38a82f83b1ae58f2e533d19e bytes 22673. Loc-set held vs 27 Dec. SHA reverted from post-PR182 8c2ada04 (22537 / LM 27 Dec 16:11). 0 .html locs. 0 dishwasher. 133/133 200 per 06:04 sitemap audit.
+infra,weekly_sync,1,0,0,0,28 Dec 15:10 SUCCESS 52322873752 (late vs 06:00). Next Weekly Monday 4 Jan 06:00 UTC.
+infra,48h_slot,0,0,0,0,29 Dec 03:17 even-day DID NOT FIRE. Last 48h 27 Dec 52094337086. Next even-day ~31 Dec 03:17 UTC.
+infra,seo_integrity,10,0,0,0,Last deploy 27 Dec: S_HEALTH=success S_REDIRECTS=success S_SCHEMA=failure S_GSC=success S_VOICE=success. Exact CD-MONEY-V1 still missing on 9 hubs.
+sitewide,this_week_20dec_26dec,9,6646,0.0013548,55.0,"newest GSC week 20-26 Dec. wow vs 13-19 Dec: clicks 5->9 (+80%), impr 6981->6646 (-5%), ctr 0.07%->0.14%, pos 49.9 ▼ +5.1. Money pages together 0 clicks (cellar-cooler lost remaining 2). Homepage 4 clicks LEAK commercial fridge + brand."
+sitewide,prev_13dec_19dec,5,6981,0.0007162,49.9,same Weekly Sync previous week.
+top_queries,cold direct,2,3,0.66666667,1.3,brand query CTR>30% pos 1.3 — not a money WINNER. 2 of 9 site clicks.
+top_queries,commercial fridge repair london,1,41,0.02439024,35.5,PRIORITY-5 LEAK: homepage #1 query 1 clk / 25 impr. Dedicated 0/12 pos 35.9. Family 1/91 pos 34.1.
+top_queries,ice cream machine repair,1,15,0.06666667,27.1,named click. Dedicated /ice-cream-machine-repair-london/ exists live 200. Do not create rival.
+top_queries,cooler repair service near me,1,1,1.0,1.0,named click pos 1.0 CTR 100%. Cellar-cooler money page is 0 clicks this week so this click is NOT on that hub.
+top_queries,foster fridge repair,1,1,1.0,1.0,named click. Dedicated /foster-fridge-repair-london/ live 200 unique title. Brand WINNER-class — freeze that URL title/H1. Do not create rival.
+top_queries,commercial refrigeration service,0,207,0,67.9,
+top_queries,commercial refrigeration repair,0,203,0,65.4,
+top_queries,refrigeration repair london,0,191,0,62.0,fridge page #1 query 0/34
+top_queries,commercial refrigeration london,0,177,0,64.4,
+top_queries,cold room repairs,0,136,0,46.2,dedicated #1 this week 0/52
+top_pages,https://www.colddirect.co.uk/,4,1493,0.00267917,50.4,#1 commercial fridge repair london 1/25 LEAK STILL. Homepage 4 clicks include leak + brand cold direct.
+top_pages,https://www.colddirect.co.uk/fridge-repair-london/,0,134,0.0,64.7,#1 refrigeration repair london 0/34
+top_pages,https://www.colddirect.co.uk/freezer-repair-london/,0,32,0.0,65.7,#1 freezer repair london 0/23
+top_pages,https://www.colddirect.co.uk/commercial-fridge-repair-london/,0,12,0.0,35.9,dedicated 0 clicks; leak click on homepage; pos improved vs 37.9 last week
+top_pages,https://www.colddirect.co.uk/commercial-freezer-repair-london/,0,4,0.0,51.5,
+top_pages,https://www.colddirect.co.uk/cold-room-repair-london/,0,219,0.0,28.1,#1 cold room repairs 0/52; freeze title/H1
+top_pages,https://www.colddirect.co.uk/catering-repair-london/,0,160,0.0,71.6,
+top_pages,https://www.colddirect.co.uk/commercial-appliances-repair-london/,0,286,0.0,73.5,highest impr money page
+top_pages,https://www.colddirect.co.uk/air-conditioning-repair-london/,0,257,0.0,53.1,CLEARED noindex; plural still noindex
+top_pages,https://www.colddirect.co.uk/cellar-cooler-repair-london/,0,117,0.0,36.5,0 clicks this week (lost 2)
+top_pages,https://www.colddirect.co.uk/commercial-fridge-repair-enfield/,0,12,0.0,33.1,watchlist PASS
+query_x_page,commercial fridge repair london | /,1,25,0.04,50.4,LEAK: 1 of exact-query 1 click / 41 impr landed on homepage. Dedicated 0/12.
+query_x_page,cold direct | / (brand),2,3,0.66666667,1.3,brand query; not money WINNER.
+query_x_page,ice cream machine repair | /ice-cream-machine-repair-london/ (inferred),1,15,0.06666667,27.1,dedicated URL exists live 200. Do not create rival.
+query_x_page,foster fridge repair | /foster-fridge-repair-london/ (inferred),1,1,1.0,1.0,dedicated URL live 200 unique title. Freeze title/H1.
+query_x_page,cooler repair service near me | unknown (cellar-cooler page 0 clicks),1,1,1.0,1.0,Do not create a second cellar hub.
+query_x_page,cold room repair london | /cold-room-repair-london/,0,5,0.0,12.4,Exact still best-lands on dedicated WINNER not homepage.
+query_x_page,commercial fridge repairs london | /,0,14,0.0,14.1,strike-distance LEAK variant still lands on homepage
+family,fridge repair london,0,45,0,30.8,20-26 Dec. Dedicated 0/134 pos 64.7. Leftover /fridge-freezer-repair(s)-london/ still 301 to /.
+family,freezer repair london,0,41,0,28.5,20-26 Dec. Dedicated 0/32 pos 65.7.
+family,cold room repair london,0,7,0,11.1,20-26 Dec. Exact 0/5 pos 12.4 best landing WINNER. Dedicated 0/219 pos 28.1.
+family,commercial freezer repair london,0,45,0,46.0,20-26 Dec. Dedicated 0/4 pos 51.5.
+family,commercial fridge repair london,1,91,0.01098901,34.1,20-26 Dec. Exact 1/41/2.44%/pos 35.5 LEAK to homepage. Dedicated 0/12 pos 35.9.
+class,WINNER,0,0,0,0,No money query meets 1 URL >80% clicks AND pos<5 AND CTR>30%. Freeze /cold-room-repair-london/ title/H1. Brand cold direct 2/3/66.67%/pos 1.3 is not a money WINNER. Foster fridge repair 1/1/100%/pos 1.0 is brand WINNER-class on /foster-fridge-repair-london/.
+class,LEAK,1,25,0.04,50.4,commercial fridge repair london 1 click on / not /commercial-fridge-repair-london/. Plural variant 0/14 pos 14.1 also on /. Leftover fridge-freezer 301s still dump to /.
+class,OPPORTUNITY,0,0,0,0,No query with clicks>10 + CTR>15% + pos 4-30 in 20-26 Dec. Biggest strike cold room maintenance 0/25/pos 9.0 on existing WINNER. Stale 28d commercial fridge 30/197/15.2%/pos 9.1 leftover still the only historical OPPORTUNITY — already keyword 5.
+class,NOINDEX_TRAP,0,0,0,0,AC/chiller plurals still noindex follow canonical singular (HELD 29 Dec 07:06). AC /index.html/ clone still gone 28781 stub. Six borough cold-room clones 200 noindex — do not auto-index. Ice plural unique descaling HOLD.
+strike,cold room maintenance,0,25,0,9.0,best landing /cold-room-repair-london/ — biggest strike; optimize WINNER not a new URL
+strike,commercial air conditioning repair,0,23,0,7.9,best landing /air-conditioning-repair-london/
+strike,cellar cooling london,0,18,0,10.9,best landing /cellar-cooler-repair-london/
+strike,commercial fridge repairs london,0,14,0,14.1,best landing / — LEAK variant
+strike,industrial chiller repair,0,10,0,8.6,best landing /chiller-repairs-london/
+strike,ice machine service,0,8,0,6.5,best landing /ice-machine-repairs-london/
+strike,cold room repair london,0,5,0,12.4,best landing /cold-room-repair-london/
+live_held,priority5_titles,1,0,0,0,fridge/freezer/WINNER/comm-fridge/comm-freezer titles held vs 10-29 Dec
+live_held,ac_plural_noindex,1,0,0,0,/air-conditioning-repairs-london/ and /index.html/ 200 noindex follow canonical singular 28781
+live_held,chiller_plural_noindex,1,0,0,0,/chiller-repairs-london/ 200 noindex follow canonical singular 35748 IN sitemap
+live_held,dishwasher,1,0,0,0,301 /commercial-dishwasher-repair-london/ -> /commercial-catering-repair-london/. Sitemap 0. Homepage text 0.
+ranking_cron,2026-12-29-07utc,0,0,0,0,Ranking cron bc-f65105a1. Weekly Sync 28 Dec 15:10 DID run. Newest GSC week 20-26 Dec. 48h 29 Dec 03:17 DID NOT fire. No new page.
+action,no_new_page,0,0,0,0,No OPPORTUNITY. Primary service+location click is commercial fridge repair london LEAK on / — dedicated exists. Homepage frozen. Did not clone-trap ice plural. Did not FTP.

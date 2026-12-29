@@ -1,0 +1,47 @@
+# overnight-seo-404.log 2026-12-29
+# Live IIS Microsoft-IIS/10.0 ranking cron 07:06 UTC
+# No new HTML. Verify 27 Dec noindex-trap + dishwasher guard after Weekly Sync 52322873752.
+
+2026-12-29T07:06:00Z HEAD/GET 200 https://www.colddirect.co.uk/favicon.ico
+2026-12-29T07:06:00Z HEAD/GET 200 https://www.colddirect.co.uk/css/styles.css?v=20261024a
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/air-conditioning-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/chiller-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/ice-machine-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/commercial-fridge-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/commercial-freezer-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/cold-room-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/cellar-cooler-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/catering-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/commercial-catering-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/fridge-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/freezer-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/air-conditioning-repairs-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/chiller-repairs-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/ice-machine-repairs-london/
+2026-12-29T07:06:00Z GET  301 https://www.colddirect.co.uk/commercial-dishwasher-repair-london/ -> /commercial-catering-repair-london/
+2026-12-29T07:06:00Z GET  404 https://www.colddirect.co.uk/commercial-catering-equipment-repair-london/ (not used; guard already 301s to existing catering URL)
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/blog/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/blog/pub-cellar-cooler-breakdown-guide/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/blog/commercial-kitchen-refrigeration-breakdown-guide/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/blog/commercial-ice-machine-kitchen-ac-breakdown-guide/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/foster-fridge-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/ice-cream-machine-repair-london/
+2026-12-29T07:06:00Z HEAD 301 https://www.colddirect.co.uk/fridge-freezer-repair-london/ -> /
+2026-12-29T07:06:00Z HEAD 301 https://www.colddirect.co.uk/fridge-freezer-repairs-london/ -> /
+
+# Live IIS robots/canonical 2026-12-29T07:06Z (GET)
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/air-conditioning-repair-london/ robots=index,follow canonical=self bytes=78315 X-Robots-Tag=none title=Air Conditioning Repair London | 24/7 Same-Day Emergency AC
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/air-conditioning-repairs-london/ robots=noindex,follow canonical=singular bytes=28781
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/air-conditioning-repairs-london/index.html/ robots=noindex,follow canonical=singular bytes=28781 (clone GONE)
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/chiller-repair-london/ robots=index,follow canonical=self bytes=57209
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/chiller-repairs-london/ robots=noindex,follow canonical=singular bytes=35748
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/ice-machine-repair-london/ robots=index,follow canonical=self bytes=62372
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/ice-machine-repairs-london/ robots=(none) canonical=self unique descaling title bytes=35511 HOLD
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/cold-room-repair-london/ robots=(none) canonical=self title=Cold Room Repair London | 24/7 Same-Day Emergency Repairs bytes=107792 FREEZE
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/commercial-fridge-repair-london/ robots=index,follow canonical=self bytes=104687
+2026-12-29T07:06:00Z GET  301 https://www.colddirect.co.uk/commercial-dishwasher-repair-london/ -> /commercial-catering-repair-london/
+2026-12-29T07:06:00Z GET  200 https://www.colddirect.co.uk/commercial-dishwasher-repairs-london/ robots=noindex,follow canonical=/commercial-dishwasher-repair-london/ bytes=12197
+2026-12-29T07:06:00Z HDR  none X-Robots-Tag on money singulars and plurals
+2026-12-29T07:06:00Z SITEMAP 133 locs 0 .html 0 dishwasher sha256=afbd4c137c79e8f077e1529c7a626cfd64c15edb38a82f83b1ae58f2e533d19e bytes=22673 LM=Mon, 28 Dec 2026 07:08:36 GMT
+2026-12-29T07:06:00Z HOME phrase=cold room repair london TRUE hrefs=10; phrase=commercial fridge repair london TRUE hrefs=9; dishwasher text=0
+SUMMARY: 0 broken (4xx/5xx) on money/outbound set except expected equipment-URL 404. Dishwasher guard held. AC/chiller noindex-traps held. Weekly Sync week 20-26 Dec: no opportunity. No new page this cron.

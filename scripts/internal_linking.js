@@ -24,6 +24,9 @@ const LINKS = [
 // 2026-12-28 ranking cron: live IIS re-check PASS. Homepage already has trailing-slash
 // exact-match (or near-exact) anchors to cold-room / commercial-fridge / AC / chiller / ice
 // singulars. Week 19-25 Dec GSC: no new page. Did not run this mutator against index.html.
+// 2026-12-29 ranking cron: Weekly Sync 52322873752 week 20-26 Dec. No opportunity.
+// Live IIS 07:06 UTC: homepage phrase+hrefs PASS (cold-room 10, comm-fridge 9, AC 7).
+// Commercial fridge leak still 1/41 on /. Did not run this mutator against index.html.
 
 const TARGET_FILES = [
   path.join(ROOT, "index.html"),

@@ -280,3 +280,40 @@ Weekly Sync scheduled 28 Dec 06:00 UTC **did not run** (last success 21 Dec `508
 Homepage internal links (live 07:05): cold-room phrase + 10 hrefs PASS; commercial-fridge phrase + 9 path hits / 5 `<a>` PASS; dishwasher text 0. `scripts/internal_linking.js` not applied to `index.html` (DO-NOT-TOUCH).
 
 GSC URL Inspection Live Test: **not run**. Next 48h ~29 Dec 03:17 UTC.
+
+## VERIFY — 2026-12-29 07:06 UTC — no new page (GSC reason: opportunity=none; leak held; noindex-trap held)
+
+Keyword Tags: commercial fridge repair london, cold room repair london, air conditioning repair london, Foster freezer repair, Williams freezer repair, commercial refrigeration repair London
+SEO Focus: local intent, commercial, emergency, brand-specific
+Target Borough: Greater London (North London base)
+GSC Source: query=commercial fridge repair london clicks=1 impressions=41 pos=35.5 CTR=2.44% date=2026-12-29 (Weekly Sync week 20–26 Dec, run `52322873752` 28 Dec 15:10–15:14 UTC) winner=https://www.colddirect.co.uk/ (LEAK; dedicated `/commercial-fridge-repair-london/` 0/12 pos 35.9)
+Reason category: **leak** (open) + **noindex-trap** (closed 27 Dec, verified held) + **opportunity** (none)
+
+**New this run:** Weekly Sync **did fire** (late 15:10 UTC, not 06:00). Sitewide **9 / 6,646 / 0.14% / pos 55.0**. Money pages together **0 clicks**. 48h even-day slot 29 Dec 03:17 **did not run** (last 27 Dec `52094337086`). 28-day GSC API still missing on this VM. Sibling selector `bc-e09aab4f` (05:00) and sitemap audit `bc-5d74e585` (06:04) both IDLE: no new page; sitemap 133/133 ALL-200.
+
+Live IIS 07:06 UTC. This ranking cron did **not** edit HTML, `web.config`, `deploy.yml`, brands, blog, Foster G3, homepage, or sitemap.
+
+| URL | HTTP | robots | canonical | X-Robots-Tag | Bytes | vs 28 Dec 07:05 |
+|---|---|---|---|---|---:|---|
+| `/air-conditioning-repair-london/` | 200 | index, follow | self | none | 78,315 | HELD money singular; title 59 chars |
+| `/air-conditioning-repairs-london/` | 200 | noindex, follow | singular | none | 28,781 | trap still closed |
+| `/air-conditioning-repairs-london/index.html/` | 200 | noindex, follow | singular | none | 28,781 | clone still gone |
+| `/chiller-repair-london/` | 200 | index, follow | self | none | 57,209 | HELD |
+| `/chiller-repairs-london/` | 200 | noindex, follow | singular | none | 35,748 | trap still closed (IN sitemap) |
+| `/ice-machine-repair-london/` | 200 | index, follow | self | none | 62,372 | HELD |
+| `/ice-machine-repairs-london/` | 200 | (none) | self | none | 35,511 | unique descaling — HOLD |
+| `/cold-room-repair-london/` | 200 | (none) | self | none | 107,792 | WINNER title freeze (57) |
+| `/commercial-fridge-repair-london/` | 200 | index, follow | self | none | 104,687 | leak leftover; title held |
+| `/commercial-dishwasher-repair-london/` | **301** → catering | — | — | none | — | guard held |
+| sitemap.xml | 200 | — | 133 locs, 0 `.html` | none | 22,673 | sha256 `afbd4c13…` LM 28 Dec 07:08:36 |
+
+Sitemap body restamped vs 28 Dec ranking (`8c2ada04…` / 22,537 bytes / LM 27 Dec 16:11). Loc-set held (133, 0 `.html`, 0 dishwasher). Likely Plesk git webhook on the 28 Dec `[skip ci]` docs push — auto-seo still owns sitemap; this cron did not overwrite it.
+
+Weekly Sync URL Inspection (28 Dec 15:14, not this VM): money singulars **PASS / Submitted and indexed**. Package 4 ice-guide + pub-cellar **URL is unknown to Google** (regression vs 21 Dec); kitchen still Discovered – currently not indexed.
+
+No query meets clicks>10 + CTR>15% + pos 4–30 with no owner. Did **not** create a WordPress page (live is static IIS). Did **not** FTP (docs `[skip ci]`). Did **not** rewrite money titles/H1s. Biggest strike `cold room maintenance` 0/25 pos 9.0 already lands on WINNER — optimize existing, not a new URL.
+
+Homepage internal links (live 07:06): phrase `cold room repair london` + 10 hrefs PASS; phrase `commercial fridge repair london` + 9 path hits PASS; dishwasher text 0. `scripts/internal_linking.js` not applied to `index.html` (DO-NOT-TOUCH). Leftover `/fridge-freezer-repair(s)-london/` still 301 → `/` (LOCKED #2).
+
+GSC URL Inspection Live Test: **not run** (no credentials on this VM). Next 48h even-day slot ~31 Dec 03:17 UTC. Next Weekly Sync Monday 4 Jan 06:00 UTC.
+
