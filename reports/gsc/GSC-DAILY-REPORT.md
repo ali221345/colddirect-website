@@ -1,170 +1,139 @@
 # Cold Direct GSC daily report
 
-- Generated: 21 September 2026
-- Property: `https://www.colddirect.co.uk/`
-- Last 28 days: 24 August 2026 – 20 September 2026
-- Previous 28 days: 27 July 2026 – 23 August 2026
-- Search Console is usually 2–3 days behind. Figures use data state **all** (includes incomplete recent days).
+- Generated: 29 December 2026 (09:00 UTC cron)
+- Property: `https://www.colddirect.co.uk/` — **confirmed** (live Search Analytics + URL Inspection via GitHub Actions **GSC Weekly Sync** run [52322873752](https://github.com/ali221345/colddirect-website/actions/runs/52322873752), job 161821792360, 28 December 2026 15:10–15:14 UTC, conclusion **success**)
+- Intended last 28 days: 1 December 2026 – 28 December 2026 (end date = yesterday)
+- Intended previous 28 days: 3 November 2026 – 30 November 2026
+- Search Console is usually **2–3 days behind**. Even with credentials, 27–28 December would likely still be incomplete.
 
-## Site totals vs previous period
+## 28-day Search Console pull — unavailable
 
-| Metric | Last 28 days | Previous 28 days | Change |
-|---|---:|---:|---|
-| Clicks | 662 | 191 | +471 (+247%) |
-| Impressions | 66,661 | 79,876 | −13,215 (−17%) |
-| CTR | 0.99% | 0.24% | +0.75 pp |
-| Average position | 31.0 | 30.7 | +0.3 (worse) |
+This Cursor automation VM has **no Search Console MCP** and **no `GSC_CREDENTIALS_JSON`** (env length 0; no `gsc-oauth.json` / `GOOGLE_APPLICATION_CREDENTIALS`). The 28-day query (totals, top 25 queries by clicks, top 25 pages by clicks, top 25 queries by impressions, country and device splits) **was not run**.
 
-Vs yesterday’s report (window ending 19 Sep): clicks 651 → **662**, impressions 68,444 → **66,661**, CTR 0.95% → **0.99%**. Same pattern: fewer broad impressions, stronger commercial clicks.
+**No 28-day clicks, impressions, CTR, or average-position figures are reported below.** September 2026 numbers in the previous `GSC-DAILY-REPORT.md` and git `gsc_report.csv` (window 25 September – 22 October 2026) are stale and must not be treated as current.
 
-## Country and device (last 28 days)
+The only **live** Search Analytics available today is the weekly job’s complete 7-day windows (not 28 days; no country/device dimensions). That is quoted in the next section, with source.
 
-**Country (top by clicks):** UK 615 clicks / 40,677 impr / 1.51% CTR / pos 38.0 · USA 20 / 11,840 / 0.17% / pos 13.4 · Philippines 5 · India 2 · Malaysia 2 · Pakistan 2.
+To restore the full daily 28-day tables, bind the existing GitHub secret `GSC_CREDENTIALS_JSON` into this automation’s environment (or add a Search Console MCP). Do not invent numbers in the meantime.
 
-**Device:** Mobile 444 clicks / 28,542 impr / 1.56% CTR / pos 20.5 · Desktop 210 / 37,596 / 0.56% / pos 39.2 · Tablet 8 / 523 / 1.53% / pos 18.2.
+## Site totals vs previous period (7-day live substitute — not 28 days)
 
-Desktop still takes more impressions than mobile, with about a third of the CTR.
+Source: `tools/gsc_weekly_report.py` on 28 December 2026, property `https://www.colddirect.co.uk/`, data lag respected (window ends on the newest complete day).
 
-## Top 25 queries by clicks
+| Metric | This week (20–26 Dec 2026) | Previous week (13–19 Dec 2026) | Change |
+|---|---:|---:|---:|
+| Clicks | 9 | 5 | +4 (+80%) |
+| Impressions | 6,646 | 6,981 | −335 (−5%) |
+| CTR | 0.14% | 0.07% | +0.06 pp |
+| Average position | 55.0 | 49.9 | +5.1 (worse) |
 
-| Query | Clicks | Impr | CTR | Pos |
-|---|---:|---:|---:|---:|
-| cold room repair london | 119 | 180 | 66.1% | 4.3 |
-| commercial fridge repair london | 36 | 140 | 25.7% | 11.7 |
-| fridge repair london | 26 | 206 | 12.6% | 20.1 |
-| cold direct | 16 | 57 | 28.1% | 2.5 |
-| freezer repair london | 15 | 101 | 14.9% | 27.8 |
-| commercial freezer repair london | 10 | 13 | 76.9% | 4.8 |
-| ice cream machine repair | 8 | 66 | 12.1% | 10.1 |
-| ice machine repair london | 5 | 7 | 71.4% | 5.7 |
-| freezer room repair london | 4 | 27 | 14.8% | 37.7 |
-| ice cream machine repair near me | 4 | 41 | 9.8% | 8.0 |
-| cold room repair | 3 | 131 | 2.3% | 12.5 |
-| foster fridge repair | 3 | 21 | 14.3% | 9.7 |
-| ice machine repair | 3 | 93 | 3.2% | 19.7 |
-| walk in fridge repair | 3 | 40 | 7.5% | 24.0 |
-| catering repairs london | 2 | 5 | 40.0% | 34.4 |
-| commercial appliances repair london | 2 | 15 | 13.3% | 10.2 |
-| crescent ice | 2 | 94 | 2.1% | 1.0 |
-| air conditioning repair london | 1 | 157 | 0.6% | 53.5 |
-| cellar cooling london | 1 | 6 | 16.7% | 26.3 |
-| chiller repair near me | 1 | 51 | 2.0% | 11.6 |
-| chiller surge causes | 1 | 11 | 9.1% | 9.0 |
-| commercial fridge repairs | 1 | 75 | 1.3% | 39.0 |
-| different types of ice | 1 | 594 | 0.2% | 3.6 |
-| easy ice cream recipes for ice cream maker | 1 | 4 | 25.0% | 39.8 |
-| fridge brands | 1 | 1,790 | 0.1% | 2.9 |
+28-day totals: **not available**.
+
+## Country and device
+
+**Not available.** The weekly Search Analytics pull does not request `country` or `device` dimensions. A 28-day split (row limit 20) needs credentials on this job.
+
+## Top 25 queries by clicks (this week 20–26 Dec — live)
+
+Weekly job sorts by clicks, then impressions. This is **not** a 28-day table.
+
+| # | Query | Clicks | Impr | CTR | Pos | Pos. WoW |
+|---|---|---:|---:|---:|---:|---|
+| 1 | cold direct | 2 | 3 | 66.67% | 1.3 | improved 3.2 |
+| 2 | commercial fridge repair london | 1 | 41 | 2.44% | 35.5 | worse 5.3 |
+| 3 | ice cream machine repair | 1 | 15 | 6.67% | 27.1 | worse 2.9 |
+| 4 | cooler repair service near me | 1 | 1 | 100.00% | 1.0 | n/a |
+| 5 | foster fridge repair | 1 | 1 | 100.00% | 1.0 | improved 9.2 |
+| 6 | commercial refrigeration service | 0 | 207 | 0.00% | 67.9 | worse 2.2 |
+| 7 | commercial refrigeration repair | 0 | 203 | 0.00% | 65.4 | worse 1.7 |
+| 8 | refrigeration repair london | 0 | 191 | 0.00% | 62.0 | improved 0.4 |
+| 9 | commercial refrigeration london | 0 | 177 | 0.00% | 64.4 | worse 3.6 |
+| 10 | cold room repairs | 0 | 136 | 0.00% | 46.2 | improved 0.9 |
+| 11 | catering fridge freezer breakdown | 0 | 128 | 0.00% | 69.8 | worse 4.5 |
+| 12 | commercial freezer breakdown | 0 | 116 | 0.00% | 74.4 | worse 4.9 |
+| 13 | commercial refrigerator service | 0 | 106 | 0.00% | 61.8 | worse 1.6 |
+| 14 | refrigeration repairs | 0 | 106 | 0.00% | 66.6 | worse 7.3 |
+| 15 | commercial chiller repair | 0 | 101 | 0.00% | 64.1 | worse 1.8 |
+| 16 | refrigeration repair | 0 | 100 | 0.00% | 65.3 | worse 4.0 |
+| 17 | commercial refrigeration repairs | 0 | 83 | 0.00% | 74.5 | worse 10.9 |
+| 18 | commercial refrigerator repair near me | 0 | 83 | 0.00% | 58.8 | worse 6.1 |
+| 19 | catering refrigeration breakdown | 0 | 82 | 0.00% | 76.2 | improved 0.8 |
+| 20 | refrigeration service support | 0 | 81 | 0.00% | 72.8 | worse 0.6 |
+| 21 | commercial chiller service | 0 | 75 | 0.00% | 65.1 | improved 4.4 |
+| 22 | commercial refrigeration services | 0 | 70 | 0.00% | 72.3 | worse 0.9 |
+| 23 | refrigerator repairs london | 0 | 64 | 0.00% | 67.4 | worse 19.8 |
+| 24 | commercial fridge repair | 0 | 63 | 0.00% | 40.1 | improved 14.1 |
+| 25 | commercial refrigeration maintenance | 0 | 63 | 0.00% | 65.7 | worse 13.3 |
 
 ## Top 25 queries by impressions
 
-| Query | Impr | Clicks | CTR | Pos |
-|---|---:|---:|---:|---:|
-| fridge brands | 1,790 | 1 | 0.1% | 2.9 |
-| types of ice | 987 | 1 | 0.1% | 4.3 |
-| different types of ice | 594 | 1 | 0.2% | 3.6 |
-| types of ice cubes | 414 | 1 | 0.2% | 2.8 |
-| type of ice | 238 | 1 | 0.4% | 3.1 |
-| fridge repair london | 206 | 26 | 12.6% | 20.1 |
-| cold room repair london | 180 | 119 | 66.1% | 4.3 |
-| air conditioning repair london | 157 | 1 | 0.6% | 53.5 |
-| commercial fridge repair london | 140 | 36 | 25.7% | 11.7 |
-| cold room repair | 131 | 3 | 2.3% | 12.5 |
-| wine fridge repair near me | 115 | 1 | 0.9% | 8.4 |
-| freezer repair london | 101 | 15 | 14.9% | 27.8 |
-| crescent ice | 94 | 2 | 2.1% | 1.0 |
-| ice machine repair | 93 | 3 | 3.2% | 19.7 |
-| air conditioner repair london | 84 | 0 | 0.0% | 46.8 |
+Same 7-day list as above for rows 6–25 (highest impressions this week, all 0 clicks). No query in this complete week had more than 207 impressions. **28-day impression ranking: not available.**
 
-## Top 25 pages by clicks
+## Top pages by clicks (money-page table from the weekly job — not a sitewide top 25)
 
-| Page | Clicks | Impr | CTR | Pos |
-|---|---:|---:|---:|---:|
-| https://www.colddirect.co.uk/ | 221 | 5,407 | 4.1% | 33.4 |
-| /cold-room-repairs-london | 112 | 1,533 | 7.3% | 36.1 |
-| /ice-cream-maker-repairs-london | 42 | 725 | 5.8% | 12.6 |
-| /polar-repairs-london | 33 | 477 | 6.9% | 28.7 |
-| /walk-in-freezer-repairs-london | 23 | 377 | 6.1% | 28.6 |
-| /william-repairs-london | 19 | 385 | 4.9% | 46.5 |
-| /ice-machine-repairs-london | 17 | 895 | 1.9% | 13.2 |
-| /walk-in-fridge-repairs-london | 16 | 302 | 5.3% | 39.5 |
-| /foster-repairs-london | 15 | 262 | 5.7% | 27.1 |
-| /wine-cooler-repairs-london | 15 | 413 | 3.6% | 15.3 |
-| /blog/different-types-of-ice | 13 | 7,237 | 0.2% | 5.7 |
-| /fridge-freezer-repairs-london | 13 | 264 | 4.9% | 60.1 |
-| /ice-cream-machine-repair-london | 13 | 76 | 17.1% | 37.9 |
-| /blog/smeg-fridge-freezer-control-panel | 12 | 4,237 | 0.3% | 12.1 |
-| /refrigeration-brands-repairs-london | 11 | 5,160 | 0.2% | 7.9 |
-| /commercial-freezer-repair-north-london | 9 | 42 | 21.4% | 43.6 |
-| /ice-machine-repair-london | 9 | 354 | 2.5% | 9.6 |
-| /catering-repair-london | 8 | 116 | 6.9% | 34.0 |
-| /chiller-repairs-london | 8 | 3,889 | 0.2% | 36.1 |
-| /polar-fridge-repair-london | 7 | 61 | 11.5% | 34.2 |
-| /blog/reset-portable-ice-maker | 6 | 863 | 0.7% | 9.7 |
-| /williams-freezer-repair-london | 6 | 33 | 18.2% | 21.6 |
-| /blog/cold-room-troubleshooting | 5 | 500 | 1.0% | 11.7 |
-| /blog/reset-refrigerator-compressor | 5 | 2,010 | 0.2% | 9.1 |
-| /display-cabinet-repair-north-london | 5 | 19 | 26.3% | 4.9 |
+The weekly report does not return a sitewide top-25 pages query. Live figures below are homepage + 9 money hubs + Enfield for 20–26 December 2026.
 
-## Watch queries
+| Page | Clicks (WoW) | Impr (WoW) | CTR | Pos (WoW) | #1 query this week |
+|---|---|---|---:|---|---|
+| Homepage `/` | 4 (+3, +300%) | 1,493 (−409, −22%) | 0.27% | 50.4 (worse 1.7) | commercial fridge repair london — 1 clk / 25 impr |
+| `/fridge-repair-london/` | 0 | 134 (+27, +25%) | 0.00% | 64.7 (worse 6.1) | refrigeration repair london — 0 / 34 |
+| `/freezer-repair-london/` | 0 | 32 (−35, −52%) | 0.00% | 65.7 (better 4.3) | freezer repair london — 0 / 23 |
+| `/commercial-fridge-repair-london/` | 0 | 12 (−18, −60%) | 0.00% | 35.9 (better 37.8) | smeg fridge freezer control panel — 0 / 1 |
+| `/commercial-freezer-repair-london/` | 0 | 4 (−6, −60%) | 0.00% | 51.5 (better 10.5) | commercial freezer breakdown — 0 / 4 (prev. week) |
+| `/cold-room-repair-london/` | 0 | 219 (+8, +4%) | 0.00% | 28.1 (better 7.4) | cold room repairs — 0 / 52 |
+| `/catering-repair-london/` | 0 | 160 (+57, +55%) | 0.00% | 71.6 (better 2.2) | catering fridge freezer breakdown — 0 / 41 |
+| `/commercial-appliances-repair-london/` | 0 | 286 (−76, −21%) | 0.00% | 73.5 (better 0.3) | catering refrigeration breakdown — 0 / 37 |
+| `/air-conditioning-repair-london/` | 0 | 257 (+57, +28%) | 0.00% | 53.1 (better 6.2) | commercial air con repair — 0 / 36 |
+| `/cellar-cooler-repair-london/` | 0 (−2, −100%) | 117 (−18, −13%) | 0.00% | 36.5 (worse 7.1) | cellar repair — 0 / 27 |
+| `/commercial-fridge-repair-enfield/` | 0 | 12 (−2, −14%) | 0.00% | 33.1 (better 2.8) | commercial refrigerator repair near me — 0 / 5 |
 
-| Query | Clicks | Impr | CTR | Pos | vs yesterday |
+The nine core money pages together: **0 clicks** (was 2 the previous week; cellar cooler lost those two).
+
+## Watch queries (7-day live; 28-day not available)
+
+| Query | Clicks | Impr | CTR | Pos | Notes (20–26 Dec) |
 |---|---:|---:|---:|---:|---|
-| cold room repair london | 119 | 180 | 66.1% | 4.3 | +5 clicks |
-| commercial fridge repair london | 36 | 140 | 25.7% | 11.7 | +7 clicks, pos 12.4 → 11.7 |
-| fridge repair london | 26 | 206 | 12.6% | 20.1 | unchanged clicks |
-| freezer repair london | 15 | 101 | 14.9% | 27.8 | +1 click |
-| commercial freezer repair london | 10 | 13 | 76.9% | 4.8 | unchanged |
+| cold room repair london | 0 | 5 | 0.00% | 12.4 | Best landing: `/cold-room-repair-london/`. Family: 0 clicks / 7 impr / pos 11.1 |
+| commercial fridge repair london | 1 | 41 | 2.44% | 35.5 | Exact-query click landed on **homepage** (1 / 25), not the dedicated URL (0 / 12, pos 35.9). Family: 1 / 91 / pos 34.1 |
+| fridge repair london | 0 | — | — | — | Exact not in top 25. Dedicated page 0 clicks / 134 impr / pos 64.7. Family: 0 / 45 / pos 30.8 |
+| freezer repair london | 0 | 23* | 0.00% | — | Dedicated page #1 query 0 / 23. Family: 0 / 41 / pos 28.5 |
+| commercial freezer repair london | 0 | — | — | — | Exact not in top 25. Dedicated page 0 / 4 / pos 51.5. Family: 0 / 45 / pos 46.0 |
 
-All five still far above the previous 28-day window (most had 0–1 clicks then). Commercial fridge is the best day-on-day money-query move.
+\*23 impressions is the dedicated-page #1-query figure from the weekly money-page table, not a sitewide exact-query row.
 
-## Watch pages (last 28 days)
+## Watch pages (7-day live)
 
-| Page | Clicks | Impr | CTR | Pos |
-|---|---:|---:|---:|---:|
-| Homepage `/` | 221 | 5,407 | 4.1% | 33.4 |
-| /cold-room-repairs-london | 112 | 1,533 | 7.3% | 36.1 |
-| /fridge-repair-london | 5 | 81 | 6.2% | 57.6 |
-| /freezer-repair-london | 1 | 27 | 3.7% | 68.9 |
-| /commercial-fridge-repair-london | 1 | 182 | 0.5% | 74.9 |
-| /commercial-freezer-repair-london | 2 | 22 | 9.1% | 57.0 |
-| /fridge-repairs-london (plural) | 0 | 554 | 0.0% | 45.2 |
-| /freezer-repairs-london (plural) | 2 | 280 | 0.7% | 67.0 |
-
-The query `commercial fridge repair london` now has 36 clicks at pos 11.7, but the service URL is still ~pos 75 with 1 click. Homepage and other URLs are taking those clicks.
+See the money-page table. Homepage holds 4 of 9 site clicks, including the commercial-fridge leak. Cold-room, fridge, freezer, commercial-fridge and commercial-freezer hubs: **0 clicks**. URL Inspection on 28 December: all six watch URLs **PASS / Submitted and indexed**. This job did **not** request indexing.
 
 ## High-impression, low-CTR queries (impr > 300, CTR < 2%)
 
-| Query | Impr | Clicks | CTR | Pos |
-|---|---:|---:|---:|---:|
-| fridge brands | 1,790 | 1 | 0.06% | 2.9 |
-| types of ice | 987 | 1 | 0.10% | 4.3 |
-| different types of ice | 594 | 1 | 0.17% | 3.6 |
-| types of ice cubes | 414 | 1 | 0.24% | 2.8 |
+**None in the complete 7-day window** (highest impressions this week: 207). Whether any query meets that threshold over 28 days **cannot be measured** without a 28-day pull.
 
-Informational rankings are unchanged: high positions, almost no repair intent.
+Closest 7-day pattern: generic refrigeration queries (rows 6–9 above) at 177–207 impressions, 0 clicks, average position ~62–68.
 
-## Movers and risks
+## Movers and risks (from the 7-day live pull only)
 
-- **Win:** Site clicks +247% vs the prior 28 days (191 → 662); +11 clicks vs yesterday’s window.
-- **Win:** `commercial fridge repair london` jumped to 36 clicks, 25.7% CTR, pos 11.7 (was 29 clicks / pos 12.4 yesterday).
-- **Win:** `cold room repair london` 119 clicks, 66% CTR, pos 4.3; `/cold-room-repairs-london` 112 clicks.
-- **Risk:** `/commercial-fridge-repair-london` still ~pos 75 with 182 impressions and 1 click while the query ranks ~12.
-- **Risk:** `/fridge-repairs-london` 554 impressions, 0 clicks; singular fridge URL still thin (81 impr).
-- **Risk:** Ice/brands queries still soak ~3,800 impressions at pos 2–4 with ~0.1% CTR.
-- **Risk:** Average position still ~31; desktop CTR 0.56% vs mobile 1.56%.
-- **Risk:** `air conditioning repair london` 157 impressions, 1 click, pos 53.5.
+- **Win:** Site clicks 5 → 9 (+80%); CTR 0.07% → 0.14%.
+- **Win:** `/commercial-fridge-repair-london/` average position improved by 37.8 places (to 35.9) though still 0 clicks and only 12 impressions.
+- **Win:** `/cold-room-repair-london/` still the strongest money-page position (28.1, better by 7.4) with 219 impressions; exact `cold room repair london` sits at pos 12.4 on that URL.
+- **Risk:** Nine money hubs together have **0 clicks**; cellar cooler lost the previous week’s 2.
+- **Risk:** `commercial fridge repair london` still leaks the only money click to the homepage (dedicated URL indexed, 0 clicks).
+- **Risk:** Average position worsened 49.9 → 55.0; `refrigerator repairs london` dropped 19.8 places.
+- **Risk:** 28-day country/device/top-pages and period-on-period movers are **unknown** until credentials are bound to this job.
+- **Infra:** Next scheduled Weekly Sync is Monday 4 January 2027 06:00 UTC (public-repo schedule often runs later the same day). 29 December even-day 48-hour backup did not fire.
 
 ## Recommended next actions (do not edit HTML in this report run)
 
-1. **SEO Writer:** Strengthen `/commercial-fridge-repair-london` so the pos-12 query lands on that URL, not the homepage. This is the clearest gap today.
-2. **SEO Writer / redirects:** Collapse fridge-repair vs fridge-repairs (and freezer singular/plural).
-3. **Indexer:** After that content fix, inspect `/commercial-fridge-repair-london` then `/fridge-repair-london` (max 2/day).
-4. Leave informational ice/brands blogs unless titles/meta are rewritten to filter non-repair traffic.
+1. **Platform:** Bind GitHub secret `GSC_CREDENTIALS_JSON` (already used by GSC Weekly Sync) into this daily automation, or attach a Search Console MCP, so the 28-day totals / top 25 / country / device queries can actually run.
+2. **SEO Writer (later session):** Keep `/commercial-fridge-repair-london/` as the target URL for `commercial fridge repair london`. The leak is homepage, not a missing page. Do not clone a second hub. Do not rewrite frozen money titles/H1 in this job.
+3. **SEO Writer:** Strike-distance to work on existing URLs, not new pages — `cold room maintenance` (pos 9.0, 25 impr → `/cold-room-repair-london/`); `commercial fridge repairs london` (pos 14.1, 14 impr, still landing on `/`).
+4. **Indexer:** Do not ping from this daily job. Core money URLs already inspect as indexed. Two watchlist URLs remain redirects (`/cold-room-repair-edgware/`, `/cold-room-repair-wembley/`).
+5. Leave informational/generic refrigeration queries (0% CTR at pos 60+) until a 28-day CTR table exists; do not chase them with title churn.
 
 ## Chat summary
 
-**Totals:** 662 clicks (was 191), 66,661 impressions, CTR 0.99% (was 0.24%), average position 31.0.
+**Totals (7-day live, 20–26 Dec vs 13–19 Dec):** 9 clicks (was 5), 6,646 impressions (was 6,981), CTR 0.14% (was 0.07%), average position 55.0 (was 49.9). **28-day totals: not available.**
 
-**3 biggest wins:** (1) Clicks still ~3.5× the prior period, up 11 vs yesterday. (2) Commercial fridge repair london — 36 clicks, pos 11.7. (3) Cold room repair london — 119 clicks, 66% CTR.
+**3 biggest wins:** (1) Clicks +80% week-on-week. (2) CTR doubled. (3) Commercial-fridge dedicated URL position improved ~38 places (still 0 clicks).
 
-**3 biggest risks:** (1) Commercial fridge service URL still pos ~75. (2) Plural fridge-repairs URL: 554 impressions, 0 clicks. (3) Ice/brands blogs soaking impressions at ~0.1% CTR.
+**3 biggest risks:** (1) All nine money hubs at 0 clicks; cellar lost the last 2. (2) `commercial fridge repair london` still leaking to the homepage. (3) This daily job still cannot pull 28-day Search Analytics (no credentials / no MCP).
