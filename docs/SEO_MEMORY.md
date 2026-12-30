@@ -1,0 +1,275 @@
+# SEO memory: Cold Direct
+
+The lasting record of SEO targets, frozen elements, past work and results. Working rules and commands are in `CLAUDE.md`.
+
+Page data below was read from commit `6a36a1d` on 2026-12-30.
+
+## Permanent operating rules
+
+### 1. Persistent memory: zero repetition
+
+- **Read this file before any suggestion or edit.** Know what has been done, what worked, what failed and what is frozen.
+- **After every change, even a small one, add an entry to the change log** using the template below.
+- **Never redo, revert or repeat a past SEO edit** unless new data proves the earlier change failed.
+
+### 2. Human, organic SEO: no spam, no robotic churn
+
+- **Diagnose first,** make a small targeted improvement, then let Google crawl and settle before touching the same page again.
+- **Never** stuff keywords, repeat exact-match phrases unnaturally, create doorway pages, or bulk-rewrite pages from a template.
+- **Write in natural, trustworthy British English** for commercial customers in London, showing real engineering expertise: Ali Hossein Khorani, F-Gas Category I, commercial only.
+
+## Positioning
+
+- **Commercial only, no domestic work.**
+- **Base:** 27 Felixstowe Road, Enfield, London N9 0DX
+- **Coverage:** North London and a 25-mile radius across Greater London, plus the Hertfordshire and Essex borders.
+
+## Core keywords and page map
+
+Every page below has a self-referencing canonical: `https://www.colddirect.co.uk` plus the path shown.
+
+| # | Primary keyword | Page and canonical path | Current title |
+|---|---|---|---|
+| 1 | commercial fridge repair London | `/commercial-fridge-repair-london/` | Commercial Fridge Repair London \| 24/7 Same-Day Service |
+| 2 | fridge repair London | `/fridge-repair-london/` | Fridge Repair London \| Same-Day 24/7 Emergency Engineers |
+| 3 | commercial freezer repair London | `/commercial-freezer-repair-london/` | Commercial Freezer Repair London \| 24/7 Same-Day Service |
+| 4 | cold room repair London | `/cold-room-repair-london/` | Cold Room Repair London \| 24/7 Same-Day Emergency Repairs |
+| 5 | commercial catering repair London | `/commercial-catering-repair-london/` | Commercial Catering Repair London \| 24/7 Same-Day Service |
+| 6 | commercial appliances repair London | `/commercial-appliances-repair-london/` | Commercial Appliances Repair London \| 24/7 Kitchen Engineers |
+| 7 | walk-in cold room engineers | `/cold-room-repair-london/` (shared with 4) | As 4 |
+| 8 | cellar cooler repair London | `/cellar-cooler-repair-london/` | Cellar Cooler Repair London \| 24/7 Pub & Bar Engineers |
+| 9 | ice machine repair London | `/ice-machine-repair-london/` | Ice Machine Repairs & Service London |
+| 10 | air conditioning repair London | `/air-conditioning-repair-london/` | Air Conditioning Repair London \| 24/7 Same-Day Emergency AC |
+
+**Natural variations:** repairs, service, services, emergency, cheap, affordable. Use them only where they read naturally. Never create a page for a variation.
+
+**Services outside the core 10:** `/ice-cream-machine-repair-london/`, `/display-cabinet-repair-london/`, `/commercial-display-cabinet-repair-london/`, `/freezer-room-repair-london/`.
+
+## Protected pages
+
+No blind title, URL or canonical changes. The 10 keywords map to nine pages. The repo's own lock also covers the homepage, `/freezer-repair-london/` and `/catering-repair-london/`, so all 12 are protected (confirmed by the owner on 2026-12-30):
+
+- `/`
+- `/fridge-repair-london/`
+- `/freezer-repair-london/`
+- `/commercial-fridge-repair-london/`
+- `/commercial-freezer-repair-london/`
+- `/cold-room-repair-london/`
+- `/catering-repair-london/`
+- `/commercial-catering-repair-london/`
+- `/commercial-appliances-repair-london/`
+- `/cellar-cooler-repair-london/`
+- `/ice-machine-repair-london/`
+- `/air-conditioning-repair-london/`
+
+Before proposing a change to one, record:
+
+1. The symptom, with dates and Search Console data.
+2. Causes checked: indexing, canonical, redirects, internal links, competing pages, content, recent changes.
+3. The most likely root cause and its evidence.
+4. The smallest fix, and how to roll it back.
+
+## Protected redirects
+
+Single-hop `301`s, defined in both `.htaccess` and `web.config`. The rules cover the bare, `/`, `.html` and `.asp` forms.
+
+| From | To |
+|---|---|
+| `/fridge-repairs-london` | `/fridge-repair-london/` |
+| `/freezer-repairs-london` | `/freezer-repair-london/` |
+| `/commercial-fridge-repairs-london` | `/commercial-fridge-repair-london/` |
+
+`tools/config_parity.py` passed on 2026-12-30. That is an offline check of the rules, not a live test.
+
+**Other redirects to preserve:** `/cold-room-repairs-london` and `/walk-in-cold-room-repair-london` → `/cold-room-repair-london/`.
+
+**Do not redirect without new evidence:** `/ice-machine-repairs-london/`. It is a separate live page about descaling and planned servicing.
+
+## Protected schema and E-E-A-T
+
+Never remove these from the `Person` node inside `#business`:
+
+- **Person:** Ali Hossein Khorani
+- **Qualification:** City & Guilds Level 2 Award in F Gas and ODS Regulations, Category I
+- **Environment Agency waste carrier registration:** `CBDL485619`
+- **Safety test:** CITB Health, Safety & Environment Specialist HVACR test
+
+Present on the homepage, `/about-us/` and every protected page **except** `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`.
+
+If a credential expires or changes, tell the owner. Do not edit or remove it.
+
+## Overlap review, 2026-12-30
+
+### Cold room repair London and walk-in cold room engineers: low risk
+
+- One page correctly targets both. `/walk-in-cold-room-repair-london/` already redirects to it.
+- The page uses "walk-in cold room" 13 times, and its H1 mentions "Walk-In Chiller Engineers". It does not use the exact phrase "walk-in cold room engineers".
+- **Decision:** keep one page. Do not create a separate page for keyword 7.
+- **Watch:** `/commercial-cold-room-repair-london/` is titled "Modular Cold Storage Plant Rooms London", but still has the H2 "Emergency Cold Room Repair London" and 52 internal links reading "commercial cold room repair London". These send mixed signals.
+
+### Commercial catering repair London and commercial appliances repair London: real overlap
+
+- The pages have distinct titles, H1s and self-referencing canonicals. That part is right.
+- **Main cause: internal links.** Of about 396 text links to the appliances page, about 356 use "catering" wording and only about 40 use "appliances". The catering page receives about 241 "catering" links.
+- **On the page:** the appliances page has the H2s "Commercial Catering Repair London: Controller Fault Codes…" and "Frequently Asked Questions — Commercial Catering & Refrigeration Appliances Repair London".
+- **In the tooling:** `tools/money_data.py` still describes the appliances page as the "commercial catering repair London hub". `auto-seo.aspx` still holds a catering title for it, although the live job preserves existing titles.
+- About a third of the appliances page's five-word phrases also appear on the catering page. This includes shared navigation and footer text.
+- **History:** the catering page was once canonicalised to the appliances page. That was reversed on 2026-12-15. The links and tooling were only partly updated.
+- **Suggested fix, not approved:** correct the source data, then the links in small batches, then the two H2s. Leave both titles, URLs and canonicals alone.
+- **Watch:** `/catering-repair-london/` shares much more text with the catering page (about 54%, same measure).
+
+Link counts cover root HTML only, not the mirror, and are approximate.
+
+## Commercial-only check: fridge repair London
+
+**Confirmed on 2026-12-30,** in the repo and on the live page. A banner above the H1 reads "COMMERCIAL ONLY - We Don't Repair Domestic Fridge/Freezers". The intro, body and FAQs repeat the point. The title does not say "commercial", but the meta description names restaurants, pubs and shops. No change needed.
+
+## What the record shows
+
+- **Clicks have fallen sharply,** from an inflated peak of 115 a week in late October to about 8 in late December. See the click-drop investigation below.
+- **Many large changes landed close together** between October and December, so the effect of any one of them cannot be isolated. This is the strongest reason to slow down.
+- **Indexing worked.** The 28 December check reported the money pages as submitted and indexed.
+- **Not yet indexed on 28 December:** the ice machine and pub cellar guides were unknown to Google. The commercial kitchen guide was discovered but not indexed.
+- **Tried and reversed:** canonicalising the catering page to the appliances page. Do not repeat it without new data.
+
+## Click-drop investigation, 2026-12-30
+
+Read-only. No pages were changed. Figures come from the Search Console reports in the GitHub Actions logs ("GSC Weekly Sync" and "Site backup (48h)"). Report windows overlap, so do not add them together.
+
+**Conclusion:** the most likely cause of the lasting drop is a site-wide loss of rankings during Google's November 2026 core update. The October starting point was also inflated. The realistic fall is from about 40–70 clicks a week to about 8, not from 99 or 115.
+
+| Week | Clicks | Impressions | Average position | Homepage position |
+|---|---|---|---|---|
+| 30 Sep–6 Oct | 42 | 8,655 | 29.9 | not recorded |
+| 21–27 Oct (peak) | 115 | 7,132 | 27.9 | 18.9 |
+| 3–9 Nov | 21 | 8,358 | 31.9 | 21.0 |
+| 15–21 Nov | 6 | 6,672 | 43.0 | 43.1 |
+| 19–25 Nov | 5 | 7,277 | 50.9 | 48.8 |
+| 21–27 Dec | 8 | 6,284 | 55.4 | 49.6 |
+
+### Phase 1: late October to 9 November
+
+Clicks fell from 115 to 21 while average position barely moved (27.9 to 31.9).
+
+- **The peak looks unnatural.** "fridge repair london" had 22 clicks from 121 impressions (18%) at position 9.6, then 1 from 108 (about 1%) at position 11.0.
+- **25 October alone brought at least 25 clicks.** The voice widget was being changed repeatedly that day, so some clicks may have come from the team or tools testing the site. **Not proven.**
+- **Some loss was real.** "cold room repair london" slipped from position 6.2 to 11.1.
+
+### Phase 2: 13 to 25 November
+
+This is the lasting damage. The homepage fell from about position 21 to 49, and nearly every money page fell too.
+
+- Google's November 2026 core update ran from 10 to 24 November. Industry reports saw most movement from 13–14 November, which matches this site.
+- A December core update followed from 2 to 18 December, with a spam update on 8–9 December. Neither brought a recovery.
+
+### Likely contributor: repetition added before the update
+
+Google gives no site-specific reasons, so this is the best explanation, not a proven cause. Median values across indexable service pages:
+
+| Measure | 18 Oct | 10 Nov | 29 Dec |
+|---|---|---|---|
+| Page text also found on at least 10% of service pages | 19% | 43% | 41% |
+| Uses of "London" per page | 25 | 58 | 55 |
+| Words per page | 841 | 1,344 | 1,337 |
+| Indexable service pages | 103 | 122 | 122 |
+| Area pages among them | 40 | 51 | 51 |
+
+The increase came from bulk edits: keyword blocks, internal-link blocks and new area pages. The November clean-up barely reduced it.
+
+Method: five-word phrases in root `<slug>/index.html` pages, excluding navigation, header, footer, `noindex` pages and pages canonicalised elsewhere.
+
+### Less likely causes
+
+- **Indexing:** the main money pages were still reported as submitted and indexed on 28 December.
+- **Outages:** no sign of a long outage was found. The live-site alerts checked from 11–12 November were about metadata differences.
+- **The three protected plural redirects:** already in place in September, before the drop.
+
+### Early signs of improvement
+
+`/cold-room-repair-london/` moved from position 52.0 (19–25 November) to 28.9 (21–27 December), but had no clicks in that last week.
+
+### Next steps
+
+1. **Owner: check Search Console.** Look at Manual actions, then at clicks by day, country and device for 19 October to 9 November.
+2. **Owner: confirm the homepage claim** "Rated 4.9 out of 5 from 38 commercial clients" and the testimonials are genuine. Remove them if they cannot be supported.
+3. **Pause bulk edits and new area pages.** Google has announced another core update for January 2027.
+4. **Then reduce repeated text in small batches,** starting with area pages, not money pages. Each batch needs the owner's approval. Recovery is not guaranteed and may take until a later core update.
+
+**Next review:** at least one full week after the January 2027 core update finishes. Compare with a week before 10 November, and do not use 19 October–1 November as the baseline.
+
+## Open issues
+
+**Logged only. Do not start any of these without the owner's go-ahead.**
+
+| Issue | Detail | Status |
+|---|---|---|
+| October to December click drop | Investigated 2026-12-30: most likely the November core update, on top of an inflated October peak. Four next steps are listed above. | Diagnosed: owner checks 1 and 2 outstanding |
+| Repeated text across service pages | 41% of a typical service page also appears on many others. Start with area pages, in small batches. | Open: not started |
+| Credentials missing on two protected pages | Add Ali Hossein Khorani's credentials to the JSON-LD on `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`. | Open: not started |
+| Conflicting `.cursorrules` | It tells AI tools to push to `main` without asking. `CLAUDE.md` overrides this for Claude only; Cursor still follows it. | Open: not started |
+| `check_locked_state.py` fails on `main` | Fix prepared on `fix/ac-plural-redirect-lock`; see the 2026-12-30 entry. | Awaiting PR and merge |
+| Catering links point to the appliances page | See the overlap review. | Open: proposal needed |
+| Outdated cellar title in the tooling | `money_data.py` and `auto-seo.aspx` say "Cellar Repair London \| 24/7 Pub and Bar Engineers"; the live title is different and correct. | Open: do not run `--apply` |
+| Internal wording in an old page copy | `fridge-repair-london.html` contains "Do not imply domestic repair coverage". It is not on the live canonical page. | Open: low priority |
+
+## Change log
+
+Newest first. Never delete an entry; add a correction instead.
+
+### Entry template
+
+```text
+### YYYY-MM-DD: short title
+- Files changed:
+- Why (root cause and evidence):
+- Before:
+- After:
+- Validators: check_locked_state / html_preflight / config_parity / npm test / protect_fixed_pages
+- GSC follow-up date:
+- Result (complete at follow-up):
+```
+
+Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
+
+### 2026-12-30: Click-drop investigation recorded
+
+- **Files changed:** `docs/SEO_MEMORY.md`
+- **Why:** keep the full diagnosis so it is not repeated, and so no money page is changed on a wrong assumption.
+- **Before:** the cause of the October to December drop was not established.
+- **After:** both phases, the core update timing, repetition measurements and four next steps are recorded. No page changes.
+- **Validators:** all five pass when combined with the redirect fix below.
+- **GSC follow-up date:** at least one full week after the January 2027 core update finishes.
+
+### 2026-12-30: Air conditioning plural redirect and locked-state check (prepared, not merged)
+
+- **Files changed:** `.htaccess`, `colddirect-public-html/.htaccess`, `tools/check_locked_state.py`
+- **Why:** on 2026-12-27, commit `49da1a8` added the folder `/air-conditioning-repairs-london/`. Its bare URL would then have returned 404 on IIS, so `969073c` added a redirect to `web.config`. The matching `.htaccess` rule and the locked rule count were missed.
+- **Before:** `web.config` redirected the bare URL to its slash version; `.htaccess` served the page without redirecting. The check expected 102 rules and found 103.
+- **After:** both `.htaccess` copies have the same one-hop `301` as `web.config`. The locked count is 103, still an exact match, and no check was relaxed.
+- **Unchanged:** page content, titles and canonicals. The plural page stays `noindex, follow`, with its canonical pointing to `/air-conditioning-repair-london/`.
+- **Validators:** all five passed on the fix branch. Removing a rule still makes the check fail.
+- **GSC follow-up date:** set at release, four weeks after merge. Little or no impact is expected, as the page is `noindex`.
+
+### 2026-12-30: Added CLAUDE.md and SEO memory
+
+- **Files changed:** `CLAUDE.md`, `docs/SEO_MEMORY.md` (both new)
+- **Why:** give Claude one source of rules and history, and stop repeated edits.
+- **Before:** guidance was spread across several files, some out of date or contradictory.
+- **After:** these two files take priority for Claude. No page, redirect or schema changes.
+- **Validators:** all five pass when combined with the redirect fix above. Without it, `check_locked_state` fails, so merge the fix first.
+- **GSC follow-up date:** not applicable, as no page changed.
+
+### Earlier work, summarised from Git history
+
+These entries were added later from commit records. Validator results and follow-up dates are not restated. See `git log`, `seo_fixes.md` and `docs/ai-memory/WORK_LOG.md` for detail.
+
+| Date | Change | Commit |
+|---|---|---|
+| 2026-12-27 | Air conditioning and chiller plural pages set to `noindex, follow`, with canonicals to the singular pages; bare-slug redirect added for the air conditioning plural | `49da1a8`, `969073c` |
+| 2026-12-24 | Verified credentials added to the appliances page | `60737ed` |
+| 2026-12-19 | Secondary ice and cold room pages retargeted; some catering links corrected | `6aa737b` |
+| 2026-12-15 | Catering page made the primary catering page and added to the sitemap; appliances page retitled | `ada52af` |
+| 2026-12-13 | Cellar survey page retitled; "Commercial" removed from the catering repair page's H1 | `dcd39ba` |
+| 2026-12-13 | Cost matrix, fault-code and response-time blocks added across the money pages | `459444b` |
+| 2026-12-10 | Homepage, brand and borough overlap work | `eac5287` |
+| 2026-11-25 | Money-page copy rewritten in a more natural engineer's voice; stuffed FAQs replaced | `d0cfc5a` |
