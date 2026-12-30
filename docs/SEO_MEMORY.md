@@ -253,6 +253,16 @@ Newest first. Never delete an entry; add a correction instead.
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
 
+### 2026-12-30: Workflows no longer write to main
+
+- **Files changed:** `deploy.yml`, `gsc-weekly-sync.yml`, `site-backup-48h.yml`, `auto-seo-nightly.yml` and `colddirect-source-backup.yml` in `.github/workflows/`, plus `docs/SEO_MEMORY.md`
+- **Why:** the owner is locking `main` for the freeze. Four workflows added a report line to `docs/ai-memory/WORK_LOG.md` after each run, which the lock would block. Each line also triggered another Plesk deployment.
+- **Before:** all five could write to the repo. The source backup never used that access.
+- **After:** all five have read-only repo access. Job reports go only to GitHub issue #84, and `WORK_LOG.md` stops updating automatically. Deployments, backups and Search Console jobs are otherwise unchanged.
+- **Access:** the owner reported suspending the Cursor GitHub app on 2026-12-30.
+- **Validators:** all five passed, as did the report script's self-test.
+- **GSC follow-up date:** not applicable, as no page changed.
+
 ### 2026-12-30: Cursor rules aligned with CLAUDE.md
 
 - **Files changed:** `.cursorrules`, `colddirect-public-html/.cursorrules` (an older, separate version), `.cursor/rules/colddirect-agent-memory.mdc`, `.cursor/rules/vercel-auto.mdc`, `docs/ai-memory/OWNER_MASTER_PROMPT.md`, `CLAUDE.md`, `docs/SEO_MEMORY.md`

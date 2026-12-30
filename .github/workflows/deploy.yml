@@ -7,10 +7,9 @@ on:
 
 # contents: read for checkout; issues: write so the failure alert / recovery steps below can manage the
 # "LIVE SITE ALERT" GitHub Issue (GITHUB_TOKEN only - no extra secrets)
-#   contents: write is used ONLY by tools/send_job_report.py to append the job entry to docs/ai-memory/WORK_LOG.md
-#   through the Contents API (a GITHUB_TOKEN commit never re-triggers this workflow, and docs/** is not deployed)
+#   contents: read - no workflow writes to main (2026-12-30). Job reports go to the rolling Autopilot issue only
 permissions:
-  contents: write
+  contents: read
   issues: write
 
 concurrency:
@@ -235,7 +234,7 @@ jobs:
           done
 
       # ---- unified job report: ALWAYS runs (success or failure), never changes the job result, no secrets/log text
-      - name: Job report (rolling issue + WORK_LOG)
+      - name: Job report (rolling issue)
         if: always()
         continue-on-error: true
         env:
@@ -245,6 +244,6 @@ jobs:
           S_VERIFY: ${{ steps.verify.outcome }}
           S_INTEGRITY: ${{ steps.integrity.outcome }}
         run: |
-          python tools/send_job_report.py --job "Deploy to WHUK Plesk" --status "$JOB_STATUS" \
+          python tools/send_job_report.py --no-worklog --job "Deploy to WHUK Plesk" --status "$JOB_STATUS" \
             --metric "auto-seo + live smoke test=$S_LIVE" --metric "critical live pages=$S_VERIFY" \
             --metric "SEO integrity (live)=$S_INTEGRITY"

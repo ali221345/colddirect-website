@@ -8,7 +8,7 @@ name: Site backup (48h)
 #   The ZIP is uploaded as a GitHub Actions artifact kept for 90 days. Nothing is committed or deployed.
 # Public-repo note: artifacts of public repositories can be downloaded by any signed-in GitHub user, hence the scrub.
 # Manual run: Actions -> "Site backup (48h)" -> Run workflow (optional: include images/audio/fonts).
-# Every run (success or failure) posts to the rolling "Autopilot" report issue and WORK_LOG.
+# Every run (success or failure) posts to the rolling "Autopilot" report issue.
 
 on:
   schedule:
@@ -20,9 +20,9 @@ on:
         type: boolean
         default: false
 
-# contents: write is used ONLY by tools/send_job_report.py (WORK_LOG.md entry via the Contents API)
+# contents: read - no workflow writes to main (2026-12-30). Job reports go to the rolling Autopilot issue only
 permissions:
-  contents: write
+  contents: read
   issues: write
 
 # not the production group: a backup only reads from the server and must never block or be blocked by a deploy
@@ -155,7 +155,7 @@ jobs:
           python tools/report_48h.py
 
       # ---- unified job report: ALWAYS runs (success or failure), never changes the job result, no secrets/log text
-      - name: Job report (rolling issue + WORK_LOG)
+      - name: Job report (rolling issue)
         if: always()
         continue-on-error: true
         env:
@@ -169,7 +169,7 @@ jobs:
           S_REVERIFY: ${{ steps.reverify.outcome }}
           ARTIFACT: colddirect-site-backup-${{ github.run_id }}
         run: |
-          python tools/send_job_report.py --job "48h full site backup" --status "$JOB_STATUS" \
+          python tools/send_job_report.py --no-worklog --job "48h full site backup" --status "$JOB_STATUS" \
             --metric "archive=${B_ZIP:-none}" --metric "SHA-256=${B_SHA:-n/a}" \
             --metric "files=${B_FILES:-0} (${B_HTML:-0} html)" --metric "integrity verified=${B_VERIFIED:-false}" \
             --metric "manifest re-check=$S_REVERIFY" --metric "artifact (90 days)=$ARTIFACT"
