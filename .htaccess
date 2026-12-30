@@ -212,7 +212,8 @@ RewriteRule ^freezer-repair-london$ /freezer-repair-london/ [R=301,L]
 RewriteRule ^williams-fridge-repair-london$ /williams-fridge-repair-london/ [R=301,L]
 
 # Canonical directories: bare slug -> trailing-slash folder, ONE hop.
-# Explicit list of the 102 directory slugs whose bare URL answered HTTP 200.
+# Explicit list of the 103 directory slugs that need it (102 originally; AC plural
+# folder added 2026-12-27, matching the web.config rule from 969073c).
 # No optional slash in the pattern, so /slug/ still serves the folder index.
 # Legacy aliases (walk-in-cold-room-repair-london and the other plural/short
 # redirects) are not in this list and keep their own single-hop targets.
@@ -220,6 +221,7 @@ RewriteRule ^about-us$ /about-us/ [R=301,L]
 RewriteRule ^adexa-fridge-repair-london$ /adexa-fridge-repair-london/ [R=301,L]
 RewriteRule ^agent-status$ /agent-status/ [R=301,L]
 RewriteRule ^air-conditioning-repair-london$ /air-conditioning-repair-london/ [R=301,L]
+RewriteRule ^air-conditioning-repairs-london$ /air-conditioning-repairs-london/ [R=301,L]
 RewriteRule ^blast-chiller-repair-london$ /blast-chiller-repair-london/ [R=301,L]
 RewriteRule ^blast-chiller-repair-north-london$ /blast-chiller-repair-north-london/ [R=301,L]
 RewriteRule ^blast-freezer-repair-london$ /blast-freezer-repair-london/ [R=301,L]
