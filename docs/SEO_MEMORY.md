@@ -231,6 +231,16 @@ Newest first. Never delete an entry; add a correction instead.
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
 
+### 2026-12-30: Read-only Search Console breakdown added
+
+- **Files changed:** `tools/gsc_breakdown.py`, `.github/workflows/gsc-breakdown.yml` (both new), `docs/SEO_MEMORY.md`
+- **Why:** the existing reports have no split by day, country or device, which is needed to test whether the late October peak was genuine.
+- **Before:** that data needed screenshots from the owner.
+- **After:** the workflow can be run by hand for any range of up to 120 days, using the existing service account. It only reads data.
+- **Limits:** manual actions are not available through any Google API. The repo is public, so the output is too.
+- **Validators:** all five passed, as did the tool's own self-test.
+- **GSC follow-up date:** not applicable, as no page changed.
+
 ### 2026-12-30: SEO integrity check brought up to date
 
 - **Files changed:** `tools/seo_integrity_check.py`, `docs/SEO_MEMORY.md`
