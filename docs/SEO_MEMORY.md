@@ -251,6 +251,16 @@ Newest first. Never delete an entry; add a correction instead.
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
 
+### 2026-12-30: About page credentials moved above the footer
+
+- **Files changed:** `about-us/index.html` and its mirror, `docs/SEO_MEMORY.md`
+- **Why:** the credentials section, including the new REFCOM certificate, came after the footer, where few visitors would see it.
+- **Before:** below the footer and outside the main content.
+- **After:** the last section of the main content, above the footer. Only its position changed, not its wording, image or schema.
+- **Also fixed:** the footer on this page showed "Â©" instead of "©".
+- **Validators:** all five passed.
+- **GSC follow-up date:** 2027-01-27, together with the certificate change below.
+
 ### 2026-12-30: REFCOM certificate added to the About page
 
 - **Files changed:** `about-us/index.html` and its mirror, `images/refcom-f-gas-company-certificate-2026.webp` and its mirror, `docs/SEO_MEMORY.md`
