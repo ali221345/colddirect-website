@@ -251,6 +251,16 @@ Newest first. Never delete an entry; add a correction instead.
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
 
+### 2026-12-30: REFCOM certificate added to the About page
+
+- **Files changed:** `about-us/index.html` and its mirror, `images/refcom-f-gas-company-certificate-2026.webp` and its mirror, `docs/SEO_MEMORY.md`
+- **Why:** the owner supplied a photo of the new company certificate and asked for it to replace the old one.
+- **Before:** the page listed only Ali Hossein Khorani's personal credentials. No image of an older certificate was found in the repo, so there was none to remove.
+- **After:** the certificate details and a straightened photo appear in the credentials section.
+- **Unchanged:** Ali's personal City & Guilds qualification stays, as it is a separate credential. Title, H1, meta description and schema are unchanged.
+- **Validators:** all five passed.
+- **GSC follow-up date:** 2027-01-27. Replace the image and dates when the certificate is renewed, before 21 December 2029.
+
 ### 2026-12-30: Area pages, batch 1 (Wandsworth, Chelsea and Lambeth)
 
 - **Files changed:** all four copies of `/commercial-refrigeration-repair-wandsworth/`, `/commercial-refrigeration-repair-chelsea/` and `/commercial-refrigeration-repair-lambeth/`, plus `CLAUDE.md` and `docs/SEO_MEMORY.md`
