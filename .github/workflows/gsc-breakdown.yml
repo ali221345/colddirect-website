@@ -1,0 +1,40 @@
+name: GSC breakdown (manual, read-only)
+
+# Search Console clicks by day, country, device and main query for a chosen date range.
+# Reads only: no sitemap submission, no indexing requests, no commits. Output is public, like the weekly report.
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: 'First day (YYYY-MM-DD)'
+        type: string
+        required: true
+      end_date:
+        description: 'Last day (YYYY-MM-DD)'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  breakdown:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet google-auth requests
+      - run: python tools/gsc_breakdown.py --selftest
+      - name: Breakdown
+        env:
+          GSC_CREDENTIALS_JSON: ${{ secrets.GSC_CREDENTIALS_JSON }}
+          START_DATE: ${{ inputs.start_date }}
+          END_DATE: ${{ inputs.end_date }}
+        run: python tools/gsc_breakdown.py
