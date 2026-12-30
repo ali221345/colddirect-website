@@ -137,4 +137,4 @@ The Husky pre-commit hook runs Prettier on staged HTML, CSS, JS and JSON. Check 
 
 ## Relationship to older instructions
 
-`.cursorrules`, `AGENT_MEMORY_AND_LESSONS.md` and `docs/ai-memory/` hold useful history, but parts are out of date. For Claude, **this file and `docs/SEO_MEMORY.md` take priority.** In particular, the `.cursorrules` instructions to push straight to `main` and never ask for approval do not apply. "Autonomous mode" above sets the limits instead.
+`.cursorrules`, `AGENT_MEMORY_AND_LESSONS.md` and `docs/ai-memory/` hold useful history, but parts are out of date. For Claude, **this file and `docs/SEO_MEMORY.md` take priority.** Since 2026-12-30, `.cursorrules` tells Cursor to ask before any push to `main`. Claude follows "Autonomous mode" above.

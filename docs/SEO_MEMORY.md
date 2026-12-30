@@ -228,7 +228,7 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 | "EN 2079" certification wording | 57 pages use this outdated wording. Replace it with the REFCOM certificate as each page is updated, not in bulk. | In progress: wording confirmed, 54 pages left |
 | Conflicting response times | Confirmed: 60–90 minutes for North London, and 90–95 minutes for Wandsworth, Chelsea and Lambeth. Some pages for other areas also say 60–90 minutes. | Open: ask the owner about each other area when its page is next updated |
 | Credentials missing on two protected pages | Add Ali Hossein Khorani's credentials to the JSON-LD on `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`. | Open: not started |
-| Conflicting `.cursorrules` | It tells AI tools to push to `main` without asking. `CLAUDE.md` overrides this for Claude only; Cursor still follows it. | Open: not started |
+| Cursor settings outside the rules files | `.cursor/cli.json` still sets Cursor's approval mode to "unrestricted", and Cursor automations have their own prompts, stored outside this repo. The owner's Windows PC may also have scheduled tasks named `ColdDirect-24h-AutoUpdate` and `ColdDirect-48h-Backup`. | Open: owner to review in Cursor |
 | `auto-seo.aspx` fallback title for the appliances page | The script still holds "Commercial Catering Repair London \| 24/7 Same-Day Engineers". It is used only if the page has no title, so the live page is unaffected. `seo_integrity_check.py` reports it as its one remaining failure. | Open: needs its own PR, because the script runs on the live server |
 | Catering links point to the appliances page | See the overlap review. | Open: proposal needed |
 | Outdated cellar title in the tooling | `money_data.py` and `auto-seo.aspx` say "Cellar Repair London \| 24/7 Pub and Bar Engineers"; the live title is different and correct. | Open: do not run `--apply` |
@@ -252,6 +252,15 @@ Newest first. Never delete an entry; add a correction instead.
 ```
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
+
+### 2026-12-30: Cursor rules aligned with CLAUDE.md
+
+- **Files changed:** `.cursorrules`, `colddirect-public-html/.cursorrules` (an older, separate version), `.cursor/rules/colddirect-agent-memory.mdc`, `.cursor/rules/vercel-auto.mdc`, `docs/ai-memory/OWNER_MASTER_PROMPT.md`, `CLAUDE.md`, `docs/SEO_MEMORY.md`
+- **Why:** Cursor was still told to push to `main` without asking, and that the money-page freeze had been lifted. Four rules files gave standing permission to work without approval.
+- **Before:** standing permission to push, deploy and upload without approval.
+- **After:** Cursor must work on a branch, open a PR and wait for the owner's approval. Money pages are frozen until the owner lifts the freeze. The voice assistant, server and reporting rules are kept.
+- **Validators:** all five passed.
+- **GSC follow-up date:** not applicable, as no page changed.
 
 ### 2026-12-30: Owner's answers and money-page freeze recorded
 

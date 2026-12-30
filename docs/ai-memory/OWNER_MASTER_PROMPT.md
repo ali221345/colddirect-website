@@ -1,3 +1,5 @@
+> **Superseded by the owner on 2026-12-30. Kept as history only.** The current rules are in `CLAUDE.md` and `docs/SEO_MEMORY.md`. Money pages are frozen, and nothing is pushed to `main` without the owner's approval.
+
 # OWNER MASTER PROMPT (verbatim, issued 2026-10-21) - permanent standing instructions
 
 > Saved exactly as given by the owner. Status of the Oct 26 freeze: **LIFTED by explicit owner command on 2026-10-21.**

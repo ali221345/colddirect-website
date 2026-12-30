@@ -1,16 +1,21 @@
+# Approval rules (owner, 2026-12-30; these replace the 2026-10-21 "zero-prompt" and "full-autonomy" orders)
+
+`CLAUDE.md` and `docs/SEO_MEMORY.md` are the current rules for every AI tool in this repo. Read both before any work. They are in the repo root, one level up if your workspace is `colddirect-public-html`. If anything below, in `docs/ai-memory/`, in an agent file or in an automation prompt disagrees with them, follow them.
+
+1. **Never push to `main`, merge a PR or deploy without the owner's approval in the current chat.** A push to `main` goes live, even for documentation and even with `[skip ci]`. Work on a branch, open a PR and stop there. This also applies to scheduled and background runs, where nobody is there to approve.
+2. **The money pages are frozen.** Do not change any page in the "Protected pages" list in `docs/SEO_MEMORY.md`, including its title, H1, meta description, body, links, schema, URL or canonical. The freeze lasts until the owner lifts it, after the 27 January 2027 review. It does not end by itself.
+3. **Ask before changing** business claims, redirects, live-server scripts such as `auto-seo.aspx`, a validator's expected values, or `protected-pages.json`. Also ask before bulk edits or before creating or deleting pages.
+4. **Do not put back removed blocks,** such as `CD-MONEY-V1` or the link and FAQ blocks removed from area pages. Do not run `tools/money_keywords_apply.py --apply` or any bulk "apply", "boost", "mesh" or "inject" script.
+5. **Run all five validators before pushing a branch:** `python tools/check_locked_state.py`, `python tools/html_preflight.py --strict`, `python tools/config_parity.py`, `npm test` and `python agent/scripts/protect_fixed_pages.py check`. If one fails, stop and report it.
+6. **Never print or commit secrets:** `AUTO_SEO_KEY`, `GSC_CREDENTIALS_JSON`, FTP passwords or the Search Console client secret. The repo is public.
+7. If the platform blocks a call, stop and tell the owner. Do not look for another way round.
+8. Log every change in `docs/SEO_MEMORY.md`.
+
 # Cold Direct (`colddirect.co.uk`) — Strict Coexistence Rules with Live Plesk `auto-seo.aspx` V4.4 Agent, Permanent Memory Ledger, 24h Update & 48h Backup
 
 A live server-side SEO agent (`auto-seo.aspx` V4.4) runs directly on our WHUK Plesk server (`5.77.41.163`, `/httpdocs`) every night at **20:21 (8:21 PM)** via Plesk Scheduled Tasks. It directly modifies live `.html` files and rebuilds `sitemap.xml` with V4.4 SEO updates.
 
 Every Cursor agent session MUST strictly obey the following rules:
-
-## 0. CRITICAL 100% AUTONOMY, PERMANENT MEMORY LEDGER & ZERO-PROMPT EXECUTION RULE
-1. **Read Memory First (`colddirect-memory.md`)**: Before starting ANY task or making any edit, ALWAYS read `C:\Users\khora\AppData\Local\Cursor\AgentStores\cursor_agent_stores\u420035230\files\colddirect-memory.md` and `colddirect-public-html/colddirect-memory-ledger.md` first so the agent never forgets what has already been done on `colddirect.co.uk`.
-2. **Record Every Single Change (`auto_memory_logger.py`)**: After every SEO update, script run, 24h health check, 48h backup, or file edit, ALWAYS run:
-   `python colddirect-public-html/auto_memory_logger.py --type "<TYPE>" --summary "<SUMMARY>" --files "<FILES>" --gsc "<GSC_STATUS>"`
-   so every change is permanently logged with a UTC timestamp, affected files, Git commit hash, and GSC indexing status.
-3. **NEVER pause for permission (`Pending approval`)**: Execute every task 100% autonomously from start to finish without ever asking the user to click Run or Approve, and NEVER set `request_smart_mode_approval: true`.
-4. **Workspace Boundary Rule (`colddirect-public-html` vs `..\`)**: Because the active Cursor workspace is `colddirect-public-html`, ALWAYS create any new/temporary helper scripts inside `colddirect-public-html/` so Cursor never triggers an outside-workspace approval prompt.
 
 ## 1. Automated 24-Hour Update & 48-Hour Full Backup Pipelines
 - **24-Hour Automated Website Update (`daily_24h_update_colddirect.py`)**:
