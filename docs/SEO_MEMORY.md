@@ -126,7 +126,7 @@ Link counts cover root HTML only, not the mirror, and are approximate.
 
 ## What the record shows
 
-- **Clicks have fallen sharply,** from an inflated peak of 115 a week in late October to about 8 in late December. See the click-drop investigation below.
+- **Clicks have fallen sharply,** from a peak of 115 a week in late October to about 8 in late December. See the click-drop investigation below.
 - **Many large changes landed close together** between October and December, so the effect of any one of them cannot be isolated. This is the strongest reason to slow down.
 - **Indexing worked.** The 28 December check reported the money pages as submitted and indexed.
 - **Not yet indexed on 28 December:** the ice machine and pub cellar guides were unknown to Google. The commercial kitchen guide was discovered but not indexed.
@@ -136,7 +136,7 @@ Link counts cover root HTML only, not the mirror, and are approximate.
 
 Read-only. No pages were changed. Figures come from the Search Console reports in the GitHub Actions logs ("GSC Weekly Sync" and "Site backup (48h)"). Report windows overlap, so do not add them together.
 
-**Conclusion:** the most likely cause of the lasting drop is a site-wide loss of rankings during Google's November 2026 core update. The October starting point was also inflated. The realistic fall is from about 40–70 clicks a week to about 8, not from 99 or 115.
+**Conclusion:** the most likely cause of the lasting drop is a site-wide loss of rankings during Google's November 2026 core update. The October peak was a genuine busy week, not test traffic (owner confirmed, 2026-12-30). Weekly clicks fell from 42–74 before the peak, and 115 at the peak, to about 8.
 
 | Week | Clicks | Impressions | Average position | Homepage position |
 |---|---|---|---|---|
@@ -151,15 +151,15 @@ Read-only. No pages were changed. Figures come from the Search Console reports i
 
 Clicks fell from 115 to 21 while average position barely moved (27.9 to 31.9).
 
-- **The peak looks unnatural.** "fridge repair london" had 22 clicks from 121 impressions (18%) at position 9.6, then 1 from 108 (about 1%) at position 11.0.
-- **25 October alone brought at least 25 clicks.** The voice widget was being changed repeatedly that day, so some clicks may have come from the team or tools testing the site. **Not proven.**
+- **Correction, 2026-12-30: the peak was genuine.** The owner confirmed that calls and bookings for 21–27 October came from real customers. The earlier suggestion of test clicks is withdrawn. Why clicks then fell while average position held is not explained.
+- **What raised the question:** "fridge repair london" had 22 clicks from 121 impressions (18%) at position 9.6, then 1 from 108 (about 1%) at position 11.0.
+- **25 October alone brought at least 25 clicks.** The voice widget was also being changed that day, but the owner's answer above rules out testing as the main explanation.
 - **Some loss was real.** "cold room repair london" slipped from position 6.2 to 11.1.
 
 Daily data, added later on 2026-12-30 with `tools/gsc_breakdown.py`:
 
-- 262 of the 266 clicks from 12 October to 15 November came from the UK, mostly on mobile. That rules out foreign bots, but not the owner's own team.
+- 262 of the 266 clicks from 12 October to 15 November came from the UK, mostly on mobile. That rules out foreign bots.
 - 25 October had 28 clicks, 10 of them from "fridge repair london". Clicks then fell to 1–4 a day from 28 to 31 October.
-- **Still open:** compare call and booking records for 21–27 October to see whether enquiries rose too.
 
 ### Phase 2: 13 to 25 November
 
@@ -197,12 +197,12 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 
 ### Next steps
 
-1. **Owner: check Search Console.** Look at Manual actions, then at clicks by day, country and device for 19 October to 9 November.
-2. **Owner: confirm the homepage claim** "Rated 4.9 out of 5 from 38 commercial clients" and the testimonials are genuine. Remove them if they cannot be supported.
+1. **Owner: check Manual actions in Search Console.** Still outstanding. The click data has been checked.
+2. **Done, 2026-12-30: homepage claim confirmed.** The owner states that "Rated 4.9 out of 5 from 38 commercial clients" and the testimonials are genuine, from real commercial clients after completed work. Keep them. Where the ratings were collected is not recorded here.
 3. **Pause bulk edits and new area pages.** Google has announced another core update for January 2027.
 4. **Then reduce repeated text in small batches,** starting with area pages, not money pages. Each batch needs the owner's approval. Recovery is not guaranteed and may take until a later core update.
 
-**Next review:** at least one full week after the January 2027 core update finishes. Compare with a week before 10 November, and do not use 19 October–1 November as the baseline.
+**Next review:** at least one full week after the January 2027 core update finishes. Compare with a week before 10 November, and note that 21–27 October was an unusually busy week.
 
 ## Open issues
 
@@ -210,8 +210,10 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 
 | Issue | Detail | Status |
 |---|---|---|
-| October to December click drop | Investigated 2026-12-30: most likely the November core update, on top of an inflated October peak. Four next steps are listed above. | Diagnosed: owner checks 1 and 2 outstanding |
-| Repeated text across service pages | 41% of a typical service page also appears on many others. Start with area pages, in small batches. | Open: not started |
+| October to December click drop | Investigated 2026-12-30: most likely the November core update. | Diagnosed: owner's Manual actions check outstanding |
+| Repeated text across service pages | 41% of a typical service page also appears on many others. The worst are 20 borough pages, at 64–80%. | In progress: batch 1 is Wandsworth, Chelsea and Lambeth. Measure it before starting batch 2 |
+| "EN 2079" certification wording | 57 pages say engineers hold an "F-Gas certificate (EN 2079)". 2079 looks like the City & Guilds qualification number, not an EN standard. | Open: owner to confirm the correct wording |
+| Conflicting response times | Borough pages give different arrival times on the same page. | Open: owner to confirm the times |
 | Credentials missing on two protected pages | Add Ali Hossein Khorani's credentials to the JSON-LD on `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`. | Open: not started |
 | Conflicting `.cursorrules` | It tells AI tools to push to `main` without asking. `CLAUDE.md` overrides this for Claude only; Cursor still follows it. | Open: not started |
 | `auto-seo.aspx` fallback title for the appliances page | The script still holds "Commercial Catering Repair London \| 24/7 Same-Day Engineers". It is used only if the page has no title, so the live page is unaffected. `seo_integrity_check.py` reports it as its one remaining failure. | Open: needs its own PR, because the script runs on the live server |
@@ -237,6 +239,17 @@ Newest first. Never delete an entry; add a correction instead.
 ```
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
+
+### 2026-12-30: Area pages, batch 1 (Wandsworth, Chelsea and Lambeth)
+
+- **Files changed:** all four copies of `/commercial-refrigeration-repair-wandsworth/`, `/commercial-refrigeration-repair-chelsea/` and `/commercial-refrigeration-repair-lambeth/`, plus `docs/SEO_MEMORY.md`
+- **Why:** these three pages had the most repeated text on the site. They had two FAQ sections with much the same questions, long link blocks, and broken template sentences such as "What does Wandsworth cost in London?".
+- **Before:** 80% of each page's text also appeared on at least 10% of service pages. About 1,920 words and 46–47 uses of "London" each. Two sets of FAQ schema.
+- **After:** 34–39% shared, 571–587 words and 14–15 uses of "London". One FAQ of three questions, with matching schema. Copy was rewritten separately for each area, using only facts already on the page.
+- **Removed blocks:** `CD-INTERNAL-ANCHOR-MESH-V5`, `CD-DS5-P2-PRICING-FAQ`, `CD-DS5-AREA-BRAND-MESH` and `CD-COLD-ROOM-HUB-CONSOLIDATION-V1`. Do not add them back to these pages.
+- **Unchanged:** URLs, titles, H1s, meta descriptions, canonicals, phone numbers, images and `AUTO-SEO-V4` blocks.
+- **Validators:** all five passed.
+- **GSC follow-up date:** 2027-01-27, then again at least one full week after the January core update finishes. Do not edit these pages before then, except to correct a fact.
 
 ### 2026-12-30: Sitemap count, indexing requests and autonomous mode
 
