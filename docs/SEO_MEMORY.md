@@ -62,6 +62,8 @@ No blind title, URL or canonical changes. The 10 keywords map to nine pages. The
 - `/ice-machine-repair-london/`
 - `/air-conditioning-repair-london/`
 
+**Frozen by the owner on 2026-12-30:** do not change any of these pages until the 4 January weekly job and the 27 January 2027 review have been checked.
+
 Before proposing a change to one, record:
 
 1. The symptom, with dates and Search Console data.
@@ -208,7 +210,7 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 
 ### Next steps
 
-1. **Owner: check Manual actions in Search Console.** Still outstanding. The click data has been checked.
+1. **Done, 2026-12-30: Search Console checked.** The owner confirmed that Manual actions says "No issues detected", so a manual penalty is ruled out. The click data has also been checked.
 2. **Done, 2026-12-30: homepage claim confirmed.** The owner states that "Rated 4.9 out of 5 from 38 commercial clients" and the testimonials are genuine, from real commercial clients after completed work. Keep them. Where the ratings were collected is not recorded here.
 3. **Pause bulk edits and new area pages.** Google has announced another core update for January 2027.
 4. **Then reduce repeated text in small batches,** starting with area pages, not money pages. Each batch needs the owner's approval. Recovery is not guaranteed and may take until a later core update.
@@ -221,10 +223,10 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 
 | Issue | Detail | Status |
 |---|---|---|
-| October to December click drop | Investigated 2026-12-30: most likely the November core update. | Diagnosed: owner's Manual actions check outstanding |
+| October to December click drop | Investigated 2026-12-30: most likely the November core update. Manual actions shows no issues. | Diagnosed: monitor on 2027-01-04 and 2027-01-27 |
 | Repeated text across service pages | 41% of a typical service page also appears on many others. The worst are 20 borough pages, at 64–80%. | In progress: batch 1 is Wandsworth, Chelsea and Lambeth. Measure it before starting batch 2 |
 | "EN 2079" certification wording | 57 pages use this outdated wording. Replace it with the REFCOM certificate as each page is updated, not in bulk. | In progress: wording confirmed, 54 pages left |
-| Conflicting response times | Other pages still give different arrival times, often 60–90 minutes. Wandsworth, Chelsea and Lambeth are confirmed at 90–95 minutes. | Open: owner to confirm times for other areas |
+| Conflicting response times | Confirmed: 60–90 minutes for North London, and 90–95 minutes for Wandsworth, Chelsea and Lambeth. Some pages for other areas also say 60–90 minutes. | Open: ask the owner about each other area when its page is next updated |
 | Credentials missing on two protected pages | Add Ali Hossein Khorani's credentials to the JSON-LD on `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`. | Open: not started |
 | Conflicting `.cursorrules` | It tells AI tools to push to `main` without asking. `CLAUDE.md` overrides this for Claude only; Cursor still follows it. | Open: not started |
 | `auto-seo.aspx` fallback title for the appliances page | The script still holds "Commercial Catering Repair London \| 24/7 Same-Day Engineers". It is used only if the page has no title, so the live page is unaffected. `seo_integrity_check.py` reports it as its one remaining failure. | Open: needs its own PR, because the script runs on the live server |
@@ -250,6 +252,16 @@ Newest first. Never delete an entry; add a correction instead.
 ```
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
+
+### 2026-12-30: Owner's answers and money-page freeze recorded
+
+- **Files changed:** `docs/SEO_MEMORY.md`, `CLAUDE.md`
+- **Why:** keep the owner's confirmed facts and decision for future chats.
+- **Before:** the North London arrival time and the Manual actions result were unconfirmed.
+- **After:** North London is 60–90 minutes, Manual actions shows "No issues detected", and the money pages are frozen.
+- **Next checks:** 2027-01-04, that the weekly Search Console job ran without indexing requests; 2027-01-27, results for the three area pages and the About page.
+- **Validators:** all five passed.
+- **GSC follow-up date:** not applicable, as no page changed.
 
 ### 2026-12-30: About page credentials moved above the footer
 

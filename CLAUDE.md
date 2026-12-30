@@ -45,7 +45,7 @@ Also ask before bulk edits, creating or deleting pages, or anything under "Do no
 - **Coverage:** North London and a 25-mile radius across Greater London, plus the Hertfordshire and Essex borders.
 - **Services:** commercial fridge, commercial freezer, walk-in cold room and freezer room, cellar cooler, ice machine, ice cream machine, display cabinet/multideck, and commercial air conditioning repair.
 - **Call-out fee:** fixed, and deducted from the final invoice if the customer goes ahead. Do not state an amount.
-- **Arrival times:** 90–95 minutes from Enfield for Wandsworth, Chelsea and Lambeth. Ask the owner before stating or changing a time for any other area.
+- **Arrival times:** 60–90 minutes for North London; 90–95 minutes from Enfield for Wandsworth, Chelsea and Lambeth. Ask the owner before stating or changing a time for any other area.
 - **Company F-Gas certificate:** issued by REFCOM Certification Ltd (part of the BESA Group), number `REF1027402`, issued 21 December 2026, expires 21 December 2029. Full details are in `docs/SEO_MEMORY.md`. It is held by the company and is separate from Ali Hossein Khorani's personal qualification.
 - **Never write "EN 2079".** It is outdated wording. Replace it with the certificate above when a page is next updated, not in bulk.
 
