@@ -96,6 +96,17 @@ Never remove these from the `Person` node inside `#business`:
 
 Present on the homepage, `/about-us/` and every protected page **except** `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`.
 
+**Company F-Gas certificate** (confirmed by the owner on 2026-12-30; held by the company, separate from Ali's personal qualification):
+
+- **Type:** FGAS Certification – Stationary Equipment Qualification Company Certificate
+- **Issuer:** REFCOM Certification Ltd (BESA Group company), appointed by the Secretary of State for the Environment, Food and Rural Affairs
+- **Regulation:** Fluorinated Greenhouse Gases Regulations 2015 No 310 (Articles 2, 6 and 7 of implementing regulation 2015/2067)
+- **Company:** ColdDirect, 27 Felixstowe Road, London, N9 0DX
+- **REFCOM company number:** `REF1027402`
+- **Scope:** stationary refrigeration, air conditioning and heat pump equipment. All systems under or over 3 kg (5 tonnes CO2 eq), or hermetically sealed systems over 6 kg (10 tonnes CO2 eq)
+- **Issued:** 21 December 2026
+- **Expires:** 21 December 2029. Pages that show this date must be updated on renewal.
+
 If a credential expires or changes, tell the owner. Do not edit or remove it.
 
 ## Overlap review, 2026-12-30
@@ -212,8 +223,8 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 |---|---|---|
 | October to December click drop | Investigated 2026-12-30: most likely the November core update. | Diagnosed: owner's Manual actions check outstanding |
 | Repeated text across service pages | 41% of a typical service page also appears on many others. The worst are 20 borough pages, at 64–80%. | In progress: batch 1 is Wandsworth, Chelsea and Lambeth. Measure it before starting batch 2 |
-| "EN 2079" certification wording | 57 pages say engineers hold an "F-Gas certificate (EN 2079)". 2079 looks like the City & Guilds qualification number, not an EN standard. | Open: owner to confirm the correct wording |
-| Conflicting response times | Borough pages give different arrival times on the same page. | Open: owner to confirm the times |
+| "EN 2079" certification wording | 57 pages use this outdated wording. Replace it with the REFCOM certificate as each page is updated, not in bulk. | In progress: wording confirmed, 54 pages left |
+| Conflicting response times | Other pages still give different arrival times, often 60–90 minutes. Wandsworth, Chelsea and Lambeth are confirmed at 90–95 minutes. | Open: owner to confirm times for other areas |
 | Credentials missing on two protected pages | Add Ali Hossein Khorani's credentials to the JSON-LD on `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`. | Open: not started |
 | Conflicting `.cursorrules` | It tells AI tools to push to `main` without asking. `CLAUDE.md` overrides this for Claude only; Cursor still follows it. | Open: not started |
 | `auto-seo.aspx` fallback title for the appliances page | The script still holds "Commercial Catering Repair London \| 24/7 Same-Day Engineers". It is used only if the page has no title, so the live page is unaffected. `seo_integrity_check.py` reports it as its one remaining failure. | Open: needs its own PR, because the script runs on the live server |
@@ -242,10 +253,11 @@ Unless there is a reason to choose otherwise, set the follow-up about four weeks
 
 ### 2026-12-30: Area pages, batch 1 (Wandsworth, Chelsea and Lambeth)
 
-- **Files changed:** all four copies of `/commercial-refrigeration-repair-wandsworth/`, `/commercial-refrigeration-repair-chelsea/` and `/commercial-refrigeration-repair-lambeth/`, plus `docs/SEO_MEMORY.md`
+- **Files changed:** all four copies of `/commercial-refrigeration-repair-wandsworth/`, `/commercial-refrigeration-repair-chelsea/` and `/commercial-refrigeration-repair-lambeth/`, plus `CLAUDE.md` and `docs/SEO_MEMORY.md`
 - **Why:** these three pages had the most repeated text on the site. They had two FAQ sections with much the same questions, long link blocks, and broken template sentences such as "What does Wandsworth cost in London?".
 - **Before:** 80% of each page's text also appeared on at least 10% of service pages. About 1,920 words and 46–47 uses of "London" each. Two sets of FAQ schema.
-- **After:** 34–39% shared, 571–587 words and 14–15 uses of "London". One FAQ of three questions, with matching schema. Copy was rewritten separately for each area, using only facts already on the page.
+- **After:** 32–36% shared, 604–618 words and 14 uses of "London". One FAQ of four questions, with matching schema. Copy was rewritten separately for each area, using facts already on the page or confirmed by the owner.
+- **Facts corrected:** arrival time is now 90–95 minutes from Enfield (previously 55–90 for Wandsworth, 50–85 for Chelsea and Lambeth). "EN 2079" was replaced with the REFCOM company certificate. The owner confirmed that the call-out fee is fixed and deducted if the work goes ahead.
 - **Removed blocks:** `CD-INTERNAL-ANCHOR-MESH-V5`, `CD-DS5-P2-PRICING-FAQ`, `CD-DS5-AREA-BRAND-MESH` and `CD-COLD-ROOM-HUB-CONSOLIDATION-V1`. Do not add them back to these pages.
 - **Unchanged:** URLs, titles, H1s, meta descriptions, canonicals, phone numbers, images and `AUTO-SEO-V4` blocks.
 - **Validators:** all five passed.
