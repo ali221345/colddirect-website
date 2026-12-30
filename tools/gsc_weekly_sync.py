@@ -17,7 +17,7 @@ Environment
   GSC_CREDENTIALS_JSON  service-account JSON (repo secret). Required unless DRY_RUN=true.
   DRY_RUN               "true" = build/filter the queue and live-check it, no Google API calls.
   LOOKBACK_DAYS         git look-back window (default 7).
-  INDEXING_MAX          max Indexing API calls per run (default 80).
+  INDEXING_MAX          max Indexing API calls per run (default 80). 0 = off: the queue is then capped by INSPECT_MAX.
   INSPECT_MAX           max URL Inspection calls per run (default 150).
   TIME_BUDGET_SECONDS   wall-clock budget for API calls (default 1200); remaining URLs are reported as not processed.
 
@@ -360,7 +360,7 @@ def main() -> int:
     accepted: list[dict] = []
     deferred: list[dict] = []
     for item in valid:
-        if len(accepted) >= INDEXING_MAX:
+        if len(accepted) >= (INDEXING_MAX or INSPECT_MAX):
             deferred.append(item)
             continue
         reason = live_check(item["url"])
@@ -383,7 +383,9 @@ def main() -> int:
                 time.sleep(0.3)
             else:
                 row["verdict"] = "not inspected (" + (insp_q.stopped or "cap reached") + ")"
-            if idx_q.can():
+            if not INDEXING_MAX:
+                row["indexing"] = "off"
+            elif idx_q.can():
                 row["indexing"] = publish(session, item["url"], idx_q)
                 time.sleep(0.5)
             else:
