@@ -35,6 +35,11 @@ COOLDOWN_UNTIL = "2026-10-31"
 # /commercial-catering-repair-london/ as the primary catering money page.
 SITEMAP_URL_COUNT = 133
 
+# Bare-slug -> slash 301 rules, one per page folder. 102 when locked. Deliberately
+# raised to 103 on 2026-12-27: commit 49da1a8 added the
+# /air-conditioning-repairs-london/ folder, whose bare URL would otherwise 404 on IIS.
+BARE_SLUG_COUNT = 103
+
 # (url path, repo file, markers that must still be in that file)
 PAGES = [
     ("/", "index.html", ("CD-HERO-KEYWORD-MATRIX", "CD-9-MONEY-KEYWORD-SILO-V47", "CD-HOMEPAGE-6-BLOG-HUB", "#business")),
@@ -86,8 +91,8 @@ def bare_slugs(web_config: str) -> list[str]:
 def redirect_gaps(htaccess: str, web_config: str) -> list[str]:
     gaps = []
     slugs = bare_slugs(web_config)
-    if len(slugs) != 102 or len(set(slugs)) != 102:
-        gaps.append("web.config has %d bare-slug rules, want 102 unique" % len(slugs))
+    if len(slugs) != BARE_SLUG_COUNT or len(set(slugs)) != BARE_SLUG_COUNT:
+        gaps.append("web.config has %d bare-slug rules, want %d unique" % (len(slugs), BARE_SLUG_COUNT))
     for slug in slugs:
         rule = "RewriteRule ^%s$ /%s/ [R=301,L]" % (slug, slug)
         if rule not in htaccess:
@@ -150,7 +155,7 @@ def check(root: Path = ROOT) -> list[str]:
 def report(problems: list[str]) -> str:
     lines = [
         "LOCKED #1 money pages + homepage: markers present. SKIP title, H1 and meta description edits until %s." % COOLDOWN_UNTIL,
-        "LOCKED #2 trailing-slash 301s (87e96a0, 5aad3d0): 102 bare-slug rules plus the legacy single-hop aliases. SKIP .htaccess and web.config redirect edits.",
+        "LOCKED #2 trailing-slash 301s (87e96a0, 5aad3d0): %d bare-slug rules plus the legacy single-hop aliases. SKIP .htaccess and web.config redirect edits." % BARE_SLUG_COUNT,
         "LOCKED #3 pipelines: auto-seo.aspx V4.9, 24h nightly, 48h backup, live_production_audit.py. SKIP rebuilding them.",
         "LOCKED #4 sitemap.xml and colddirect-public-html/sitemap.xml mirror: each exactly %d <loc> URLs (131 live-audited 2026-10-31 all 200 OK + self-canonical; 136 since 2026-11-01 Phase-3 district pages: Soho, Shoreditch, Canary Wharf, Park Royal, Mayfair; 137 after /cellar-repair-london/ on 2026-11-11; 136 since 2026-11-19 after retiring /blog/why-commercial-freezer-icing-up/ via 301 consolidation; 129 since 2026-12-03 after seven zero-record borough 301 consolidations; 132 since 2026-12-13 after three Package-4 B2B guides; 133 since 2026-12-15 after including /commercial-catering-repair-london/). SKIP sitemap edits unless the count is deliberately changed here." % SITEMAP_URL_COUNT,
     ]
@@ -169,9 +174,9 @@ def selftest() -> None:
     assert any("want %d" % SITEMAP_URL_COUNT in g for g in sitemap_gaps("<loc>a</loc>" * (SITEMAP_URL_COUNT - 1)))
     good_wc = "\n".join(
         '<rule name="Bare slug to slash: slug-%02d" stopProcessing="true">\n<match url="^slug-%02d$" ignoreCase="true" />' % (i, i)
-        for i in range(102)
+        for i in range(BARE_SLUG_COUNT)
     )
-    good_ht = "\n".join("RewriteRule ^slug-%02d$ /slug-%02d/ [R=301,L]" % (i, i) for i in range(102))
+    good_ht = "\n".join("RewriteRule ^slug-%02d$ /slug-%02d/ [R=301,L]" % (i, i) for i in range(BARE_SLUG_COUNT))
     for slug, target in LEGACY_ELSEWHERE:
         good_ht += "\n# %s -> %s" % (slug, target)
         good_wc += "\n<!-- %s %s -->" % (slug, target)
@@ -179,7 +184,7 @@ def selftest() -> None:
     chained = good_ht + "\nRewriteRule ^about$ /about/ [R=301,L]"
     assert any("chain about" in g for g in redirect_gaps(chained, good_wc))
     short = good_wc.replace('slug-00', "slug-xx", 1)
-    assert any("102 unique" in g or "missing" in g for g in redirect_gaps(good_ht, short))
+    assert any("%d unique" % BARE_SLUG_COUNT in g or "missing" in g for g in redirect_gaps(good_ht, short))
     print("check_locked_state selftest OK (7 checks)")
 
 
