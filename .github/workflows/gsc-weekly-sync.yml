@@ -4,7 +4,7 @@ name: GSC Weekly Sync
 #   - FIRST: executive SEO performance report (tools/gsc_weekly_report.py): sitewide WoW overview, homepage +
 #     9 core money pages + Enfield, top 25 queries and strike-distance keywords -> Step Summary
 #   - submits https://www.colddirect.co.uk/sitemap.xml
-#   - inspects + pings the homepage, 9 core revenue pages, /commercial-fridge-repair-enfield/
+#   - inspects (read-only, no Indexing API requests) the homepage, 9 core revenue pages, /commercial-fridge-repair-enfield/
 #     and any service/blog page modified in the last 7 days
 # Read-only for the repo and the live site (does NOT touch auto-seo.aspx, sitemap.xml or any HTML).
 # Run summary goes to the Step Summary - nothing is committed back.
@@ -78,7 +78,7 @@ jobs:
           GSC_CREDENTIALS_JSON: ${{ secrets.GSC_CREDENTIALS_JSON }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           LOOKBACK_DAYS: ${{ inputs.lookback_days || '7' }}
-          INDEXING_MAX: '80'
+          INDEXING_MAX: '0'   # off: Google supports the Indexing API only for job-posting and livestream pages
           INSPECT_MAX: '150'
           TIME_BUDGET_SECONDS: '1200'
         run: python tools/gsc_weekly_sync.py

@@ -155,11 +155,18 @@ Clicks fell from 115 to 21 while average position barely moved (27.9 to 31.9).
 - **25 October alone brought at least 25 clicks.** The voice widget was being changed repeatedly that day, so some clicks may have come from the team or tools testing the site. **Not proven.**
 - **Some loss was real.** "cold room repair london" slipped from position 6.2 to 11.1.
 
+Daily data, added later on 2026-12-30 with `tools/gsc_breakdown.py`:
+
+- 262 of the 266 clicks from 12 October to 15 November came from the UK, mostly on mobile. That rules out foreign bots, but not the owner's own team.
+- 25 October had 28 clicks, 10 of them from "fridge repair london". Clicks then fell to 1–4 a day from 28 to 31 October.
+- **Still open:** compare call and booking records for 21–27 October to see whether enquiries rose too.
+
 ### Phase 2: 13 to 25 November
 
 This is the lasting damage. The homepage fell from about position 21 to 49, and nearly every money page fell too.
 
 - Google's November 2026 core update ran from 10 to 24 November. Industry reports saw most movement from 13–14 November, which matches this site.
+- The fall was sudden: "fridge repair london" went from position 10.1 on 12 November to 22.4 on the 13th and 34.1 on the 14th.
 - A December core update followed from 2 to 18 December, with a spam update on 8–9 December. Neither brought a recovery.
 
 ### Likely contributor: repetition added before the update
@@ -230,6 +237,17 @@ Newest first. Never delete an entry; add a correction instead.
 ```
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
+
+### 2026-12-30: Sitemap count, indexing requests and autonomous mode
+
+- **Files changed:** `sitemap.xml` and its mirror, `tools/check_locked_state.py`, `tools/test_phase2_package2.py`, `.github/workflows/gsc-weekly-sync.yml`, `tools/gsc_weekly_sync.py`, `CLAUDE.md`, `docs/SEO_MEMORY.md`
+- **Why:** the repo sitemap listed `/chiller-repairs-london/`, which has been `noindex` since 2026-12-27. The weekly job also sent ordinary service pages to Google's Indexing API, which Google supports only for job-posting and livestream pages.
+- **Before:** 133 sitemap URLs in the repo and 132 on the live site. Up to 80 indexing requests a week.
+- **After:** 132 in both, and no weekly indexing requests. The weekly sitemap submission, read-only index checks and performance report continue.
+- **Approval:** the owner approved the validator count change and autonomous mode in chat on 2026-12-30. The limits are in `CLAUDE.md`.
+- **Not changed:** web pages, redirects and `auto-seo.aspx`. The nightly GitHub workflow also has indexing requests in it, but it is switched off. Set its cap to 0 before ever turning it back on.
+- **Validators:** all five passed.
+- **GSC follow-up date:** 2027-01-27. Check that the sitemap still reads without errors and the money pages remain indexed.
 
 ### 2026-12-30: Read-only Search Console breakdown added
 
