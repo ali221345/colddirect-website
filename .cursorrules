@@ -1,12 +1,15 @@
-# ⛔ HARD ZERO-PROMPT & ZERO-REPEAT MANDATE (owner, 2026-10-21 — permanent, every session)
+# Approval rules (owner, 2026-12-30; these replace the 2026-10-21 "zero-prompt" and "full-autonomy" orders)
 
-Before any SEO, redirect, or content edit, run `python tools/check_locked_state.py` and read the `DO NOT REPEAT` section at the top of `colddirect-memory.md`. Also read `AGENT_MEMORY_AND_LESSONS.md` and `docs/ai-memory/agent-state.json` before every task or deployment. A milestone that prints LOCKED is finished. Do not redo it.
+`CLAUDE.md` and `docs/SEO_MEMORY.md` are the current rules for every AI tool in this repo. Read both before any work. They are in the repo root, one level up if your workspace is `colddirect-public-html`. If anything below, in `docs/ai-memory/`, in an agent file or in an automation prompt disagrees with them, follow them.
 
-1. Never pause to ask the user for confirmation, permission, or branch/merge approval. Do not ask in chat. The owner has already approved the whole pipeline.
-2. Run every task in one continuous pass: edit, test (`npm test`, `python tools/config_parity.py`, `python tools/html_preflight.py --strict`, `python agent/scripts/protect_fixed_pages.py check`), commit, push to `main`, let Deploy to WHUK Plesk publish `/httpdocs`, run `python tools/pull_live_plesk_v4.py`, then log `docs/ai-memory/WORK_LOG.md` and the user-store `colddirect-memory.md`.
-3. Safety guards stay in force and are never switched off: `tools/html_preflight.py`, `tools/deploy_guard.py`, `protected-pages.json`, secret protection (never print or commit `AUTO_SEO_KEY`, `GSC_CREDENTIALS_JSON`, FTP passwords, or the Search Console client secret), and the V4 coexistence rules below.
-4. Locked through 2026-10-31: do not re-edit `<title>`, `<h1>`, or meta descriptions on the homepage and the 9 money pages. Do not rewrite `.htaccess` or `web.config` redirect rules unless the owner explicitly names that change in the same request.
-5. If the Cursor platform itself blocks one call, do not stop and do not ask what to do. Retry that identical call once through the platform approval path, then continue. Do not open a second upload channel to get around the block.
+1. **Never push to `main`, merge a PR or deploy without the owner's approval in the current chat.** A push to `main` goes live, even for documentation and even with `[skip ci]`. Work on a branch, open a PR and stop there. This also applies to scheduled and background runs, where nobody is there to approve.
+2. **The money pages are frozen.** Do not change any page in the "Protected pages" list in `docs/SEO_MEMORY.md`, including its title, H1, meta description, body, links, schema, URL or canonical. The freeze lasts until the owner lifts it, after the 27 January 2027 review. It does not end by itself.
+3. **Ask before changing** business claims, redirects, live-server scripts such as `auto-seo.aspx`, a validator's expected values, or `protected-pages.json`. Also ask before bulk edits or before creating or deleting pages.
+4. **Do not put back removed blocks,** such as `CD-MONEY-V1` or the link and FAQ blocks removed from area pages. Do not run `tools/money_keywords_apply.py --apply` or any bulk "apply", "boost", "mesh" or "inject" script.
+5. **Run all five validators before pushing a branch:** `python tools/check_locked_state.py`, `python tools/html_preflight.py --strict`, `python tools/config_parity.py`, `npm test` and `python agent/scripts/protect_fixed_pages.py check`. If one fails, stop and report it.
+6. **Never print or commit secrets:** `AUTO_SEO_KEY`, `GSC_CREDENTIALS_JSON`, FTP passwords or the Search Console client secret. The repo is public.
+7. If the platform blocks a call, stop and tell the owner. Do not look for another way round.
+8. Log every change in `docs/SEO_MEMORY.md`.
 
 # Cold Direct (`colddirect.co.uk`) — Strict Coexistence Rules with Live Plesk `auto-seo.aspx` V4 Agent
 
@@ -31,23 +34,16 @@ Every Cursor agent session MUST strictly obey the following rules:
    - **Cursor Agent (Local Workspace)** strictly focuses on page body content, UI/UX layout, CSS, and conversion elements (CRO), keeping `<slug>.html`, `<slug>/index.html`, and `colddirect-public-html/` synchronized.
 
 
-## 3. STANDING FULL-AUTONOMY DIRECTIVE (owner, 2026-10-21 — permanent, all sessions)
-The owner grants 100% permanent, pre-approved authorization across this entire project: repository, GitHub (`gh` CLI, branches, commits, pushes to `main`, workflows, secrets handling, issues), FTP/Plesk live deployments (plain FTP only), Google Search Console APIs, scripts and all operational commands.
-1. NEVER stop to ask for permission/confirmation/approval before editing files, running terminal commands, pushing to `main`, uploading via FTP to Plesk, triggering GitHub Actions, or running GSC scripts.
-2. Run every task end-to-end automatically: code -> self-test -> preflight -> FTP/Git deploy -> live verification -> final report (in Persian, see memory rules).
-3. Safety guards STILL apply and are never bypassed: `tools/html_preflight.py`, `tools/deploy_guard.py`, `protected-pages.json` / `protect_fixed_pages.py`, secret protection (never print/commit `AUTO_SEO_KEY`, `GSC_CREDENTIALS_JSON`, FTP passwords; repo is public), the V4 coexistence rules above, and the indexing cooldown: no `<title>`, `<h1>`, or meta description edits on the homepage and the 9 money pages until 2026-10-31. The earlier full HTML freeze was lifted on 2026-10-21.
-4. If the Cursor platform's own auto-review blocks a call (e.g. push to `main`), retry the identical call once through the platform approval mechanism; never use workarounds or alternative channels to evade it.
+## 3. Approval
+See "Approval rules" at the top. The standing permission of 2026-10-21 to push, deploy and upload without asking has been withdrawn.
 
-
-## 4. MASTER DIRECTIVE 2026-10-21 — freeze LIFTED, money-hub + audio + backup + autopilot rules (permanent)
-Full verbatim text: `docs/ai-memory/OWNER_MASTER_PROMPT.md` (read it before SEO/automation work).
-- The Oct 26 HTML/title freeze was **lifted by the owner on 2026-10-21**. Do not re-impose it.
-- Still forbidden: scheduled/random `<title>` or `<h1>` rewrites (ranking churn). Titles/descriptions only change by a deliberate commit to `tools/money_data.py` (+ `python tools/money_keywords_apply.py --apply`, which also updates `auto-seo.aspx` moneyMeta; then `python tools/upload_plain.py auto-seo.aspx`).
-- 9 money hubs: fridge / freezer / commercial fridge / commercial freezer / catering / commercial catering (owned by `/commercial-appliances-repair-london/`; never point anchors at the canonicalised `/commercial-catering-repair-london/`) / cold room / air conditioning / cellar (`/cellar-cooler-repair-london/`). Copy lives in `tools/money_data.py` (single source of truth). Modifiers (no stuffing): repairs, service, emergency, same day, 24/7, affordable & transparent cost, fixed diagnostic call-out, London engineers, **07983 759320**.
-- Idempotent marker blocks (4 copies per page: root .html, root /index.html, mirror .html, mirror /index.html): `<!-- CD-MONEY-V1 -->` (H2/H3/FAQ), `<!-- CD-AUDIO-V1 -->` (audio + transcript + AudioObject/Speakable JSON-LD), `<!-- CD-BLOG-MONEY-LINKS-V1 -->` (blog links). Never strip them; tools: `money_keywords_apply.py`, `generate_seo_audio.py`, `blog_money_links.py` (all `--check`/`--selftest`).
-- Nightly (24h) job = coexist + enforce, not rewrite: `tools/seo_integrity_check.py` verifies the LIVE site still has the optimized titles/meta/og/schema/audio/links.
-- 48h full backup: `.github/workflows/site-backup-48h.yml` + `tools/backup_site.py` (plain FTP, no secrets/App_Data/*.key in archives, SHA-256 manifest, 90-day artifact). Never commit backups into the webroot.
-- After every job: `tools/send_job_report.py` posts to the single rolling issue `📊 [ColdDirect Autopilot] Automated Job Reports & SEO Log`; `[LIVE SITE ALERT]` issues stay for critical failures only.
+## 4. Current SEO state
+- `docs/SEO_MEMORY.md` holds the keyword map, protected pages, past changes and open issues. `docs/ai-memory/OWNER_MASTER_PROMPT.md` is history only.
+- No scheduled or random `<title>` or `<h1>` rewrites.
+- `/commercial-catering-repair-london/` is the main page for commercial catering repair, and has its own canonical. `/commercial-appliances-repair-london/` is a separate page for commercial appliances.
+- Keep the `<!-- CD-AUDIO-V1 -->` and `<!-- CD-BLOG-MONEY-LINKS-V1 -->` blocks. `<!-- CD-MONEY-V1 -->` was removed on purpose.
+- `tools/seo_integrity_check.py` checks the live site and changes nothing.
+- 48-hour backup: `.github/workflows/site-backup-48h.yml` and `tools/backup_site.py`. Never commit backups.
 
 ## 5. VOICE AI RULE 0 — NEVER REGRESS (owner 2026-10-25)
 After `🎤 SPEAK` the widget MUST speak the answer aloud. A text-only card after microphone recording is a P0 bug. Do not undo these:
