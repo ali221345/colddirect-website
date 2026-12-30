@@ -126,11 +126,76 @@ Link counts cover root HTML only, not the mirror, and are approximate.
 
 ## What the record shows
 
-- **Clicks have fallen sharply.** Repo reports show 99 clicks and 7,068 impressions for 19–25 October 2026, then 8 clicks and 6,801 impressions for 17–23 December. The cause is not established. A commit on 2026-11-20 refers to recovery after a Google core update.
+- **Clicks have fallen sharply,** from an inflated peak of 115 a week in late October to about 8 in late December. See the click-drop investigation below.
 - **Many large changes landed close together** between October and December, so the effect of any one of them cannot be isolated. This is the strongest reason to slow down.
 - **Indexing worked.** The 28 December check reported the money pages as submitted and indexed.
 - **Not yet indexed on 28 December:** the ice machine and pub cellar guides were unknown to Google. The commercial kitchen guide was discovered but not indexed.
 - **Tried and reversed:** canonicalising the catering page to the appliances page. Do not repeat it without new data.
+
+## Click-drop investigation, 2026-12-30
+
+Read-only. No pages were changed. Figures come from the Search Console reports in the GitHub Actions logs ("GSC Weekly Sync" and "Site backup (48h)"). Report windows overlap, so do not add them together.
+
+**Conclusion:** the most likely cause of the lasting drop is a site-wide loss of rankings during Google's November 2026 core update. The October starting point was also inflated. The realistic fall is from about 40–70 clicks a week to about 8, not from 99 or 115.
+
+| Week | Clicks | Impressions | Average position | Homepage position |
+|---|---|---|---|---|
+| 30 Sep–6 Oct | 42 | 8,655 | 29.9 | not recorded |
+| 21–27 Oct (peak) | 115 | 7,132 | 27.9 | 18.9 |
+| 3–9 Nov | 21 | 8,358 | 31.9 | 21.0 |
+| 15–21 Nov | 6 | 6,672 | 43.0 | 43.1 |
+| 19–25 Nov | 5 | 7,277 | 50.9 | 48.8 |
+| 21–27 Dec | 8 | 6,284 | 55.4 | 49.6 |
+
+### Phase 1: late October to 9 November
+
+Clicks fell from 115 to 21 while average position barely moved (27.9 to 31.9).
+
+- **The peak looks unnatural.** "fridge repair london" had 22 clicks from 121 impressions (18%) at position 9.6, then 1 from 108 (about 1%) at position 11.0.
+- **25 October alone brought at least 25 clicks.** The voice widget was being changed repeatedly that day, so some clicks may have come from the team or tools testing the site. **Not proven.**
+- **Some loss was real.** "cold room repair london" slipped from position 6.2 to 11.1.
+
+### Phase 2: 13 to 25 November
+
+This is the lasting damage. The homepage fell from about position 21 to 49, and nearly every money page fell too.
+
+- Google's November 2026 core update ran from 10 to 24 November. Industry reports saw most movement from 13–14 November, which matches this site.
+- A December core update followed from 2 to 18 December, with a spam update on 8–9 December. Neither brought a recovery.
+
+### Likely contributor: repetition added before the update
+
+Google gives no site-specific reasons, so this is the best explanation, not a proven cause. Median values across indexable service pages:
+
+| Measure | 18 Oct | 10 Nov | 29 Dec |
+|---|---|---|---|
+| Page text also found on at least 10% of service pages | 19% | 43% | 41% |
+| Uses of "London" per page | 25 | 58 | 55 |
+| Words per page | 841 | 1,344 | 1,337 |
+| Indexable service pages | 103 | 122 | 122 |
+| Area pages among them | 40 | 51 | 51 |
+
+The increase came from bulk edits: keyword blocks, internal-link blocks and new area pages. The November clean-up barely reduced it.
+
+Method: five-word phrases in root `<slug>/index.html` pages, excluding navigation, header, footer, `noindex` pages and pages canonicalised elsewhere.
+
+### Less likely causes
+
+- **Indexing:** the main money pages were still reported as submitted and indexed on 28 December.
+- **Outages:** no sign of a long outage was found. The live-site alerts checked from 11–12 November were about metadata differences.
+- **The three protected plural redirects:** already in place in September, before the drop.
+
+### Early signs of improvement
+
+`/cold-room-repair-london/` moved from position 52.0 (19–25 November) to 28.9 (21–27 December), but had no clicks in that last week.
+
+### Next steps
+
+1. **Owner: check Search Console.** Look at Manual actions, then at clicks by day, country and device for 19 October to 9 November.
+2. **Owner: confirm the homepage claim** "Rated 4.9 out of 5 from 38 commercial clients" and the testimonials are genuine. Remove them if they cannot be supported.
+3. **Pause bulk edits and new area pages.** Google has announced another core update for January 2027.
+4. **Then reduce repeated text in small batches,** starting with area pages, not money pages. Each batch needs the owner's approval. Recovery is not guaranteed and may take until a later core update.
+
+**Next review:** at least one full week after the January 2027 core update finishes. Compare with a week before 10 November, and do not use 19 October–1 November as the baseline.
 
 ## Open issues
 
@@ -138,7 +203,8 @@ Link counts cover root HTML only, not the mirror, and are approximate.
 
 | Issue | Detail | Status |
 |---|---|---|
-| October to December click drop | 99 clicks (19–25 October) to 8 (17–23 December), with similar impressions. Find the cause before making further changes to money pages. | Open: investigate |
+| October to December click drop | Investigated 2026-12-30: most likely the November core update, on top of an inflated October peak. Four next steps are listed above. | Diagnosed: owner checks 1 and 2 outstanding |
+| Repeated text across service pages | 41% of a typical service page also appears on many others. Start with area pages, in small batches. | Open: not started |
 | Credentials missing on two protected pages | Add Ali Hossein Khorani's credentials to the JSON-LD on `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`. | Open: not started |
 | Conflicting `.cursorrules` | It tells AI tools to push to `main` without asking. `CLAUDE.md` overrides this for Claude only; Cursor still follows it. | Open: not started |
 | `check_locked_state.py` fails on `main` | Fix prepared on `fix/ac-plural-redirect-lock`; see the 2026-12-30 entry. | Awaiting PR and merge |
@@ -164,6 +230,15 @@ Newest first. Never delete an entry; add a correction instead.
 ```
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
+
+### 2026-12-30: Click-drop investigation recorded
+
+- **Files changed:** `docs/SEO_MEMORY.md`
+- **Why:** keep the full diagnosis so it is not repeated, and so no money page is changed on a wrong assumption.
+- **Before:** the cause of the October to December drop was not established.
+- **After:** both phases, the core update timing, repetition measurements and four next steps are recorded. No page changes.
+- **Validators:** all five pass when combined with the redirect fix below.
+- **GSC follow-up date:** at least one full week after the January 2027 core update finishes.
 
 ### 2026-12-30: Air conditioning plural redirect and locked-state check (prepared, not merged)
 
