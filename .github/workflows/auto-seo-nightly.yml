@@ -10,7 +10,7 @@ name: Nightly auto-seo (live)
 #      links must still be live. SEO SAFETY: this job NEVER rewrites <title> or <h1> - it only ENFORCES that the
 #      optimized state is intact (no daily ranking churn). Titles change only by a deliberate commit.
 #   4. pings Google Search Console (sitemap + unindexed watchlist/recently changed URLs) within a small quota
-#   5. posts a report to the rolling "Autopilot" issue + WORK_LOG (tools/send_job_report.py)
+#   5. posts a report to the rolling "Autopilot" issue (tools/send_job_report.py)
 #
 # Alerting: if auto-seo, the smoke test, the strict preflight or the integrity check fails, a GitHub Issue titled
 #   "🚨 [LIVE SITE ALERT] ColdDirect Smoke Test / Auto-SEO Failure"
@@ -31,9 +31,9 @@ on:
   repository_dispatch:
     types: [nightly-auto-seo]
 
-# contents: write is used ONLY by tools/send_job_report.py (WORK_LOG.md entry via the Contents API)
+# contents: read - no workflow writes to main (2026-12-30). Job reports go to the rolling Autopilot issue only
 permissions:
-  contents: write
+  contents: read
   issues: write
   actions: read
 
@@ -238,7 +238,7 @@ jobs:
           done
 
       # ---- unified job report: ALWAYS runs (success or failure), never changes the job result, no secrets/log text
-      - name: Job report (rolling issue + WORK_LOG)
+      - name: Job report (rolling issue)
         if: always()
         continue-on-error: true
         env:
@@ -249,7 +249,7 @@ jobs:
           S_INTEGRITY: ${{ steps.integrity.outcome }}
           S_GSC: ${{ steps.gsc.outcome }}
         run: |
-          python tools/send_job_report.py --job "24h SEO sync & site update (auto-seo)" --status "$JOB_STATUS" \
+          python tools/send_job_report.py --no-worklog --job "24h SEO sync & site update (auto-seo)" --status "$JOB_STATUS" \
             --metric "auto-seo + smoke test (sitemap/robots/latency/assets)=$S_LIVE" \
             --metric "live strict preflight=$S_PREFLIGHT" --metric "SEO integrity (no title/H1 rewrite)=$S_INTEGRITY" \
             --metric "GSC ping=$S_GSC"
