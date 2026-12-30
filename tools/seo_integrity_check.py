@@ -6,7 +6,8 @@
 
 It never writes to the site and never rewrites titles/H1s. It verifies, for the 9 money hubs + homepage + blog:
   title / meta description / og:title / og:description / og:image / twitter:image match tools/money_data.py,
-  one H1, titles unique across hubs, V4 schema + CD-MONEY-V1 + CD-AUDIO-V1 blocks present,
+  (cellar cooler hub: APPROVED_META below), one H1, titles unique across hubs, V4 schema + CD-AUDIO-V1 blocks present,
+  the retired CD-MONEY-V1 body block still absent,
   blog pages link to all 9 hubs, and repo auto-seo.aspx moneyMeta still mirrors money_data
   (so the nightly aspx run cannot flip titles).
 
@@ -40,6 +41,19 @@ AUDIO_MIN_BYTES = 10000
 AUDIO_MAX_BYTES = 8 * 1024 * 1024
 AUDIO_TYPES = ("audio/mpeg", "audio/mp3")
 WELCOME_MP3 = "/audio/colddirect-welcome.mp3"
+
+# Owner-approved live metadata where it deliberately differs from tools/money_data.py, whose cellar entry still
+# holds the older "Cellar Repair London" wording. Do not run money_keywords_apply.py --apply to "fix" the page.
+APPROVED_META = {
+    "cellar-cooler-repair-london": {
+        "title": "Cellar Cooler Repair London | 24/7 Pub & Bar Engineers",
+        "desc": "Cellar cooler repair London for pubs and bars: same-day 24/7 emergency repairs and service, "
+                "fixed diagnostic call-out. Call 07983 759320.",
+    },
+}
+
+# Body block removed on 2026-11-14 (b1b5ef79, 6a336f57) as duplicated filler. It must stay off the hubs.
+RETIRED_BLOCK = "<section class=\"cd-money-boost\""
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -252,7 +266,7 @@ def audio_check(get_html, get_bin, targets=None, base=BASE):
 
 
 def check_hub(slug, html):
-    d = md.MONEY[slug]
+    d = APPROVED_META.get(slug, md.MONEY[slug])
     p = []
     if title_of(html) != d["title"]:
         p.append(f"title differs: {title_of(html)!r}")
@@ -267,9 +281,11 @@ def check_hub(slug, html):
             p.append(f"{name} missing")
     if len(re.findall(r"<h1\b", html, re.I)) != 1:
         p.append("H1 count != 1")
-    for marker in ("<!-- AUTO-SEO-V4-SCHEMA -->", "<!-- AUTO-SEO-V4-2026 -->", "<!-- CD-MONEY-V1 -->", "<!-- CD-AUDIO-V1 -->"):
+    for marker in ("<!-- AUTO-SEO-V4-SCHEMA -->", "<!-- AUTO-SEO-V4-2026 -->", "<!-- CD-AUDIO-V1 -->"):
         if marker not in html:
             p.append(f"missing {marker}")
+    if RETIRED_BLOCK in html:
+        p.append("retired CD-MONEY-V1 block is back (duplicated filler, removed 2026-11-14)")
     if md.PHONE_TEL not in html:
         p.append("official mobile tel: link missing")
     return p
@@ -486,7 +502,10 @@ def selftest():
     )
     pages = {}
     for slug in md.HUB_ORDER:
-        h = mk.apply_html(skeleton, slug)
+        h = mk.apply_head(skeleton, slug)
+        if slug in APPROVED_META:
+            for k in ("title", "desc"):
+                h = h.replace(md.esc(md.MONEY[slug][k]), md.esc(APPROVED_META[slug][k]))
         h = ga.inject(h, ga.audio_block(slug, slug, "n", md.MONEY[slug]["audio"], 27.0))
         h = h.replace("<body>", "<body>" + welcome, 1)
         pages[f"/{slug}/"] = h
@@ -512,6 +531,8 @@ def selftest():
     broken = dict(pages)
     broken["/fridge-repair-london/"] = pages["/fridge-repair-london/"].replace("<!-- CD-AUDIO-V1 -->", "")
     broken["/cold-room-repair-london/"] = pages["/cold-room-repair-london/"].replace(md.MONEY["cold-room-repair-london"]["title"], "Other title")
+    broken["/catering-repair-london/"] = mk.apply_block(pages["/catering-repair-london/"], "catering-repair-london")
+    broken["/cellar-cooler-repair-london/"] = mk.apply_head(pages["/cellar-cooler-repair-london/"], "cellar-cooler-repair-london")
     broken["/blog/post-a/"] = pages["/blog/post-a/"].replace('href="/cellar-cooler-repair-london/"', 'href="/x/"')
 
     def fake2(url, method="GET"):
@@ -526,6 +547,8 @@ def selftest():
     rows2, fails2 = run(fake2, BASE, ["post-a"], bin2)
     failed = {n for n, pr, _ in rows2 if pr}
     assert "hub /fridge-repair-london/" in failed and "hub /cold-room-repair-london/" in failed
+    assert "hub /catering-repair-london/" in failed, "a returning CD-MONEY-V1 block must be reported"
+    assert "hub /cellar-cooler-repair-london/" in failed, "the old cellar metadata must be reported"
     assert "blog /blog/post-a/" in failed and AUDIO_ROW in failed
     detail = [pr for n, pr, _ in rows2 if n == AUDIO_ROW][0]
     assert any("/freezer-repair-london/" in x and "HTTP 404" in x for x in detail)

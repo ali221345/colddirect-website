@@ -207,7 +207,7 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 | Repeated text across service pages | 41% of a typical service page also appears on many others. Start with area pages, in small batches. | Open: not started |
 | Credentials missing on two protected pages | Add Ali Hossein Khorani's credentials to the JSON-LD on `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`. | Open: not started |
 | Conflicting `.cursorrules` | It tells AI tools to push to `main` without asking. `CLAUDE.md` overrides this for Claude only; Cursor still follows it. | Open: not started |
-| `check_locked_state.py` fails on `main` | Fix prepared on `fix/ac-plural-redirect-lock`; see the 2026-12-30 entry. | Awaiting PR and merge |
+| `auto-seo.aspx` fallback title for the appliances page | The script still holds "Commercial Catering Repair London \| 24/7 Same-Day Engineers". It is used only if the page has no title, so the live page is unaffected. `seo_integrity_check.py` reports it as its one remaining failure. | Open: needs its own PR, because the script runs on the live server |
 | Catering links point to the appliances page | See the overlap review. | Open: proposal needed |
 | Outdated cellar title in the tooling | `money_data.py` and `auto-seo.aspx` say "Cellar Repair London \| 24/7 Pub and Bar Engineers"; the live title is different and correct. | Open: do not run `--apply` |
 | Internal wording in an old page copy | `fridge-repair-london.html` contains "Do not imply domestic repair coverage". It is not on the live canonical page. | Open: low priority |
@@ -231,6 +231,17 @@ Newest first. Never delete an entry; add a correction instead.
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
 
+### 2026-12-30: SEO integrity check brought up to date
+
+- **Files changed:** `tools/seo_integrity_check.py`, `docs/SEO_MEMORY.md`
+- **Why:** the check reported 10 failures after each deployment. Nine came from outdated expectations, not faults on the site.
+- **Before:** it required the `CD-MONEY-V1` text block on nine pages, although that block had been removed as duplicated filler. It also expected the old "Cellar Repair London" title and description.
+- **After:** it fails if that block returns, and expects the approved cellar cooler title and description. Every other check is unchanged.
+- **Remaining failure:** one, left visible on purpose. See `auto-seo.aspx` under "Open issues".
+- **Not changed:** web pages, redirects, `auto-seo.aspx` and `money_data.py`.
+- **Validators:** all five passed, as did the check's own self-test.
+- **GSC follow-up date:** not applicable, as no page changed.
+
 ### 2026-12-30: Click-drop investigation recorded
 
 - **Files changed:** `docs/SEO_MEMORY.md`
@@ -240,7 +251,7 @@ Unless there is a reason to choose otherwise, set the follow-up about four weeks
 - **Validators:** all five pass when combined with the redirect fix below.
 - **GSC follow-up date:** at least one full week after the January 2027 core update finishes.
 
-### 2026-12-30: Air conditioning plural redirect and locked-state check (prepared, not merged)
+### 2026-12-30: Air conditioning plural redirect and locked-state check (finished)
 
 - **Files changed:** `.htaccess`, `colddirect-public-html/.htaccess`, `tools/check_locked_state.py`
 - **Why:** on 2026-12-27, commit `49da1a8` added the folder `/air-conditioning-repairs-london/`. Its bare URL would then have returned 404 on IIS, so `969073c` added a redirect to `web.config`. The matching `.htaccess` rule and the locked rule count were missed.
@@ -248,7 +259,8 @@ Unless there is a reason to choose otherwise, set the follow-up about four weeks
 - **After:** both `.htaccess` copies have the same one-hop `301` as `web.config`. The locked count is 103, still an exact match, and no check was relaxed.
 - **Unchanged:** page content, titles and canonicals. The plural page stays `noindex, follow`, with its canonical pointing to `/air-conditioning-repair-london/`.
 - **Validators:** all five passed on the fix branch. Removing a rule still makes the check fail.
-- **GSC follow-up date:** set at release, four weeks after merge. Little or no impact is expected, as the page is `noindex`.
+- **Release:** PR #185, merged and deployed on 2026-12-30. The owner confirmed the live redirect. All five validators pass on `main`.
+- **GSC follow-up date:** 2027-01-27. Little or no impact is expected, as the page is `noindex`.
 
 ### 2026-12-30: Added CLAUDE.md and SEO memory
 
