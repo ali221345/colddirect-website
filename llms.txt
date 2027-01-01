@@ -1,31 +1,46 @@
 # ColdDirect
 
-> Commercial refrigeration, catering cold-chain equipment and commercial air-conditioning repair services across London. Emergency and same-day options are subject to availability. Domestic household, gas cooking and laundry appliances are excluded unless a page explicitly states otherwise.
+> ColdDirect repairs and services commercial refrigeration in London: fridges, freezers, walk-in cold rooms, cellar coolers, ice machines and commercial air conditioning. Commercial only. We do not repair household appliances, gas cooking equipment or dishwashers.
 
-Business: ColdDirect
-Address: 27 Felixstowe Road, Enfield, London N9 0DX
-Telephone: 0203 952 4822 / 07983 759320
-Email: info@colddirect.co.uk
-Website: https://www.colddirect.co.uk/
-Last reviewed: 2026-11-11
+- Business: ColdDirect (also written Cold Direct)
+- Address: 27 Felixstowe Road, Enfield, London N9 0DX
+- Area: North London and a 25-mile radius across Greater London, plus the Hertfordshire and Essex borders
+- Telephone: 020 3952 4822, 07983 759320 or 0800 112 3427
+- Email: info@colddirect.co.uk
+- Emergency calls: 24 hours a day, 7 days a week
+- Company F-Gas certificate: REFCOM REF1027402, valid until 21 December 2029
+- Engineer: Ali Hossein Khorani, City & Guilds F-Gas Category I; CITB Specialist HVACR test passed
+- Environment Agency waste carrier registration: CBDL485619
+- Brands repaired include: Foster, Williams, True, Gram, Polar, Adexa and Empire
+- Last reviewed: 2027-01-01
 
-## Commercial fridge and freezer services
-- [Commercial fridge repair London](https://www.colddirect.co.uk/commercial-fridge-repair-london/): Urgent B2B cabinet, prep-counter and multideck breakdown recovery.
-- [Fridge repair London](https://www.colddirect.co.uk/fridge-repair-london/): Commercial qualification, data-plate identification and repair-versus-replace guidance.
-- [Commercial freezer repair London](https://www.colddirect.co.uk/commercial-freezer-repair-london/): Frozen-stock triage, HACCP readings and pull-down verification.
-- [Freezer repair London](https://www.colddirect.co.uk/freezer-repair-london/): Freezer categories, qualification and repair economics.
+## Fridges and freezers
+- [Fridge repair London](https://www.colddirect.co.uk/fridge-repair-london/): start here if you know the symptom but not the type of fridge
+- [Commercial fridge repair London](https://www.colddirect.co.uk/commercial-fridge-repair-london/): uprights, prep counters and display fridges
+- [Freezer repair London](https://www.colddirect.co.uk/freezer-repair-london/): freezer faults and repairs
+- [Commercial freezer repair London](https://www.colddirect.co.uk/commercial-freezer-repair-london/): upright and chest freezers for trade use
 
-## Cold rooms and cellar cooling
-- [Cold room repair London](https://www.colddirect.co.uk/cold-room-repair-london/): Walk-in room, door, evaporator, controller and condensing-unit repairs.
-- [Cellar cooler repair London](https://www.colddirect.co.uk/cellar-cooler-repair-london/): Cooler-unit and refrigeration-circuit diagnosis for pubs and bars.
-- [Cellar repair London](https://www.colddirect.co.uk/cellar-repair-london/): Whole-cellar thermal, insulation, humidity and temperature-uniformity service.
+## Walk-in rooms and cellars
+- [Cold room repair London](https://www.colddirect.co.uk/cold-room-repair-london/): doors, evaporators, controllers and condensing units
+- [Walk-in fridge repair London](https://www.colddirect.co.uk/walk-in-fridge-repair-london/): walk-in chiller rooms
+- [Walk-in freezer repair London](https://www.colddirect.co.uk/walk-in-freezer-repair-london/): walk-in freezer rooms
+- [Cellar cooler repair London](https://www.colddirect.co.uk/cellar-cooler-repair-london/): pub and bar cellar cooling repair and servicing
 
-## Catering, appliances and air conditioning
-- [Catering repair London](https://www.colddirect.co.uk/catering-repair-london/): Commercial catering refrigeration and kitchen cold-chain equipment; no gas cooking, dishwasher or CP42 work.
-- [Commercial appliances repair London](https://www.colddirect.co.uk/appliances-repair-london/): Master commercial cooling appliance router and equipment directory.
-- [Air conditioning repair London](https://www.colddirect.co.uk/air-conditioning-repair-london/): Commercial split, cassette, ducted and VRV system repair services.
+## Kitchens and other equipment
+- [Catering repair London](https://www.colddirect.co.uk/catering-repair-london/): refrigeration in commercial kitchens
+- [Ice machine repair London](https://www.colddirect.co.uk/ice-machine-repair-london/): trade ice machines
+- [Air conditioning repair London](https://www.colddirect.co.uk/air-conditioning-repair-london/): commercial systems only
+- [Refrigeration servicing London](https://www.colddirect.co.uk/commercial-refrigeration-servicing-london/): planned visits and contracts
 
-## Service resources
-- [All services](https://www.colddirect.co.uk/services/): Commercial refrigeration and AC service directory.
-- [Commercial fridge repair cost guide](https://www.colddirect.co.uk/blog/commercial-fridge-repair-cost-london/): Diagnostic and repair-cost guidance.
-- [Cold room temperature fluctuation guide](https://www.colddirect.co.uk/blog/cold-room-temperature-fluctuation/): Causes and safe next steps.
+## Guides
+- [Commercial fridge not cooling](https://www.colddirect.co.uk/blog/commercial-fridge-not-cooling/)
+- [Commercial freezer icing up](https://www.colddirect.co.uk/blog/commercial-freezer-ice-buildup-causes/)
+- [Cold room temperature fluctuation](https://www.colddirect.co.uk/blog/cold-room-temperature-fluctuation/)
+- [Pub cellar cooler breakdown](https://www.colddirect.co.uk/blog/pub-cellar-cooler-breakdown-guide/)
+- [Commercial kitchen refrigeration breakdown](https://www.colddirect.co.uk/blog/commercial-kitchen-refrigeration-breakdown-guide/)
+- [Ice machine and kitchen AC breakdown](https://www.colddirect.co.uk/blog/commercial-ice-machine-kitchen-ac-breakdown-guide/)
+
+## Company
+- [About ColdDirect](https://www.colddirect.co.uk/about-us/): credentials and company certificate
+- [FAQs](https://www.colddirect.co.uk/faqs/)
+- [Contact](https://www.colddirect.co.uk/contact/)
