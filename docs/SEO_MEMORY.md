@@ -261,6 +261,22 @@ Newest first. Never delete an entry; add a correction instead.
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
 
+### 2027-01-01: Clear company facts for AI assistants (batch 3)
+
+- **Files changed:** `robots.txt`, `llms.txt`, `faqs/index.html`, `about-us/index.html`, the 15 blog guides, and the fridge, commercial fridge, cellar cooler and catering pages, with mirrors where they exist; `docs/SEO_MEMORY.md`
+- **Why:** the owner asked for ColdDirect to be easier for AI assistants to understand and recommend. Company facts were vague or inconsistent in several places.
+- **Crawlers:** `robots.txt` already allowed all public pages to every bot. `OAI-SearchBot`, `Claude-SearchBot`, `Claude-User` and `Perplexity-User` are now named as well. Nothing was blocked before.
+- **`llms.txt`:** it already existed. It now has the credentials, the walk-in pages, the guides and the right appliances scope. Google says it does not use this file, so expect little from it.
+- **FAQs page:** two questions added (who repairs in London; working temperatures). The F-Gas answer now names `REF1027402`. North London arrival changed from "two to four hours" to the confirmed 60 to 90 minutes. "Not the default diary" became a plain "we do not repair household" answer.
+- **About page:** new "ColdDirect at a glance" list in plain text.
+- **Service pages:** one sentence added to the existing F-Gas answer, in the text and the FAQ schema. No new FAQ blocks, because each page already has 8 to 10 questions and repeating them would bring back the duplication behind the November drop.
+- **Blog guides:** the business schema now has `REF1027402` and "Enfield, London". `auto-seo.aspx` does not manage blog schema, so this lives in the files.
+- **Not changed:** titles, descriptions, H1s, URLs, canonicals and redirects.
+- **Needs the owner:** arrival times outside the confirmed areas; the £90 to £150 call-out figure on the FAQs page; "over 85%" first-visit repairs; "every engineer" holds full F-Gas certification.
+- **Validators:** all five passed.
+- **GSC follow-up date:** 2027-01-29
+- **Result (complete at follow-up):**
+
 ### 2027-01-01: Separate the fridge pages, rewrite catering, add cellar servicing (batch 2)
 
 - **Files changed:** the fridge, commercial fridge, cellar cooler, catering and ice machine pages, `index.html`, `blog/index.html`, `.htaccess` and `web.config`, all with mirrors; `tools/gsc_keyword_status.py`; `.github/workflows/gsc-breakdown.yml`; `docs/SEO_MEMORY.md`
