@@ -26,28 +26,30 @@ Page data below was read from commit `6a36a1d` on 2026-12-30.
 
 ## Core keywords and page map
 
-Every page below has a self-referencing canonical: `https://www.colddirect.co.uk` plus the path shown.
+Set by the owner on 2027-01-01. This replaces the list of 2026-12-29. Each keyword has one primary page, with a self-referencing canonical at `https://www.colddirect.co.uk` plus the path shown.
 
-| # | Primary keyword | Page and canonical path | Current title |
+| # | Primary keyword | Primary page | Pages that must not compete for it |
 |---|---|---|---|
-| 1 | commercial fridge repair London | `/commercial-fridge-repair-london/` | Commercial Fridge Repair London \| 24/7 Same-Day Service |
-| 2 | fridge repair London | `/fridge-repair-london/` | Fridge Repair London \| Same-Day 24/7 Emergency Engineers |
-| 3 | commercial freezer repair London | `/commercial-freezer-repair-london/` | Commercial Freezer Repair London \| 24/7 Same-Day Service |
-| 4 | cold room repair London | `/cold-room-repair-london/` | Cold Room Repair London \| 24/7 Same-Day Emergency Repairs |
-| 5 | commercial catering repair London | `/commercial-catering-repair-london/` | Commercial Catering Repair London \| 24/7 Same-Day Service |
-| 6 | commercial appliances repair London | `/commercial-appliances-repair-london/` | Commercial Appliances Repair London \| 24/7 Kitchen Engineers |
-| 7 | walk-in cold room engineers | `/cold-room-repair-london/` (shared with 4) | As 4 |
-| 8 | cellar cooler repair London | `/cellar-cooler-repair-london/` | Cellar Cooler Repair London \| 24/7 Pub & Bar Engineers |
-| 9 | ice machine repair London | `/ice-machine-repair-london/` | Ice Machine Repairs & Service London |
-| 10 | air conditioning repair London | `/air-conditioning-repair-london/` | Air Conditioning Repair London \| 24/7 Same-Day Emergency AC |
+| 1 | cold room repair London | `/cold-room-repair-london/` | `/walk-in-chiller-repair/`, `/commercial-cold-room-repair-london/` |
+| 2 | commercial fridge repair London | `/commercial-fridge-repair-london/` | `/fridge-repair-london/` |
+| 3 | freezer repair London | `/freezer-repair-london/` | `/commercial-freezer-repair-london/` |
+| 4 | fridge repair London | `/fridge-repair-london/` | `/commercial-fridge-repair-london/` |
+| 5 | cellar repair London | `/cellar-cooler-repair-london/` | `/cellar-repair-london/` (kept as the cellar survey page) |
+| 6 | commercial freezer repair London | `/commercial-freezer-repair-london/` | `/freezer-repair-london/` |
+| 7 | catering repair London | `/catering-repair-london/` | `/commercial-catering-repair-london/`, `/commercial-appliances-repair-london/` |
+| 8 | walk-in fridge repair London | `/walk-in-fridge-repair-london/` | `/cold-room-repair-london/`, `/walk-in-chiller-repair/` |
+| 9 | walk-in freezer repair London | `/walk-in-freezer-repair-london/` | `/freezer-room-repair-london/`; `/walk-in-freezer-room-repair-london/` is already noindex |
+| 10 | cooler cellar repair London | `/cellar-cooler-repair-london/` (shared with 5) | As 5 |
 
-**Natural variations:** repairs, service, services, emergency, cheap, affordable. Use them only where they read naturally. Never create a page for a variation.
+**Modifiers:** emergency repair, service, servicing, same day repair, same day service. Use them only where they read naturally. Never create a page for a modifier.
 
-**Services outside the core 10:** `/ice-cream-machine-repair-london/`, `/display-cabinet-repair-london/`, `/commercial-display-cabinet-repair-london/`, `/freezer-room-repair-london/`.
+**Still protected, but no longer core keywords:** ice machine, air conditioning, commercial catering and commercial appliances.
+
+**Walk-in fridge page:** the live page is served from `walk-in-fridge-repair-london.html`. It has no `index.html` in the repo.
 
 ## Protected pages
 
-No blind title, URL or canonical changes. The 10 keywords map to nine pages. The repo's own lock also covers the homepage, `/freezer-repair-london/` and `/catering-repair-london/`, so all 12 are protected (confirmed by the owner on 2026-12-30):
+No blind title, URL or canonical changes. The owner confirmed these 12 pages on 2026-12-30. `/walk-in-fridge-repair-london/` and `/walk-in-freezer-repair-london/` became primary pages on 2027-01-01, so treat them with the same care:
 
 - `/`
 - `/fridge-repair-london/`
@@ -62,7 +64,9 @@ No blind title, URL or canonical changes. The 10 keywords map to nine pages. The
 - `/ice-machine-repair-london/`
 - `/air-conditioning-repair-london/`
 
-**Frozen by the owner on 2026-12-30:** do not change any of these pages until the 4 January weekly job and the 27 January 2027 review have been checked.
+**Freeze lifted for approved batches:** the owner froze these pages on 2026-12-30, then on 2027-01-01 approved improvements to them in small, tested PRs without waiting for 27 January.
+
+**Branch lock:** `main` has two GitHub rulesets with no bypass. `protect` stays active at all times. `seo freeze` blocks every update to `main`; the owner approved disabling it while an approved batch is merged, and it goes back to Active afterwards.
 
 Before proposing a change to one, record:
 
@@ -227,6 +231,11 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 | Repeated text across service pages | 41% of a typical service page also appears on many others. The worst are 20 borough pages, at 64–80%. | In progress: batch 1 is Wandsworth, Chelsea and Lambeth. Measure it before starting batch 2 |
 | "EN 2079" certification wording | 57 pages use this outdated wording. Replace it with the REFCOM certificate as each page is updated, not in bulk. | In progress: wording confirmed, 54 pages left |
 | Conflicting response times | Confirmed: 60–90 minutes for North London, and 90–95 minutes for Wandsworth, Chelsea and Lambeth. Some pages for other areas also say 60–90 minutes. | Open: ask the owner about each other area when its page is next updated |
+| Synthetic-looking images | Many service images look AI-generated, and no real photo of that equipment is in the repo. This includes the "engineer" photos on the fridge, commercial fridge and catering pages, and the Polar, Williams, Foster, Gram, True, Adexa and Empire pages. | Open: owner to supply real job photos |
+| Images for batch 2 | The cellar page shows `pub-cellar.webp` twice. The fridge and commercial fridge pages share three images. | Open: next batch |
+| Arrival times disagree | The homepage slider says "2-4 hour"; several pages say 60–90 minutes for Central London and 2–4 hours within the M25. Only North London, Wandsworth, Chelsea and Lambeth are confirmed. | Open: ask the owner |
+| Old Google Sites page | `sites.google.com/view/colddirect-co-uk` offers domestic and boiler repairs under the Cold Direct name. | Open: owner to update or delete |
+| `areaServed` in the schema | Still lists Brent, Willesden and Harlesden, from the old address. | Open: ask the owner |
 | Credentials missing on two protected pages | Add Ali Hossein Khorani's credentials to the JSON-LD on `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`. | Open: not started |
 | Cursor settings outside the rules files | `.cursor/cli.json` still sets Cursor's approval mode to "unrestricted", and Cursor automations have their own prompts, stored outside this repo. The owner's Windows PC may also have scheduled tasks named `ColdDirect-24h-AutoUpdate` and `ColdDirect-48h-Backup`. | Open: owner to review in Cursor |
 | `auto-seo.aspx` fallback title for the appliances page | The script still holds "Commercial Catering Repair London \| 24/7 Same-Day Engineers". It is used only if the page has no title, so the live page is unaffected. `seo_integrity_check.py` reports it as its one remaining failure. | Open: needs its own PR, because the script runs on the live server |
@@ -252,6 +261,27 @@ Newest first. Never delete an entry; add a correction instead.
 ```
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
+
+### 2027-01-01: New keyword map, image corrections and REFCOM schema (batch 1)
+
+- **Files changed:** `index.html`, `cold-room-repair-london/index.html`, `freezer-repair-london/index.html`, `commercial-freezer-repair-london/index.html` and their mirrors; `auto-seo.aspx`; `docs/SEO_MEMORY.md`
+- **Why:** the owner's brief of 2027-01-01. Some images did not match their page or alt text, several homepage alts were keyword phrases, and the company certificate was missing from the schema.
+- **Before:**
+  - The homepage air conditioning card showed a kitchen image with garbled lettering. The chiller card showed a compressor, and the freezer card a walk-in room.
+  - Two homepage photos appeared twice.
+  - The cold room page showed a compressor photo twice, once described as a stocked room, plus a supermarket cabinet image.
+  - The freezer page showed a made-up "Highgate N6" shop and a row of fridges.
+  - The commercial freezer page showed a supermarket fridge.
+- **After:** photos from the repo's on-site set replace those images, except the homepage freezer card, which uses an existing chest freezer image. The fridge image on the freezer page was removed. Homepage alts describe the picture. The heading "Commercial equipment and repair evidence" on the three service pages now says equipment "we work on", because not every picture is a job photo.
+- **Schema:** `REF1027402` added to `#business`, and the address locality changed from "London" to "Enfield, London". Ali Hossein Khorani's credentials are unchanged.
+- **Link:** on the freezer page, the "keeps icing up" link now goes straight to `/blog/commercial-freezer-ice-buildup-causes/` instead of through a redirect.
+- **Not changed:** titles, descriptions, URLs, canonicals, H1s, redirects and body paragraphs.
+- **Baseline, 24–30 December 2026:** 3 clicks (8 the week before), average position 53.3. Keyword group positions: cold room 6.8 (13 impressions), commercial fridge 30.7 (79), commercial freezer 25.5 (25), fridge 33.8 (36), freezer 27.9 (57), cellar cooler 16.4 (10).
+- **Competitors:** the clearest gap is outside the site. Rival firms show far more Google reviews (U&G Cooling 248, Xpress Refrigeration 207 on its own site). North London Appliance Repairs has separate walk-in fridge and freezer pages. These came from web searches, not measured Google UK rankings.
+- **Timing:** Google's January 2027 core update was announced but had not started on 1 January. Compare results with its dates.
+- **Validators:** all five passed.
+- **GSC follow-up date:** 2027-01-29
+- **Result (complete at follow-up):**
 
 ### 2026-12-30: Workflows no longer write to main
 

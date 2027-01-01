@@ -44,7 +44,7 @@ protected void Page_Load(object sender, EventArgs e)
         "      \"address\": {\r\n" +
         "        \"@type\": \"PostalAddress\",\r\n" +
         "        \"streetAddress\": \"27 Felixstowe Road\",\r\n" +
-        "        \"addressLocality\": \"London\",\r\n" +
+        "        \"addressLocality\": \"Enfield, London\",\r\n" +
         "        \"postalCode\": \"N9 0DX\",\r\n" +
         "        \"addressCountry\": \"GB\"\r\n" +
         "      },\r\n" +
@@ -55,6 +55,15 @@ protected void Page_Load(object sender, EventArgs e)
         "        \"dayOfWeek\": [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"],\r\n" +
         "        \"opens\": \"00:00\",\r\n" +
         "        \"closes\": \"23:59\"\r\n" +
+        "      },\r\n" +
+        "      \"hasCredential\": {\r\n" +
+        "        \"@type\": \"EducationalOccupationalCredential\",\r\n" +
+        "        \"name\": \"REFCOM F-Gas company certificate for stationary equipment\",\r\n" +
+        "        \"credentialCategory\": \"Company certification\",\r\n" +
+        "        \"identifier\": \"REF1027402\",\r\n" +
+        "        \"recognizedBy\": {\"@type\": \"Organization\", \"name\": \"REFCOM Certification Ltd\"},\r\n" +
+        "        \"dateIssued\": \"2026-12-21\",\r\n" +
+        "        \"expires\": \"2029-12-21\"\r\n" +
         "      },\r\n" +
         "      \"employee\": {\r\n" +
         "        \"@type\": \"Person\",\r\n" +
