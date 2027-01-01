@@ -274,6 +274,7 @@ Unless there is a reason to choose otherwise, set the follow-up about four weeks
   - The commercial freezer page showed a supermarket fridge.
 - **After:** photos from the repo's on-site set replace those images, except the homepage freezer card, which uses an existing chest freezer image. The fridge image on the freezer page was removed. Homepage alts describe the picture. The heading "Commercial equipment and repair evidence" on the three service pages now says equipment "we work on", because not every picture is a job photo.
 - **Schema:** `REF1027402` added to `#business`, and the address locality changed from "London" to "Enfield, London". Ali Hossein Khorani's credentials are unchanged.
+- **Link:** on the freezer page, the "keeps icing up" link now goes straight to `/blog/commercial-freezer-ice-buildup-causes/` instead of through a redirect.
 - **Not changed:** titles, descriptions, URLs, canonicals, H1s, redirects and body paragraphs.
 - **Baseline, 24–30 December 2026:** 3 clicks (8 the week before), average position 53.3. Keyword group positions: cold room 6.8 (13 impressions), commercial fridge 30.7 (79), commercial freezer 25.5 (25), fridge 33.8 (36), freezer 27.9 (57), cellar cooler 16.4 (10).
 - **Competitors:** the clearest gap is outside the site. Rival firms show far more Google reviews (U&G Cooling 248, Xpress Refrigeration 207 on its own site). North London Appliance Repairs has separate walk-in fridge and freezer pages. These came from web searches, not measured Google UK rankings.
