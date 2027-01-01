@@ -115,6 +115,9 @@ RewriteRule ^wine\-cooler\-repairs\-london\.asp$ /wine-cooler-repair-london/ [R=
 RewriteRule ^wine\-repair\-london\.asp$ /wine-cooler-repair-london/ [R=301,L]
 RewriteRule ^wine\-repairs\-london\.asp$ /wine-cooler-repair-london/ [R=301,L]
 
+# Old backup copy of the homepage
+RewriteRule ^_backup_index_old(/|\.html|/index\.html)?$ https://www.colddirect.co.uk/ [R=301,L]
+
 # One-hop plural → slash canonical (must sit before generic .html → slash)
 RewriteRule ^cold-room-repairs-london(/|\.html|\.asp)?$ /cold-room-repair-london/ [R=301,L]
 RewriteRule ^fridge-repairs-london(/|\.html|\.asp)?$ /fridge-repair-london/ [R=301,L]
