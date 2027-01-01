@@ -232,7 +232,6 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 | "EN 2079" certification wording | 57 pages use this outdated wording. Replace it with the REFCOM certificate as each page is updated, not in bulk. | In progress: wording confirmed, 54 pages left |
 | Conflicting response times | Confirmed: 60–90 minutes for North London, and 90–95 minutes for Wandsworth, Chelsea and Lambeth. Some pages for other areas also say 60–90 minutes. | Open: ask the owner about each other area when its page is next updated |
 | Synthetic-looking images | Many service images look AI-generated, and no real photo of that equipment is in the repo. This includes the "engineer" photos on the fridge, commercial fridge and catering pages, and the Polar, Williams, Foster, Gram, True, Adexa and Empire pages. | Open: owner to supply real job photos |
-| Images for batch 2 | The cellar page shows `pub-cellar.webp` twice. The fridge and commercial fridge pages share three images. | Open: next batch |
 | Arrival times disagree | The homepage slider says "2-4 hour"; several pages say 60–90 minutes for Central London and 2–4 hours within the M25. Only North London, Wandsworth, Chelsea and Lambeth are confirmed. | Open: ask the owner |
 | Old Google Sites page | `sites.google.com/view/colddirect-co-uk` offers domestic and boiler repairs under the Cold Direct name. | Open: owner to update or delete |
 | `areaServed` in the schema | Still lists Brent, Willesden and Harlesden, from the old address. | Open: ask the owner |
@@ -261,6 +260,29 @@ Newest first. Never delete an entry; add a correction instead.
 ```
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
+
+### 2027-01-01: Separate the fridge pages, rewrite catering, add cellar servicing (batch 2)
+
+- **Files changed:** the fridge, commercial fridge, cellar cooler, catering and ice machine pages, `index.html`, `blog/index.html`, `.htaccess` and `web.config`, all with mirrors; `tools/gsc_keyword_status.py`; `.github/workflows/gsc-breakdown.yml`; `docs/SEO_MEMORY.md`
+- **Why (Search Console, 3–30 December 2026):**
+  - The homepage outranked the service pages. For "fridge repair london" it had 99 impressions, against 8 for the fridge page.
+  - The commercial fridge page was not among the top five pages shown for its own keyword.
+  - Cellar servicing searches had impressions but no clicks ("cellar cooler servicing": 98 at position 42.4).
+  - Ten catering paragraphs were identical to `/commercial-catering-repair-london/`.
+- **Fridge page:** now starts from the symptom. Repeated introductions, area lists and two tables shared with the commercial fridge page were removed; it links to those tables instead.
+- **Commercial fridge page:** now organised by cabinet type. The H1 changed from "Same-Day Walk-In & Display Chiller Engineers" to "Uprights, Prep Counters & Display Fridges", because walk-ins have their own pages. Five cold room links and a repeated article were removed.
+- **Cellar page:** new "Cellar cooler servicing" section, and "cellar repair" used once in the introduction.
+- **Catering page:** the ten copied paragraphs were rewritten by kitchen station.
+- **Homepage:** two links now say "commercial fridge repair" and one says "fridge repair". This partly reverses the 10 December anchor change (`eac5287f`). The data above is the reason. The other vague anchors stay.
+- **Images:** "ColdDirect engineer" pictures that look AI-generated were removed from the fridge, commercial fridge and catering pages. The cellar page lost two near-identical photos.
+- **Guides:** the cellar, kitchen and ice machine guides were missing from the blog index, and no service page linked to them. They are now on the index, with one link each from the matching service page.
+- **Redirect:** `/_backup_index_old` (with or without `/` or `.html`) goes to the homepage in one 301. The file itself was kept.
+- **Tool:** `tools/gsc_keyword_status.py` reports the 10 keywords, modifiers, sitemap and crawl dates. Run the "GSC breakdown" workflow. It is read-only.
+- **Overlap (five-word phrases):** catering and commercial catering 55% to 34%; fridge and commercial fridge 38% to 35%. The rest is mostly tables and FAQs still shared across the service pages.
+- **Not changed:** titles, descriptions, URLs, canonicals, FAQs, FAQ schema, credentials and arrival times.
+- **Validators:** all five passed.
+- **GSC follow-up date:** 2027-01-29
+- **Result (complete at follow-up):**
 
 ### 2027-01-01: New keyword map, image corrections and REFCOM schema (batch 1)
 
