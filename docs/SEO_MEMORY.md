@@ -271,6 +271,7 @@ Unless there is a reason to choose otherwise, set the follow-up about four weeks
 - **About page:** new "ColdDirect at a glance" list in plain text.
 - **Service pages:** one sentence added to the existing F-Gas answer, in the text and the FAQ schema. No new FAQ blocks, because each page already has 8 to 10 questions and repeating them would bring back the duplication behind the November drop.
 - **Blog guides:** the business schema now has `REF1027402` and "Enfield, London". `auto-seo.aspx` does not manage blog schema, so this lives in the files.
+- **Correction, same day:** the live server serves most guides from `blog/<slug>.html`, not `blog/<slug>/index.html`, so the first release reached only two of them. The same schema change was then made in the `.html` copies. **Always edit both copies of a guide.**
 - **Not changed:** titles, descriptions, H1s, URLs, canonicals and redirects.
 - **Needs the owner:** arrival times outside the confirmed areas; the £90 to £150 call-out figure on the FAQs page; "over 85%" first-visit repairs; "every engineer" holds full F-Gas certification.
 - **Validators:** all five passed.
