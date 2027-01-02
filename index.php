@@ -62,7 +62,7 @@ body{background:#ffffff;color:#0a2540}
     "ratingValue": "4.9",
     "reviewCount": "38"
   },
-  "description": "24/7 Emergency Commercial Refrigeration Repair North London - Fridge, Freezer, Cold Room. 2-4 hour response. Commercial only."
+  "description": "24/7 Emergency Commercial Refrigeration Repair North London - Fridge, Freezer, Cold Room. 1-3 hour response. Commercial only."
 }
   </script>
 </head>
