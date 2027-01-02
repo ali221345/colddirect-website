@@ -230,9 +230,9 @@ Method: five-word phrases in root `<slug>/index.html` pages, excluding navigatio
 | October to December click drop | Investigated 2026-12-30: most likely the November core update. Manual actions shows no issues. | Diagnosed: monitor on 2027-01-04 and 2027-01-27 |
 | Repeated text across service pages | 41% of a typical service page also appears on many others. The worst are 20 borough pages, at 64–80%. | In progress: batch 1 is Wandsworth, Chelsea and Lambeth. Measure it before starting batch 2 |
 | "EN 2079" certification wording | 57 pages use this outdated wording. Replace it with the REFCOM certificate as each page is updated, not in bulk. | In progress: wording confirmed, 54 pages left |
-| Conflicting response times | Confirmed: 60–90 minutes for North London, and 90–95 minutes for Wandsworth, Chelsea and Lambeth. Some pages for other areas also say 60–90 minutes. | Open: ask the owner about each other area when its page is next updated |
+| Conflicting response times | Confirmed on 2027-01-02: 60–90 minutes for North London, 1–3 hours for Central London and the rest of the M25, and 90–95 minutes for Wandsworth, Chelsea and Lambeth. | Resolved 2027-01-02 |
 | Synthetic-looking images | Many service images look AI-generated, and no real photo of that equipment is in the repo. This includes the "engineer" photos on the fridge, commercial fridge and catering pages, and the Polar, Williams, Foster, Gram, True, Adexa and Empire pages. | Open: owner to supply real job photos |
-| Arrival times disagree | The homepage slider says "2-4 hour"; several pages say 60–90 minutes for Central London and 2–4 hours within the M25. Only North London, Wandsworth, Chelsea and Lambeth are confirmed. | Open: ask the owner |
+| Arrival times disagree | The owner confirmed the times on 2027-01-02 and the pages were corrected. `auto-seo.aspx` fallback descriptions still say 60–90 minutes for all of London. | Pages corrected; server script open: ask the owner |
 | Old Google Sites page | `sites.google.com/view/colddirect-co-uk` offers domestic and boiler repairs under the Cold Direct name. | Open: owner to update or delete |
 | `areaServed` in the schema | Still lists Brent, Willesden and Harlesden, from the old address. | Open: ask the owner |
 | Credentials missing on two protected pages | Add Ali Hossein Khorani's credentials to the JSON-LD on `/ice-machine-repair-london/` and `/air-conditioning-repair-london/`. | Open: not started |
@@ -260,6 +260,22 @@ Newest first. Never delete an entry; add a correction instead.
 ```
 
 Unless there is a reason to choose otherwise, set the follow-up about four weeks after release and compare equal-length periods.
+
+### 2027-01-02: Owner-confirmed arrival times, call-out charge and first-visit wording
+
+- **Files changed:** 130 pages, in every copy that held the old figures, plus their mirrors; `index.php`, `llms.txt`, `CLAUDE.md` and `docs/SEO_MEMORY.md`
+- **Why:** pages disagreed on arrival times, the FAQ call-out figure was wrong, and "over 85%" had no evidence. The owner confirmed the correct facts on 2027-01-02. This is a correction of facts, not a keyword edit.
+- **Arrival times:** before, "60–90 minutes" for North and Central London or all of London, "2–4 hours" for the M25, and separate minute ranges on borough pages. After, 60–90 minutes for North London and 1–3 hours for Central London and the rest of the M25. The split follows the site's own zone table, so Camden, Islington and Hackney count as Central London.
+- **Blog banner:** "Need 60–90 Min Emergency…" is now "Need Emergency…", because it applied to all of London.
+- **Call-out charge:** before, "£90 to £150 ex VAT". After, "£50 + VAT".
+- **First visit:** before, "over 85% of breakdowns are resolved on the first visit". After, "we aim to resolve most faults on the first visit".
+- **F-Gas:** on pages already being corrected, "every engineer is F-Gas certified (EN 2079)" became "our engineers are F-Gas qualified (company certificate REFCOM REF1027402)".
+- **Meta descriptions:** only the arrival time changed, on the contact, chiller, walk-in freezer, walk-in freezer room and Soho pages.
+- **Not changed:** titles, H1s, URLs, canonicals, links, redirects, Ali Hossein Khorani's credentials, and the Wandsworth, Chelsea and Lambeth pages. Old `.asp` files were left alone because they redirect.
+- **Needs the owner:** whether £50 + VAT also applies at night and on Sundays (the FAQ still says that work is higher); `auto-seo.aspx`, whose fallback descriptions still say "60–90 min response".
+- **Validators:** all five passed. JSON-LD on every changed page still parses.
+- **GSC follow-up date:** 2027-01-29
+- **Result (complete at follow-up):**
 
 ### 2027-01-01: Clear company facts for AI assistants (batch 3)
 
