@@ -263,7 +263,7 @@ Unless there is a reason to choose otherwise, set the follow-up about four weeks
 
 ### 2027-01-02: Owner-confirmed arrival times, call-out charge and first-visit wording
 
-- **Files changed:** 130 pages, in every copy that held the old figures, plus their mirrors; `index.php`, `llms.txt`, `CLAUDE.md` and `docs/SEO_MEMORY.md`
+- **Files changed:** 128 pages, in every copy that held the old figures, plus their mirrors; `index.php`, `llms.txt`, `CLAUDE.md` and `docs/SEO_MEMORY.md`
 - **Why:** pages disagreed on arrival times, the FAQ call-out figure was wrong, and "over 85%" had no evidence. The owner confirmed the correct facts on 2027-01-02. This is a correction of facts, not a keyword edit.
 - **Arrival times:** before, "60–90 minutes" for North and Central London or all of London, "2–4 hours" for the M25, and separate minute ranges on borough pages. After, 60–90 minutes for North London and 1–3 hours for Central London and the rest of the M25. The split follows the site's own zone table, so Camden, Islington and Hackney count as Central London.
 - **Blog banner:** "Need 60–90 Min Emergency…" is now "Need Emergency…", because it applied to all of London.
