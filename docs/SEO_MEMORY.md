@@ -268,12 +268,11 @@ Unless there is a reason to choose otherwise, set the follow-up about four weeks
 - **Arrival times:** before, "60–90 minutes" for North and Central London or all of London, "2–4 hours" for the M25, and separate minute ranges on borough pages. After, 60–90 minutes for North London and 1–3 hours for Central London and the rest of the M25. The split follows the site's own zone table, so Camden, Islington and Hackney count as Central London. The owner confirmed this, and that 1–3 hours also applies across the full 25-mile radius.
 - **`auto-seo.aspx` (approved by the owner):** nine fallback descriptions changed from "60–90 min" to "1–3 hour". Nothing else in the script changed.
 - **Blog banner:** "Need 60–90 Min Emergency…" is now "Need Emergency…", because it applied to all of London.
-- **Call-out charge:** before, "£90 to £150 ex VAT". After, "£50 + VAT".
+- **Call-out charge:** before, "£90 to £150 ex VAT". After, "£50 + VAT at all hours, including nights and Sundays". The FAQ line "Night and Sunday emergency work is higher" was removed, as the owner confirmed one charge for all hours.
 - **First visit:** before, "over 85% of breakdowns are resolved on the first visit". After, "we aim to resolve most faults on the first visit".
 - **F-Gas:** on pages already being corrected, "every engineer is F-Gas certified (EN 2079)" became "our engineers are F-Gas qualified (company certificate REFCOM REF1027402)".
 - **Meta descriptions:** only the arrival time changed, on the contact, chiller, walk-in freezer, walk-in freezer room and Soho pages.
 - **Not changed:** titles, H1s, URLs, canonicals, links, redirects, Ali Hossein Khorani's credentials, and the Wandsworth, Chelsea and Lambeth pages. Old `.asp` files were left alone because they redirect.
-- **Needs the owner:** whether £50 + VAT also applies at night and on Sundays. The FAQ still says that work is higher.
 - **Validators:** all five passed. JSON-LD on every changed page still parses.
 - **GSC follow-up date:** 2027-01-29
 - **Result (complete at follow-up):**
