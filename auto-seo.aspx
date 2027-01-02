@@ -145,7 +145,7 @@ protected void Page_Load(object sender, EventArgs e)
     areaMeta["blast-freezing"] = new string[] { "Blast Freezing & Blast Chilling Service London | ColdDirect", "Blast freezing & blast chilling equipment service in London. F-Gas certified engineers for commercial kitchens, caterers & food producers. Call 0203 952 4822." };
     areaMeta["commercial-blast-chiller-repair-london"] = new string[] { "Commercial Blast Chiller Repair London | Kitchen Specialists", "Commercial blast chiller repair in London for restaurants, hotels & contract caterers. Same-day F-Gas engineers, fixed-price diagnosis. Call 0203 952 4822." };
     areaMeta["commercial-blast-freezer-repair-london"] = new string[] { "Commercial Blast Freezer Repair London | Kitchen Specialists", "Commercial blast freezer repair in London for restaurants, hotels & food producers. Same-day F-Gas engineers, fixed-price diagnosis. Call 0203 952 4822." };
-    areaMeta["chiller-repair-london"] = new string[] { "Chiller Repair London | 24/7 Walk-In & Display Chillers", "24/7 commercial chiller repair in London. Fast 60-90 min response for walk-in chillers, multideck display chillers & cellar coolers. Call 0203 952 4822." };
+    areaMeta["chiller-repair-london"] = new string[] { "Chiller Repair London | 24/7 Walk-In & Display Chillers", "24/7 commercial chiller repair in London. Fast 1-3 hour response for walk-in chillers, multideck display chillers & cellar coolers. Call 0203 952 4822." };
     areaMeta["chiller-repairs-london"] = new string[] { "Chiller Repairs London | Same-Day Commercial Chiller Service", "Chiller repairs in London: same-day commercial chiller service & repair by F-Gas certified engineers for kitchens, shops & venues. Call 0203 952 4822." };
     areaMeta["walk-in-chiller-repair"] = new string[] { "Walk-In Chiller Repair London | Cold Room Chiller Engineers", "Walk-in chiller repair in London: 24/7 F-Gas engineers for walk-in chiller rooms, evaporators, compressors & gas leaks. Call 0203 952 4822." };
     areaMeta["adexa-fridge-repair-london"] = new string[] { "Adexa Fridge Repair London | 24/7 Commercial Engineers", "24/7 emergency Adexa commercial fridge repair in London. Same-day F-Gas engineers for Adexa cabinets, counters & display fridges. Call 0203 952 4822." };
@@ -296,10 +296,10 @@ protected void Page_Load(object sender, EventArgs e)
                     newDesc = areaMeta[name][1];
                 } else if (name.Contains("dairy-cabinet")) {
                     newTitle = "Dairy Cabinet Repair London | 24/7 Multideck & Display Chiller Engineers";
-                    newDesc = "Emergency dairy cabinet repair in London. 24/7 same-day F-Gas engineers for milk multidecks, cheese serve-overs & retail display chillers. 60\u201390 min response. Call 0203 952 4822.";
+                    newDesc = "Emergency dairy cabinet repair in London. 24/7 same-day F-Gas engineers for milk multidecks, cheese serve-overs & retail display chillers. 1\u20133 hour response. Call 0203 952 4822.";
                 } else if (name.Contains("cellar")) {
                     newTitle = "Cellar Cooling Repair London | 24/7 Pub & Bar Beer Chiller Engineers";
-                    newDesc = "24/7 emergency beer cellar cooling & pub cellar cooler repair in London. Same-day F-Gas engineers for pubs, bars & hospitality venues. 60\u201390 min response. Call 0203 952 4822.";
+                    newDesc = "24/7 emergency beer cellar cooling & pub cellar cooler repair in London. Same-day F-Gas engineers for pubs, bars & hospitality venues. 1\u20133 hour response. Call 0203 952 4822.";
                 } else if (name.Contains("blast-freezer") || name.Contains("blast-chiller") || name.Contains("blast-freezing")) {
                     newTitle = "Blast Freezer & Chiller Repair London | 24/7 Commercial Kitchen Engineers";
                     newDesc = "24/7 emergency blast chiller & blast freezer repair in London. Same-day F-Gas commercial kitchen engineers for Williams, Foster & Irinox units. Call 0203 952 4822.";
@@ -350,19 +350,19 @@ protected void Page_Load(object sender, EventArgs e)
                     newDesc = "24/7 repair across all commercial refrigeration brands in London: Williams, Foster, True, Polar, Gram, Hoshizaki, Scotsman, Liebherr & Ice-O-Matic. Call 0203 952 4822.";
                 } else if (name == "commercial-fridge-repair-london") {
                     newTitle = "Commercial Fridge Repair London | 24/7 Emergency Same-Day Engineers";
-                    newDesc = "Emergency commercial fridge repair in London. 60\u201390 Min Target Response, Fixed-Price Diagnosis, F-Gas Certified engineers for kitchens & shops. Call 0203 952 4822.";
+                    newDesc = "Emergency commercial fridge repair in London. 1\u20133 Hour Target Response, Fixed-Price Diagnosis, F-Gas Certified engineers for kitchens & shops. Call 0203 952 4822.";
                 } else if (name == "fridge-repair-london") {
                     newTitle = "Fridge Repair London | 24/7 Commercial Refrigeration & Fridge Service";
-                    newDesc = "Same-day fridge repair in London. 60\u201390 Min Target Response, Fixed-Price Diagnosis, F-Gas Certified engineers for commercial fridges. Call 0203 952 4822.";
+                    newDesc = "Same-day fridge repair in London. 1\u20133 Hour Target Response, Fixed-Price Diagnosis, F-Gas Certified engineers for commercial fridges. Call 0203 952 4822.";
                 } else if (name == "commercial-freezer-repair-london") {
                     newTitle = "Commercial Freezer Repair London | 24/7 Emergency Same-Day Engineers";
-                    newDesc = "Emergency commercial freezer repair in London. 60\u201390 Min Target Response, Fixed-Price Diagnosis, F-Gas Certified. Walk-in & kitchen freezers. Call 0203 952 4822.";
+                    newDesc = "Emergency commercial freezer repair in London. 1\u20133 Hour Target Response, Fixed-Price Diagnosis, F-Gas Certified. Walk-in & kitchen freezers. Call 0203 952 4822.";
                 } else if (name == "freezer-repair-london") {
                     newTitle = "Freezer Repair London | 24/7 Same-Day Commercial Freezer Repairs";
                     newDesc = "Emergency commercial freezer repair across London. 24/7 F-Gas certified engineers fixing upright, undercounter, display & walk-in freezers today. Call 0203 952 4822.";
                 } else if (name == "cold-room-repair-london") {
                     newTitle = "Cold Room Repair London | 24/7 Walk-In Chiller & Freezer Room Engineers";
-                    newDesc = "24/7 walk-in cold room repair in London. 60\u201390 Min Target Response, Fixed-Price Diagnosis, F-Gas Certified engineers. Call 0203 952 4822.";
+                    newDesc = "24/7 walk-in cold room repair in London. 1\u20133 Hour Target Response, Fixed-Price Diagnosis, F-Gas Certified engineers. Call 0203 952 4822.";
                 } else if (name.Contains("cold-room")) {
                     newTitle = "Cold Room Repair London | 24/7 Walk-In Chiller & Freezer Room Engineers";
                     newDesc = "24/7 walk-in cold room repair in London. Same-day F-Gas engineers for commercial chiller rooms, freezer rooms, compressor & gas leak repairs. Call 0203 952 4822.";
@@ -395,7 +395,7 @@ protected void Page_Load(object sender, EventArgs e)
                     newDesc = "24/7 emergency commercial ice machine repair in London. Same-day engineers for Hoshizaki, Scotsman, Ice-O-Matic & Manitowoc cube and flake ice makers. Call 0203 952 4822.";
                 } else if (name == "chiller-repair-london" || name.Contains("chiller")) {
                     newTitle = "Chiller Repair London | 24/7 Walk-In, Multideck & Display Chiller Engineers";
-                    newDesc = "24/7 commercial chiller repair in London. Fast 60\u201390 min response for walk-in chillers, multideck display chillers, cellar coolers & process chillers. Call 0203 952 4822.";
+                    newDesc = "24/7 commercial chiller repair in London. Fast 1\u20133 hour response for walk-in chillers, multideck display chillers, cellar coolers & process chillers. Call 0203 952 4822.";
                 } else if (name == "display-fridge-repair-london" || name.Contains("display-fridge")) {
                     newTitle = "Display Fridge Repair London | 24/7 Multideck, Serve-Over & Bottle Coolers";
                     newDesc = "24/7 commercial display fridge repair in London. Same-day F-Gas engineers for supermarket multidecks, deli serve-over counters, patisserie & drinks chillers. Call 0203 952 4822.";
@@ -404,7 +404,7 @@ protected void Page_Load(object sender, EventArgs e)
                     newDesc = "24/7 emergency prep counter & saladette fridge repair in London. Same-day F-Gas engineers for Williams, Foster, True & Polar kitchen counter fridges. Call 0203 952 4822.";
                 } else if (name == "walk-in-freezer-repair-london" || name.Contains("walk-in-freezer")) {
                     newTitle = "Walk-In Freezer Repair London | 24/7 Emergency Freezer Room Engineers";
-                    newDesc = "24/7 walk-in freezer repair in London. 60\u201390 min response for commercial freezer rooms, defrost faults, compressors & F-Gas leaks. Call 0203 952 4822.";
+                    newDesc = "24/7 walk-in freezer repair in London. 1\u20133 hour response for commercial freezer rooms, defrost faults, compressors & F-Gas leaks. Call 0203 952 4822.";
                 }
 
                 if (newTitle != "")
